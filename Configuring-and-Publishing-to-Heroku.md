@@ -1,5 +1,3 @@
-# Configuring and Publishing to Heroku
-
 ## Install the `heroku` cli 
 
 The Heroku CLI provides helpful tooling to manage Heroku applications. Please see [Heroku's DevCenter documentation for installation instructions](https://devcenter.heroku.com/articles/heroku-cli).
