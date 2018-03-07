@@ -6,11 +6,14 @@ The Heroku CLI provides helpful tooling to manage Heroku applications. Please se
 
 ### Buildpack
 
-In order to deploy to Heroku, we need to set a buildpack as well. The buildpack configuration is persistent and shouldn't need to be modified on a regular basis.
+In order to deploy to Heroku, we need to configure our app with one or more buildpacks. The buildpack configuration is persistent and shouldn't need to be modified on a regular basis.
 
-We use [this one by roperzh](https://github.com/roperzh/heroku-buildpack-hugo.git)
+We use a combination of two build packs:
+* heroku/nodejs
+* our own fork of [heroku-buildpack-static](https://github.com/sensu/heroku-buildpack-static.git)
 ```
-heroku buildpacks:set https://github.com/roperzh/heroku-buildpack-hugo.git
+heroku buildpacks:add --index 1 heroku/nodejs
+heroku buildpacks:add --index 2 https://github.com/sensu/heroku-buildpack-static.git
 ```
 
 ### Using our Material Theme
