@@ -1,3 +1,4 @@
-Search was added through [lunr js](https://lunrjs.com/). The search code lives in `/static/javascripts/application.js` and the action of creating the index occurs in the `/Gruntfile`.
+Search is implemented using [lunr js](https://lunrjs.com/). The search code lives in `static/javascripts/application.js` and the action of creating the index occurs in the `Gruntfile.js`.
 
-**TODO:** Fully document the manual process for updating search index, and automate the process as part of our deployment.
+The search index lives at `static/js/lunr/PagesIndex.json` and is rebuilt with each deployment.
+
