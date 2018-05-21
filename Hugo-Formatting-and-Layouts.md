@@ -34,7 +34,7 @@ menu:
 - Version: Optional. Only special pages will not have a version, these will likely be landing pages or pages not associated with a project.
 - Product: Project that the page belongs to in a readable fashion. `.Section` gives this as well, so this field could potentially be deprecated.
 
-Some of these attributes, such as version, are only needed because Hugo currently doesn't have a way of understanding a sub-setcion. As explained earlier, a section is the first level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-core/1.0/examplePage.md` does not know that it's contained within the `1.0` folder without some parsing of it's location. For the time being it's easier to assign a front matter attribute and track it that way.
+Some of these attributes, such as version, are only needed because Hugo currently doesn't have a way of understanding a sub-section. As explained earlier, a section is the first level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-core/1.0/examplePage.md` does not know that it's contained within the `1.0` folder without some parsing of it's location. For the time being it's easier to assign a front matter attribute and track it that way.
 
 #### Setting Archtype
 In the `/archtypes/` folder, name the file after the section it will be used for, not forgetting the `.md` extension.
