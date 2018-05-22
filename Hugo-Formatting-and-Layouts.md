@@ -28,7 +28,7 @@ menu:
 - Description: Optional. A description of the page. Currently not being used on the site.
 - Weight: Mandatory. For ordering pages in menus and lists.
 - Next: Optional. A relative link to the next file in the reading order, gets used in the footer.
-- Previous: Optional. A relative link to the previous file in the reaading order, gets used in the footer.
+- Previous: Optional. A relative link to the previous file in the reading order, gets used in the footer.
 - Menu: Mandatory. The menu context the page belongs to. Currently made of the project name and version. This will likely change.
   - parent: this is a folder in the `1.0` directory that contains the file.
 - Version: Optional. Only special pages will not have a version, these will likely be landing pages or pages not associated with a project.
@@ -36,7 +36,7 @@ menu:
 
 Some of these attributes, such as version, are only needed because Hugo currently doesn't have a way of understanding a sub-section. As explained earlier, a section is the first level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-core/1.0/examplePage.md` does not know that it's contained within the `1.0` folder without some parsing of it's location. For the time being it's easier to assign a front matter attribute and track it that way.
 
-#### Setting Archtype
+#### Setting Archetype
 In the `/archetypes/` folder, name the file after the section it will be used for, not forgetting the `.md` extension.
 
 Here's an example of pre-defined front matter for any content that will be created for Sensu Core.
@@ -65,7 +65,7 @@ It will generate a new `.md` file in `/content/sensu-core/` with your pre-define
 While you can create sub-sections for versions or related sub-topics through the hugo new command, keep in mind the page's "section" attribute will remain that of it's parent.
 
 #### Landing Pages
-You can have an `index.html` page for each section or sub-section you've defined. While not manditory it can create smoother user navigation.
+You can have an `index.html` page for each section or sub-section you've defined. While not mandatory it can create smoother user navigation.
 
 ### Overriding the Theme
 Pre-built themes have limitations. However, Hugo makes it easy to override them. You should never edit any content in the `/themes/` folder. If you wish to alter things, you may copy the corresponding files to the `/layouts/`, `/layouts/_default/`, or `/layouts/partials/` folders respectively.
