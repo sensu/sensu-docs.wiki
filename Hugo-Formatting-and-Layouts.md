@@ -1,5 +1,5 @@
 ### Adding Content
-Pages are stored in the `/content/` folder. Generally you will have a folder inside `/content/` which is called a section. We've organized each project (Sensu Core, Uchiwa, etc) into a section. Each section can have its own attributes called "front matter". You can set defaults for a section's front matter in the `/archtypes/` folder. Each project also requires configuration in the `/config.toml` file, an example is detailed [here](#variables-and-accessing-front-matter). We will talk about all of these shortly.
+Pages are stored in the `/content/` folder. Generally you will have a folder inside `/content/` which is called a section. We've organized each project (Sensu Core, Uchiwa, etc) into a section. Each section can have its own attributes called "front matter". You can set defaults for a section's front matter in the `/archetypes/` folder. Each project also requires configuration in the `/config.toml` file, an example is detailed [here](#variables-and-accessing-front-matter). We will talk about all of these shortly.
 
 #### Creating a Section
 This will create a folder for us in `/content/`
@@ -8,7 +8,7 @@ hugo new sensu-core
 ```
 
 ### Understanding Front Matter
-Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archtypes, detailed in the next section. For now, I'll explain the current front matter we are using.
+Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archetypes, detailed in the next section. For now, I'll explain the current front matter we are using.
 ```
 ---
 title: "Sensu Aggregates API"
@@ -37,7 +37,7 @@ menu:
 Some of these attributes, such as version, are only needed because Hugo currently doesn't have a way of understanding a sub-section. As explained earlier, a section is the first level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-core/1.0/examplePage.md` does not know that it's contained within the `1.0` folder without some parsing of it's location. For the time being it's easier to assign a front matter attribute and track it that way.
 
 #### Setting Archtype
-In the `/archtypes/` folder, name the file after the section it will be used for, not forgetting the `.md` extension.
+In the `/archetypes/` folder, name the file after the section it will be used for, not forgetting the `.md` extension.
 
 Here's an example of pre-defined front matter for any content that will be created for Sensu Core.
 ```
@@ -52,7 +52,7 @@ product: "Sensu Core"
 ---
 ```
 
-Note: Date is mandatory when using archtypes.
+Note: Date is mandatory when using archetypes.
 
 #### Creating Pages
 Now you can run:
