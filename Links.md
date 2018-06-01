@@ -29,9 +29,9 @@ Visit the [installation guide][2].
 **Link to a page in another product:**
 
 ```
-Visit the [Sensu Enterprise API docs][3].
+Visit the [email integration docs][3].
 
-[3]: /sensu-enterprise/latest/api/
+[3]: /sensu-enterprise/latest/integrations/email/
 ```
 
 Note: `latest` functionality doesn't work locally.
