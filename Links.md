@@ -2,7 +2,7 @@ Use these short-codes to link between versions and products.
 
 ## Create a link
 
-Link to a page within the same _section_ and version:
+**Link to another page in the same section:**
 
 ```
 Visit the [architecture overview][1].
@@ -13,12 +13,12 @@ Visit the [architecture overview][1].
 or
 
 ```
-Visit the [architecture diagran][1].
+Visit the [architecture diagram][1].
 
 [1]: ../architecture#architectural-diagram
 ```
 
-Link to a page within the same _product_ and version:
+**Link to a page in another section:**
 
 ```
 Visit the [installation guide][2].
@@ -26,7 +26,7 @@ Visit the [installation guide][2].
 [2]: ../../installation/overview
 ```
 
-Link to the latest version of a page within a different product:
+**Link to a page in another product:**
 
 ```
 Visit the [Sensu Enterprise API docs][3].
