@@ -26,7 +26,7 @@ Visit the [installation guide][2].
 [2]: ../../installation/overview
 ```
 
-**Link to a page in another product:**
+**Link to another product:**
 
 ```
 Visit the [email integration docs][3].
