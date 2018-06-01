@@ -18,7 +18,7 @@ Visit the [architecture diagram][1].
 [1]: ../architecture#architectural-diagram
 ```
 
-**Link to a page in another section:**
+**Link to another section in the same product:**
 
 ```
 Visit the [installation guide][2].
