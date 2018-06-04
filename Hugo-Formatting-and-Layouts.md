@@ -97,3 +97,9 @@ You can also set global site variables inside the `config.toml`. Here's an examp
 ```
 
 You can gain access to all the products with `.Site.Params.Products`. You can access a product's attributes like: ` .Site.Params.sensu-core.description`.
+
+### Adding Versions
+
+1. Create a copy of the latest version directory (ex: `content/sensu-core/1.3`) and rename it with the new version number (ex: `content/sensu-core/2.0`).
+2. To update the necessary frontmatter, do a find-and-replace within your new directory for the version number in the formats “x.x” and "sensu-core-x.x".
+3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`. When you're ready to promote the new version as the latest version, update the version number for the latest parameter (ex: `latest = "2.0"`).
