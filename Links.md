@@ -26,12 +26,20 @@ Visit the [installation guide][2].
 [2]: ../../installation/overview
 ```
 
+**Link to another version in the same product:**
+
+```
+Visit the [installation guide][3].
+
+[3]: ../../../1.3/installation/overview
+```
+
 **Link to another product:**
 
 ```
-Visit the [email integration docs][3].
+Visit the [email integration docs][4].
 
-[3]: /sensu-enterprise/latest/integrations/email/
+[4]: /sensu-enterprise/latest/integrations/email/
 ```
 
 Note: `latest` functionality doesn't work locally.
