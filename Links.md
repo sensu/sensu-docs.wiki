@@ -2,12 +2,12 @@ Use these short-codes to link between versions and products.
 
 ## Create a link
 
-**Link to another page in the same section:**
+**Link to the latest version:**
 
 ```
 Visit the [architecture overview][1].
 
-[1]: ../architecture
+[1]: /sensu-core/latest/overview/architecture
 ```
 
 or
@@ -15,34 +15,18 @@ or
 ```
 Visit the [architecture diagram][1].
 
-[1]: ../architecture#architectural-diagram
-```
-
-**Link to another section in the same product:**
-
-```
-Visit the [installation guide][2].
-
-[2]: ../../installation/overview
-```
-
-**Link to another version in the same product:**
-
-```
-Visit the [installation guide][3].
-
-[3]: ../../../1.3/installation/overview
-```
-
-**Link to another product:**
-
-```
-Visit the [email integration docs][4].
-
-[4]: /sensu-enterprise/latest/integrations/email/
+[1]: /sensu-core/latest/overview/architecture/#architectural-diagram
 ```
 
 Note: `latest` functionality doesn't work locally.
+
+**Link to a specific version:**
+
+```
+Visit the [architecture overview][1].
+
+[1]: /sensu-core/1.4/overview/architecture
+```
 
 ## Broken links
 
