@@ -7,6 +7,16 @@ This will create a folder for us in `/content/`
 hugo new sensu-core
 ```
 
+### Adding Versions
+
+1. Create a copy of the latest version directory (ex: `content/sensu-core/1.3`) and rename it with the new version number (ex: `content/sensu-core/2.0`).
+2. To update the necessary frontmatter, find-and-replace within your new directory for the following:
+  - `version: “x.x”` (one change per page)
+  - `product-name-x.x` (one change per page)
+  - `content/product-name/x.x` (one change per sub-directory index page)
+3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
+4. When you're ready to promote the new version as the latest version, update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
+
 ### Understanding Front Matter
 Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archetypes, detailed in the next section. For now, I'll explain the current front matter we are using.
 ```
@@ -97,13 +107,3 @@ You can also set global site variables inside the `config.toml`. Here's an examp
 ```
 
 You can gain access to all the products with `.Site.Params.Products`. You can access a product's attributes like: ` .Site.Params.sensu-core.description`.
-
-### Adding Versions
-
-1. Create a copy of the latest version directory (ex: `content/sensu-core/1.3`) and rename it with the new version number (ex: `content/sensu-core/2.0`).
-2. To update the necessary frontmatter, find-and-replace within your new directory for the following:
-  - `version: “x.x”` (one change per page)
-  - `product-name-x.x` (one change per page)
-  - `content/product-name/x.x` (one change per sub-directory index page)
-3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
-4. When you're ready to promote the new version as the latest version, update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
