@@ -2,20 +2,28 @@ Use these short-codes to link between versions and products.
 
 ## Create a link
 
-**Link to the latest version:**
+**Link to the current version in the current section:**
 
 ```
-Visit the [architecture overview][1].
-
-[1]: /sensu-core/latest/overview/architecture
+../overview
 ```
 
-or
+**Link to the current version in another section:**
 
 ```
-Visit the [architecture diagram][1].
+../../installation/overview
+```
 
-[1]: /sensu-core/latest/overview/architecture/#architectural-diagram
+**Link to the latest version in another product:**
+
+```
+/sensu-core/latest/overview/architecture
+```
+
+**Link to a heading:**
+
+```
+/sensu-core/latest/overview/architecture/#architectural-diagram
 ```
 
 Note: `latest` functionality doesn't work locally.
