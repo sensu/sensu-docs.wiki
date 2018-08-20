@@ -31,9 +31,7 @@ Note: `latest` functionality doesn't work locally.
 **Link to a specific version:**
 
 ```
-Visit the [architecture overview][1].
-
-[1]: /sensu-core/1.4/overview/architecture
+/sensu-core/1.4/overview/architecture
 ```
 
 ## Broken links
