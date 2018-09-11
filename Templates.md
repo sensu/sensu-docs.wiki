@@ -1,4 +1,5 @@
 ### Guide template
+Basic guides in the format How to X with Y. This is the place where we tell users what they need to know before they even get started. They should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl in order to cover the most common use cases.
 
 ```
 ## What are Sensu X?
