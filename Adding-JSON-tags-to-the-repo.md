@@ -3,7 +3,6 @@ Sensu docs now has a JSON validator test. The test is a Python script that looks
 
 Guidelines due to technical inconsistencies:
 1.  Any JSON related log entries should be put into shell tags `{{< highlight shell >}}{{< /highlight >}}`. The validator will then skip over them. In using json tags, the Python json library throws an error for multi-line log snip-its as they are not valid JSON. Log entries will also retain their code look on the final documentation site.
-
 Example:
 `{"timestamp":"2018-06-10T16:39:15.988000+0200","level":"warn","message":"transport connection error","reason":"tcp connection lost"}
 {"timestamp":"2018-06-10T16:39:15.989000+0200","level":"warn","message":"transport connection error","reason":"possible authentication failure. wrong credentials?","user":"sensu"}`
