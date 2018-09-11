@@ -21,6 +21,8 @@ Recommended reading around possible interactions of X with other resources (e.g.
 ```
 
 ### Reference template
+The reference documentation is comprehensive and pretty dry compared to the overview guides. We use JSON objects (that are compatible with the upcoming sensuctl create command) in order to do in-depth explanations of each object type. We should also have a New and improved section that covers the difference between the same object in 1.x & 2.x.
+
 ```
 ## How do X work?
 
