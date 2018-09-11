@@ -11,28 +11,7 @@ Example:
 2. Some Sensu 2 JSON blocks should go into shell tags `{{< highlight shell >}}{{< /highlight >}}`. Through testing in the Python library and Sensu 2, there are examples that work with Sensu 2, `sensuctl create -f file.json`, but fail in the Python library. As well as, work in the Python library but fail for `sensuctl create -f file.json`.
 
 Example that works in Sensu 2 but not in Python json library:
-`{
-  "type": "CheckConfig",
-  "spec": {
-    "name": "marketing-site",
-    "command": "check-http.rb -u https://dean-learner.book",
-    "subscriptions": ["demo"],
-    "interval": 15,
-    "handlers": ["slack"],
-    "organization": "default",
-    "environment": "default"
-   }
-}
-{
-  "type": "Handler",
-  "spec": {
-    "name": "slack",
-    "type": "pipe",
-    "command": "handler-slack --webhook-url https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX --channel monitoring'",
-    "environment": "default",
-    "organization": "default"
-  }
-}`
+https://gist.github.com/rgeniesse/93331e52184e9d0305220aac4d18825a
 
 
 Things to make the test better:
