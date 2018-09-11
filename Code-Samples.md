@@ -1,1 +1,0 @@
-Sensu log samples should be marked as `shell` so the JSON validator doesn't call them out as invalid.
