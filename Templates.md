@@ -40,3 +40,5 @@ In-depth explanations of each attribute
 
 Complete examples of X in JSON format
 ```
+
+These templates originated with the Sensu 2.x documentation structure doc by Mercedes Coyle.
