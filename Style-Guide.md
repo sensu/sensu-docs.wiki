@@ -75,7 +75,7 @@ Linux-only step description
 
 ### Frontmatter
 
-All pages must start with a frontmatter section.
+All content pages must start with a frontmatter section.
 
 ```
 ---
