@@ -216,6 +216,8 @@ The Sensu docs use platforms blocks (example: `{{< platformBlock "Ubuntu/Debian"
 To create multi-platform content, add `platformContent = true` and `platforms = ["Platform Name 1", "Platform Name 2"]` to the page frontmatter. This creates a platform-selector dropdown at the top of the page.
 Then add platform tags to indicate platform content blocks.
 
+For example:
+
 ```
 {{< platformBlock "Linux" >}}
 
