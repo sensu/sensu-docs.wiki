@@ -158,9 +158,7 @@ These templates originated with the Sensu 2.x documentation structure doc by [Me
 
 ## Code samples
 
-**DO** use `{{< highlight text >}}` tags to indicate code samples and assign a [syntax highlighter](https://gohugo.io/content-management/syntax-highlighting).
-
-**DO** make it obvious what the command does by including a description.
+**DO** use highlight tags to indicate code samples and assign a [syntax highlighter](https://gohugo.io/content-management/syntax-highlighting).
 
 **DO** separate commands from output using a description.
 
