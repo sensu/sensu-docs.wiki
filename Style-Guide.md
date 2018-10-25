@@ -46,7 +46,7 @@ See the [installation guide][1].
 # Link to the current version in the current section
 [1]: ../overview
 
-# Link to the current version in another specification
+# Link to the current version in another section
 [1]: ../../installation/overview
 ```
 
