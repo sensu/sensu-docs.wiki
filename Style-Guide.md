@@ -202,12 +202,12 @@ where `<entity-name>` is the name of one of your entities.
 
 ### Validation
 
-You can see any validation errors detected by [syntax highlighter] when previewing the site locally.
+You can see any validation errors detected by [the syntax highlighter]((https://github.com/alecthomas/chroma)) when previewing the site locally.
 Any red highlighting will also appear on the live site, so be sure to resolve any errors, by specifying `text` as the highlighter if you need to.
 
-The Sensu docs also includes a python-based JSON validation that TravisCI runs when testing PRs.
+The Sensu docs also includes a python-based JSON validator that TravisCI runs when testing PRs.
 Because it looks for code samples marked with `{{< highlight json >}}`, it's important that you only use that tag for valid JSON samples, otherwise use `{{< highlight text >}}`.
-To see errors detected by the JSON validation (causing your PR to fail its checks), see the page for your PR within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
+To see errors detected by the JSON validator, see the page for your pull request within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
 
 ## Multi-platform content
 
