@@ -238,7 +238,7 @@ sc restart sensu-agent
 {{< platformBlockClose >}}
 ```
 
-The page shows both platform block by default, so make sure to introduce each block with a heading.
+By default, the site shows all platform blocks, so make sure to introduce each block with a heading.
 
 ## Callouts
 
