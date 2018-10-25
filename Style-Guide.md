@@ -9,7 +9,7 @@ The Sensu docs use [US English](https://github.com/sensu/sensu-docs/issues/172),
 Sensu docs style follows the internal [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#heading=h.mggumz8guvzo) and defaults to its recommendations.
 
 - [Quick start](#sensu-docs-style-quick-start)
-- [Templates](#templates)
+- [Page templates](#templates)
 	- [Frontmatter](#frontmatter)
 	- [Sensu Go guide template](#sensu-go-guide-template)
 	- [Sensu Go reference template](#sensu-go-reference-template)
