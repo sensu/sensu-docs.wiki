@@ -6,7 +6,7 @@ If you haven't yet, please read through our [contributing guide](https://github.
 If you're new (Welcome!), check out the [quick start](#sensu-docs-style-quick-start) and feel free to ask any questions by [opening an issue](https://github.com/sensu/sensu-docs/issues/new) or dropping by in #documentation in the [Sensu community Slack](http://slack.sensu.io/).
 
 The Sensu docs use [US English](https://github.com/sensu/sensu-docs/issues/172), [Hugo static site generation](https://gohugo.io/documentation/) (including [Blackfriday Markdown](https://github.com/russross/blackfriday), [Go templates](https://golang.org/pkg/html/template/), and [Chroma syntax highlighting](https://github.com/alecthomas/chroma)), [TravisCI](https://travis-ci.org/sensu/sensu-docs) continuous integration, and [Heroku](https://dashboard.heroku.com/apps/sensu-docs-site) deployment.
-Sensu docs style follows the internal Sensu style guide and defaults to its recommendations.
+Sensu docs style follows the internal [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#heading=h.mggumz8guvzo) and defaults to its recommendations.
 
 - [Quick start](#sensu-docs-style-quick-start)
 - [Templates](#templates)
