@@ -30,7 +30,7 @@ Sensu docs style follows the internal [Sensu voice, tone, and style guide](https
 | Make it obvious and scannable.  | Write long paragraphs.   |
 | Refer to the reader as "you".  | Use passive voice.  |
 
-### Codes samples
+### Code samples
 
 ```
 {{< highlight shell >}}
