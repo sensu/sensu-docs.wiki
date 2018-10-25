@@ -105,6 +105,12 @@ menu:
 | `platformContent`   |  | Boolean indicating whether the page should include a platform-switching dropdown at the top of the page, default = false  |
 | `platforms`   |   | Array of comma-separated strings representing platform names |
 
+### Headings
+
+- `##`: major headings
+- `###`: subheadings
+- `####`: as needed
+
 ### Sensu Go guide template
 Basic guides in the format How to X with Y. This is the place where we tell users what they need to know before they even get started. They should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl in order to cover the most common use cases.
 
