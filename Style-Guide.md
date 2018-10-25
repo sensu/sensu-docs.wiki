@@ -59,7 +59,7 @@ text    | text
 text    | text
 ```
 
-### Platform blocks
+### Multi-platform content
 
 ```
 {{< platformBlock "Linux" >}}
