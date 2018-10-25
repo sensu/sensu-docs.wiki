@@ -1,6 +1,3 @@
-Sensu docs style guide
-======================
-
 Thank you for your interest in contributing to the Sensu docs!
 If you haven't yet, please read through our [contributing guide](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md) and [code of conduct](https://sensu.io/conduct).
 If you're new (Welcome!), check out the [quick start](#sensu-docs-style-quick-start) and feel free to ask any questions by [opening an issue](https://github.com/sensu/sensu-docs/issues/new) or dropping by in #documentation in the [Sensu community Slack](http://slack.sensu.io/).
