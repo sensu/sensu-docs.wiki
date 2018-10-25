@@ -201,7 +201,7 @@ Any red highlighting will also appear on the live site, so be sure to resolve an
 
 The Sensu docs also includes a python-based JSON validation that TravisCI runs when testing PRs.
 Because it looks for code samples marked with `{{< highlight json >}}`, it's important that you only use that tag for valid JSON samples, otherwise use `{{< highlight text >}}`.
-To see errors detected by the JSON validation (causing your PR to fail its checks), see the page for your PR within [].
+To see errors detected by the JSON validation (causing your PR to fail its checks), see the page for your PR within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
 
 ## Multi-platform content
 
