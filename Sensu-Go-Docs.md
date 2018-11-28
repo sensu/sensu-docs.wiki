@@ -1,0 +1,3 @@
+- JSON examples in reference docs are in wrapped-json format
+- All examples in api docs are in json format
+- Examples in guides use sensuctl commands
