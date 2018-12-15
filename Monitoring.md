@@ -1,6 +1,6 @@
 Current monitoring as of 12/2018:
 
-- Pingdom uptime check with Slack, PagerDuty, and SMS alerts [playbook](https://github.com/sensu/reliability/wiki/How-to-Respond-to-a-Docs-Outage)
+- Pingdom uptime check with Slack, PagerDuty, and SMS alerts
 - Pingdom real-user monitoring
 - [Heroku metrics](https://dashboard.heroku.com/apps/sensu-docs-site/metrics/web?ending=0-hours-ago&starting=168-hours-ago) with email alerts
 
@@ -28,7 +28,7 @@ Current monitoring as of 12/2018:
 
 ---
 
-## How the alert works
+## How the Pingdom alerts work
 
 Pingdom checks whether the site is up every minute. Once the site is down for five minutes, Pingdom sends an alert to:
 
