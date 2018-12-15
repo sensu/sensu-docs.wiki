@@ -12,11 +12,13 @@ Current monitoring as of 12/2018:
 
 ### Metrics
 
+- Collect data for an uptime metric.
+
 ### Alerts
 
-### To do
-
-- [ ] Define thresholds for alerting based on slow load times
+- Send an alert if the docs site in unreachable.
+- Send an alert if the docs site is load unacceptably slowly.
+- Send an alert if a dependency of the docs site is unavailable.
 
 ---
 
