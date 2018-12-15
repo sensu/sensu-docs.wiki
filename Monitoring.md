@@ -20,6 +20,12 @@ Current monitoring as of 12/2018:
 - Send an alert if the docs site is load unacceptably slowly.
 - Send an alert if a dependency of the docs site is unavailable.
 
+### Pipelines
+
+- [Sensu Slack handler](https://github.com/sensu/sensu-slack-handler)
+- [Sensu PagerDuty handler](https://github.com/sensu/sensu-pagerduty-handler)
+- [Sensu Plugins Go check](https://github.com/portertech/sensu-plugins-go)
+
 ---
 
 ## How the alert works
