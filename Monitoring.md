@@ -25,6 +25,8 @@ Current monitoring as of 12/2018:
 - [Sensu Slack handler](https://github.com/sensu/sensu-slack-handler)
 - [Sensu PagerDuty handler](https://github.com/sensu/sensu-pagerduty-handler)
 - [Sensu Plugins Go check](https://github.com/portertech/sensu-plugins-go)
+- Filters
+- Token substitution
 
 ---
 
