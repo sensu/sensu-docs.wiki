@@ -97,7 +97,7 @@ menu:
 | `product`   | X | The product name as corresponds to the [site config file](https://github.com/sensu/sensu-docs/blob/master/config.toml)|
 | `menu`   | X  | The location of the linkTitle in the sidebar according to product, version, and section name  |
 | `linkTitle`   | |  The title that appears in the sidebar, in title case  |
-| `description`   |  |  Description of the page used in the page metadata. For example, this description is part of link unfurling in Slack. |
+| `description`   |  |  Description of the page used in the page metadata. Descriptions should describe what's on the page, include keywords where appropriate, include a CTA (ex: Read the docs to learn more.), and be about 300 characters. For example, this description is part of link unfurling in Slack. |
 | `weight`   | |  Integer that controls the ordering of the page in the sidebar relative to other pages |
 | `platformContent`   |  | Boolean indicating whether the page should include a platform-switching dropdown at the top of the page, default = false  |
 | `platforms`   |   | Array of comma-separated strings representing platform names |
