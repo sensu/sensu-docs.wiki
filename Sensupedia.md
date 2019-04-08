@@ -2,4 +2,6 @@ The CheckConfig message type is the source of truth for check configuration http
 
 Default resources seed.go
 
-Package names sensu-enterprise-go/cmake/packaging.cmake 
+Package names sensu-enterprise-go/cmake/packaging.cmake
+
+Path variable defaults sensu-go/util/path/path.go
