@@ -5,3 +5,4 @@ default resources | sensu-go/backend/seeds/seed.go
 package names | sensu-enterprise-go/cmake/packaging.cmake
 path variable defaults | sensu-go/util/path/path.go
 agent config flags | sensu-go/agent/config.go
+namespaced resource types | sensu-go/api/core/v2/rbac.go
