@@ -6,3 +6,4 @@ package names | sensu-enterprise-go/cmake/packaging.cmake
 path variable defaults | sensu-go/util/path/path.go
 agent config flags | sensu-go/agent/config.go
 namespaced resource types | sensu-go/api/core/v2/rbac.go
+dashboard check schema | sensu-enterprise-go/dashboard/src/app/component/view/CheckFormContent/schema.js
