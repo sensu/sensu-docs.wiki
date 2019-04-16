@@ -20,3 +20,7 @@ The following content within the Sensu Go docs is expected to be the same across
 - Sample app
 - Sandbox
 - Install plugins
+
+## Helpful variables
+
+- `.Section` --> `sensu-go`, `plugins`, etc.
