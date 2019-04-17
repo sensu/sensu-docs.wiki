@@ -23,7 +23,9 @@ hugo new sensu-core
   - `x.x `
   - `x.x.x release notes`
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
-4. When you're ready to promote the new version as the latest version, update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
+4. When you're ready to promote the new version as the latest version:
+  - Update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
+  - Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/themes/hugo-material-docs/layouts/partials/footer_js.html#L95
 
 ### Understanding Front Matter
 Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archetypes, detailed in the next section. For now, I'll explain the current front matter we are using.
