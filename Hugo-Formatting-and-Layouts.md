@@ -20,7 +20,7 @@ hugo new sensu-core
   - `x.x.x_`
   - `version x.x,`
   - `-x.x.x-`
-  - `x.x `
+  - `x.x ` (with trailing space)
   - `x.x.x release notes`
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
 4. When you're ready to promote the new version as the latest version:
