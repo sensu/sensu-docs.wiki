@@ -15,13 +15,14 @@ hugo new sensu-core
   - `product-name-x.x:` (one change per page)
   - `content/product-name/x.x` (one change per sub-directory index page)
   - `menu: "product-name-x.x"` (one change per top-level page)
-3. Clean up the version numbers in the new install instructions, agent reference, backend reference, and API overview.
+3. Clean up the version numbers using the following find-and-replace patterns. The goal should be no lingering instances of `x.x` outside the release notes.
   - `x.x.x/`
   - `x.x.x_`
   - `version x.x,`
   - `-x.x.x-`
   - `x.x ` (with trailing space)
   - `Read the Sensu Go x.x.x release notes`
+  - `x.x/files`
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
 4. When you're ready to promote the new version as the latest version:
   - Update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
