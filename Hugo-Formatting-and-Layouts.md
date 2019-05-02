@@ -24,7 +24,7 @@ hugo new sensu-core
   - `Read the Sensu Go x.x.x release notes`
   - `x.x/files`
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
-4. To ensure that existing pull requests are able to update new versions, select the "update branch" button in each existing pull request. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
+4. After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one. This ensures that existing pull requests are able to update new versions. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
 5. When you're ready to promote the new version as the latest version:
   - Update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
   - Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/themes/hugo-material-docs/layouts/partials/footer_js.html#L95
