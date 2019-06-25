@@ -13,6 +13,7 @@
   - `Read the Sensu Go x.x.x release notes`
   - `x.x/files`
   - `_x.x.x.`
+  - `x.x.x#`
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
 4. After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one. This ensures that existing pull requests are able to update new versions. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
 5. When you're ready to promote the new version as the latest version:
