@@ -4,13 +4,12 @@
   - `product-name-x.x:` (one change per page)
   - `content/product-name/x.x` (one change per sub-directory index page)
   - `menu: "product-name-x.x"` (one change per top-level page)
-3. Clean up scattered mentions of version numbers using the following find-and-replace patterns. The goal should be to have no lingering instances of `x.x` outside the release notes.
+3. **Sensu Go only**: Clean up scattered mentions of version numbers using the following find-and-replace patterns. The goal should be to have no lingering instances of `x.x` outside the release notes and versions page.
   - `x.x.x/`
   - `x.x.x_`
   - `version x.x,`
   - `-x.x.x-`
   - `x.x ` (with trailing space)
-  - `Read the Sensu Go x.x.x release notes`
   - `x.x/files`
   - `_x.x.x.`
   - `x.x.x#`
