@@ -2,6 +2,8 @@ The `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard` d
 
 ### Adding a new version
 
+Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterprise dashboard require you to create a new copy of the docs, update the frontmatter, and update the site config.
+
 1. Create a copy of the latest version directory (ex: `content/sensu-core/1.3`) and rename it with the new version number (ex: `content/sensu-core/2.0`).
 2. Update the necessary frontmatter by find-and-replacing within your new directory for the following:
   - `version: "x.x"` (one change per page)
