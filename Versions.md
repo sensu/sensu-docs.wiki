@@ -1,3 +1,5 @@
+The `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard` docs are 100% duplicated for every minor version.
+
 ### Adding a new version
 
 1. Create a copy of the latest version directory (ex: `content/sensu-core/1.3`) and rename it with the new version number (ex: `content/sensu-core/2.0`).
@@ -6,6 +8,8 @@
   - `product-name-x.x:` (one change per page)
   - `content/product-name/x.x` (one change per sub-directory index page)
   - `menu: "product-name-x.x"` (one change per top-level page)
+
+Available prouduct names: `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard`
 3. **Sensu Go only**: Clean up scattered mentions of version numbers using the following find-and-replace patterns. The goal should be to have no lingering instances of `x.x` outside the release notes and versions page.
   - `x.x.x/`
   - `x.x.x_`
@@ -20,3 +24,5 @@
 5. When you're ready to promote the new version as the latest version:
   - Update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
   - Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
+
+### Images and files
