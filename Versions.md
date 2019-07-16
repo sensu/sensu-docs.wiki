@@ -19,11 +19,7 @@ Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterpri
   - `content/product-name/x.x` (one change per sub-directory index page)
   - `menu: "product-name-x.x"` (one change per top-level page)
 > Available prouduct names: `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard`.
-3. **Sensu Go only**: Clean up scattered mentions of version numbers using the following find-and-replace patterns. The goal should be to have no lingering instances of `x.x` outside the release notes and versions page.
-  - `x.x.x/`
-  - `x.x.x_`
-  - `-x.x.x-`
-  - `_x.x.x.`
+3. **Sensu Go only**: Update version numbers and build ID in the installation docs. Within the `content/product-name/x.x/installation` directory, find-and-replace the prior version number with the new version number in the format `x.x.x`. The build ID is a four-digit number used in the Windows package links; you can find the build ID in the release checklist. 
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add `"2.0" = ["Ubuntu/Debian", "RHEL/CentOS"]` under `[params.products.sensu_core.versions]`.
 4. After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one. This ensures that existing pull requests are able to update new versions. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
 5. When you're ready to promote the new version as the latest version:
