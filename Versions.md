@@ -22,7 +22,6 @@ Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterpri
 3. **Sensu Go only**: Clean up scattered mentions of version numbers using the following find-and-replace patterns. The goal should be to have no lingering instances of `x.x` outside the release notes and versions page.
   - `x.x.x/`
   - `x.x.x_`
-  - `version x.x,`
   - `-x.x.x-`
   - `x.x ` (with trailing space)
   - `x.x/files`
