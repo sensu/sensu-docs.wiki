@@ -10,7 +10,7 @@ Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterpri
   - `product-name-x.x:` (one change per page)
   - `content/product-name/x.x` (one change per sub-directory index page)
   - `menu: "product-name-x.x"` (one change per top-level page)
-Available prouduct names: `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard`.
+> Available prouduct names: `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard`.
 3. **Sensu Go only**: Clean up scattered mentions of version numbers using the following find-and-replace patterns. The goal should be to have no lingering instances of `x.x` outside the release notes and versions page.
   - `x.x.x/`
   - `x.x.x_`
