@@ -1,3 +1,5 @@
+### Adding a new version
+
 1. Create a copy of the latest version directory (ex: `content/sensu-core/1.3`) and rename it with the new version number (ex: `content/sensu-core/2.0`).
 2. Update the necessary frontmatter by find-and-replacing within your new directory for the following:
   - `version: "x.x"` (one change per page)
