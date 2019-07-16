@@ -1,5 +1,11 @@
 The `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard` docs are 100% duplicated for every minor version.
 
+### Objectives
+
+- Users can find accurate documentation for their Sensu version.
+
+### Alert bar
+
 ### Adding a new version
 
 Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterprise dashboard require you to create a new copy of the docs, update the frontmatter, and update the site config.
