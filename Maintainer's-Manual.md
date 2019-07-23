@@ -54,3 +54,7 @@ See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensupedia) for so
 ## Search
 
 The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability team credentials stored in 1Password.
+
+## Diagrams
+
+The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
