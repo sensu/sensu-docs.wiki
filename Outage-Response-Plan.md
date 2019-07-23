@@ -2,7 +2,7 @@
 
 You can deploy the master branch directly from heroku in browser or via command line.
 
-### If Rravis is having issues
+### If Travis is having issues
 
 You can test the hugo build locally using the ‘yarn` command, however this won’t run the JSON validator or any other automated tested tied to the CI process.
 
