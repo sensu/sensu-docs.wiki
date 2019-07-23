@@ -34,3 +34,23 @@ The following content within the Sensu Go docs is expected to be the same across
 ## Helpful variables
 
 - `.Section` --> `sensu-go`, `plugins`, etc.
+
+## User personas
+
+[Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
+
+## User research
+
+- Google Analytics
+- [Qualitative feedback spreadsheet](https://docs.google.com/spreadsheets/d/1fhTYke_fkesU7Ks_i8-jUnhbBu7ubqFtVnUyEZAsIpU/edit#gid=0)
+- Discourse
+- Community Slack
+- Helpscout tickets
+
+## Sensu Go source code
+
+See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensupedia) for source code references for future automation.
+
+## Search
+
+The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability team credentials stored in 1Password.
