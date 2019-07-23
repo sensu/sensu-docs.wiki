@@ -3,10 +3,12 @@
 Sensu docs live primarily at docs.sensu.io, but they also include docs surfaced via bonsai.sensu.io.
 
 Zone 1:
+
     * Core feature docs  at docs.sensu.io
     * Enterprise and supported asset docs  bonsai.sensu.io
 
 Zone 2 :
+
     * Associated project docs like https://github.com/sensu/grafana-sensu-go-datasource
     * Docs for writing Sensu plugins
     * Community plugin docs
