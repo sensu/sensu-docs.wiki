@@ -17,11 +17,10 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [History](#history)
 - [Branding](#branding)
 - [About Sensu](#about-sensu)
-- **More wiki pages** -------------->
 
 ## Overview
 
-Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere in various forms:
+Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere:
 
 * **docs.sensu.io**: Sensu docs
 * **bonsai.sensu.io**: Asset docs  and Bonsai instructions
