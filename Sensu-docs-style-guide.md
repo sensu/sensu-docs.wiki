@@ -27,7 +27,7 @@ Sensu docs style follows the internal [Sensu voice, tone, and style guide](https
 | Make it obvious and scannable.  | Write long paragraphs.   |
 | Refer to the reader as "you".  | Use passive voice.  |
 
-### Code samples
+**Code samples**
 
 ```
 {{< highlight shell >}}
@@ -35,7 +35,7 @@ sensuctl entity list
 {{< /highlight >}}
 ```
 
-### Links
+**Links**
 
 ```
 See the [installation guide][1].
@@ -47,7 +47,7 @@ See the [installation guide][1].
 [1]: ../../installation/overview
 ```
 
-### Tables
+**Tables**
 
 ```
 heading | heading
@@ -56,7 +56,7 @@ text    | text
 text    | text
 ```
 
-### Multi-platform content
+**Multi-platform content**
 
 ```
 {{< platformBlock "Linux" >}}
