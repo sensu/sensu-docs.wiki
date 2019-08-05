@@ -63,7 +63,7 @@ Non-versioned products:
 - Uchiwa: Although the Uchiwa project is versioned, historically the docs have always lived at /uchiwa/1.0. 
 - Plugins: Since this content isn't tied to a single codebase, all plugins content lives at /plugins/1.0.
 
-The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. (See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647.) It might also be prudent to consider changing to a partially-versioned system or using a tool like [Netlify](https://github.com/istio/istio.io#creating-the-release-branch).
+The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. (See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647.) It might also be prudent to consider changing to a partially-versioned system or using a deploy-a-branch pattern using a tool like Netlify ([reference](https://github.com/istio/istio.io#creating-the-release-branch)).
 
 See the [versioning wiki page]().
 
