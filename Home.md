@@ -26,10 +26,10 @@ Sensu docs live primarily at docs.sensu.io, but they also include information st
 * **bonsai.sensu.io**: Asset docs  and Bonsai instructions
 * **[grafana-sensu-go-datasource](https://github.com/sensu/grafana-sensu-go-datasource)** README
 * **[sensu-go-plugin](https://github.com/sensu/sensu-go-plugin)**: Sensu Go plugin skeleton
-* **[sensu/examples]()**: Repo of config examples and usage patterns for Sensu Go
-* **[sensu/sandbox]()**: Source code for the [Vagrant-based sandbox]() and the [Katacoda+Docker sandbox]()
-* **[sensu-kube-demo]()**: Source code for the [K8s tutorial]()
-* **[sensu/katacoda-scenarios]()**: Scenario content for the [Katacoda+Docker sandbox]()
+* **[sensu/examples](https://github.com/sensu/examples)**: Repo of config examples and usage patterns for Sensu Go
+* **[sensu/sandbox](https://github.com/sensu/sandbox)**: Source code for the [Vagrant-based sandbox](https://github.com/sensu/sandbox/tree/master/sensu-go) and the [Katacoda+Docker sandbox](https://github.com/sensu/sandbox/blob/master/sensu-go-docker)
+* **[sensu-kube-demo](https://github.com/sensu/sensu-kube-demo)**: Source code for the [K8s tutorial](https://docs.sensu.io/sensu-go/latest/getting-started/sample-app/)
+* **[sensu/katacoda-scenarios](https://github.com/sensu/katacoda-scenarios)**: Scenario content for the [Katacoda+Docker sandbox](https://docs.sensu.io/sensu-go/latest/getting-started/tutorial/)
 
 ## Organization
 
