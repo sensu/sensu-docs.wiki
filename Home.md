@@ -22,15 +22,14 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 
 Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere in various forms:
 
-* Core feature docs  at docs.sensu.io
-* Enterprise and supported asset docs  bonsai.sensu.io
-* Associated project docs like https://github.com/sensu/grafana-sensu-go-datasource
-* Docs for writing Sensu plugins
-* Community plugin docs
-* sensu/examples: 
-* sensu/sandbox
-* sensu/katacoda-scenarios
-* https://github.com/sensu/sensu-go-plugin
+* **docs.sensu.io**: Sensu docs
+* **bonsai.sensu.io**: Asset docs  and Bonsai instructions
+* **[grafana-sensu-go-datasource](https://github.com/sensu/grafana-sensu-go-datasource)** README
+* **[sensu-go-plugin](https://github.com/sensu/sensu-go-plugin)**: Sensu Go plugin skeleton
+* **[sensu/examples]()**: Repo of config examples and usage patterns for Sensu Go
+* **[sensu/sandbox]()**: Source code for the [Vagrant-based sandbox]() and the [Katacoda+Docker sandbox]()
+* **[sensu-kube-demo]()**: Source code for the [K8s tutorial]()
+* **[sensu/katacoda-scenarios]()**: Scenario content for the [Katacoda+Docker sandbox]()
 
 ## Organization
 
