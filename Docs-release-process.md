@@ -4,10 +4,6 @@ The Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterprise Dashboard d
 
 - Users can find accurate documentation for their Sensu version.
 
-### Alert bar
-
-### Version dropdown
-
 ### Adding a new version
 
 Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterprise Dashboard require you to create a new copy of the docs, update the frontmatter, and update the site config.
@@ -40,5 +36,3 @@ under:
   - Update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
   - Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
   - [**Sensu Go only**] Update the installation guide with the new build ID. The build ID is a four-digit number used in the Windows package links (for example: `4888` for v5.11.0); you can find the build ID in the release checklist.
-
-### Images and files
