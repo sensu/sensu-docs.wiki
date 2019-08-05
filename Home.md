@@ -81,6 +81,12 @@ The docs project include a feature to server the latest version of a given doc b
 
 The latest redirect feature is configured in [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), which must be manually updated to list the latest version of each product to use in the redirect.
 
+#### Version alert
+
+#### Version dropdown
+
+#### Images and files
+
 ### Sections
 
 Within a product and versions, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections include a homepage with an automatically generated list of pages. For example: https://docs.sensu.io/sensu-core/1.8/api. Sections require an `_index.md` file within the section directory ([example](https://github.com/sensu/sensu-docs/blob/master/content/sensu-go/5.12/guides/_index.md)).
