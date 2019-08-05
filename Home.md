@@ -1,6 +1,11 @@
-# Sensu Docs Wiki
-
 Welcome! This wiki is a resource for maintainers of the Sensu docs.
+
+- [Contributing](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md)
+- [Style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide)
+
+---
+
+# Sensu Docs Wiki: Maintainers guide
 
 - [Organization](#organization)
 	- [Home page](#home-page)
