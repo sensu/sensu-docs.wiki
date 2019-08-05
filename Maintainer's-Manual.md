@@ -17,6 +17,36 @@ The top level of organization in the docs are the six products. Product names ar
 
 Product names are defined in a few key locations: config.toml, static/stylesheets/homepage.css, static.json, footer.js. See [this PR](https://github.com/sensu/sensu-docs/pull/875) as a reference for creating new products or changing product names.
 
+### Sensu product dimensions
+
+service
+	agent
+	backend
+	sensuctl
+platform
+	generic linux
+	specific linux
+	windows
+	macOS
+artifact
+	binary
+	package
+	Docker image
+	Build from source
+use case
+	containers
+	bare metal
+	VM
+	config management
+support level
+	supported
+	available
+	not supported
+tier
+	OSS (engine)
+	free
+	licensed
+
 ## Versioning
 
 Within each product, docs are versioned through 100% duplication, which means that for every version of each product, we have a folder containing all the docs. Version numbers are included in the url.
