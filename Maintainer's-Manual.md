@@ -99,6 +99,14 @@ The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability
 
 The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
 
+## Sandbox
+
+The sandbox currently includes a basic monitoring-event-pipline style workflow that can be summarized as follows:
+
+- Create events using the events API
+- Handle API-created events
+- Add an agent and create a check to collect metrics
+
 ## History
 
 The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site in March 2018. 
