@@ -109,4 +109,10 @@ The sandbox currently includes a basic monitoring-event-pipline style workflow t
 
 ## History
 
-The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site in March 2018. 
+The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site in March 2018.
+
+## Future design ideas
+
+* Sensuctl docs design: A slot-machine style command builder that produces docs for different combinations 
+* Reference docs design: An expandable, contractable config template with built in docs using the data used for the dashboard form generator. See Nest API explorer: https://developers.nest.com/documentation/api-reference
+
