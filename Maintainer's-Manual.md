@@ -19,6 +19,7 @@ Product names are defined in a few key locations: config.toml, static/stylesheet
 
 ### Sensu product dimensions
 
+```
 service
 	agent
 	backend
@@ -46,6 +47,7 @@ tier
 	OSS (engine)
 	free
 	licensed
+```
 
 ## Versioning
 
