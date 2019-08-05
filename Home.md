@@ -63,7 +63,7 @@ Non-versioned products:
 - Uchiwa: Although the Uchiwa project is versioned, historically the docs have always lived at /uchiwa/1.0. 
 - Plugins: Since this content isn't tied to a single codebase, all plugins content lives at /plugins/1.0.
 
-The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. (See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647.) It might also be prudent to consider changing to a partially-versioned system or using a deploy-a-branch pattern using a tool like Netlify ([reference](https://github.com/istio/istio.io#creating-the-release-branch)).
+The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. (See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647.) It might also be prudent to consider changing to a partially-versioned system or a deploy-a-branch pattern using a tool like Netlify ([reference](https://github.com/istio/istio.io#creating-the-release-branch)).
 
 See the [versioning wiki page]().
 
@@ -74,6 +74,20 @@ See the [versioning wiki page]().
 - For important security-related updates, update all versions.
 
 Remember: find-and-replace is your friend!
+
+### Sections
+
+Within a product and versions, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections include a homepage with an automatically generated list of pages. For example: https://docs.sensu.io/sensu-core/1.8/api. Sections require an `_index.md` file within the section directory ([example](https://github.com/sensu/sensu-docs/blob/master/content/sensu-go/5.12/guides/_index.md)).
+
+### Pages
+
+Docs are written as markdown files with extension `.md`. See the style guide.
+
+## Redirects
+
+
+
+## About Sensu
 
 ### Sensu product dimensions
 
@@ -106,25 +120,6 @@ tier
 	free
 	licensed
 ```
-
-## Versioning
-
-Within each product, docs are versioned through 100% duplication, which means that for every version of each product, we have a folder containing all the docs. Version numbers are included in the url.
-
-When making updates to multiple versions of the docs, find and replace is your friend!
-
-### Sensu Go versioning
-
-The following content within the Sensu Go docs is expected to be the same across versions. Other content is likely to have differences between versions.
-
-- Index page
-- Get started with Sensu
-- Glossary
-- FAQs
-- Media
-- Sample app
-- Sandbox
-- Install plugins
 
 ## Helpful variables
 
