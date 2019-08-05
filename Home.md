@@ -1,8 +1,12 @@
-# Sensu Docs Manual
+# Sensu Docs Wiki
+
+Welcome! This wiki is a resource for maintainers of the Sensu docs.
+
+[toc]
 
 ## Overview
 
-Sensu docs live primarily at docs.sensu.io, but they also include docs for associated projects:
+Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere in various forms:
 
 * Core feature docs  at docs.sensu.io
 * Enterprise and supported asset docs  bonsai.sensu.io
@@ -142,3 +146,5 @@ The Sensu docs were originally part of the sensu/website project. They moved to 
 * Reference docs design: An expandable, contractable config template with built in docs using the data used for the dashboard form generator. See Nest API explorer: https://developers.nest.com/documentation/api-reference
 
 ### Changelogs
+
+### Branding
