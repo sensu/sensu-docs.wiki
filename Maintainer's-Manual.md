@@ -11,9 +11,25 @@ Sensu docs live primarily at docs.sensu.io, but they also include docs for assoc
 * sensu/sandbox
 * sensu/katacoda-scenarios
 
-## Products
+## Organization
 
-The top level of organization in the docs are the six products. Product names are included in the url and cannot partially match another product name. The current six-product limitation is imposed by the design of the homepage, but the site itself is capable of supporting more or fewer products.
+The docs site is organized by product, version, and section.
+
+```
+# URL structure
+https://docs.sensu.io/{ product name }/{ version number }/{ section name }/{ page name }
+
+# Example
+https://docs.sensu.io/sensu-go/5.11/api/overview
+```
+
+### Products
+
+- Sensu Go: Documentation for and . This is our most important content.
+- Plugins: Originally created as a companion to the [Sensu Plugins organization](), these docs were ported over from http://sensu-plugins.io/ in mid-2018 and haven't been updated much since. They need to be updated to include Sensu Go and re-organized to be a helpful guide for people creating and maintaining Sensu plugins overall (in the Sensu Plugins org, through Bonsai, and otherwise).
+- Sensu Core: Documentation for . This project is reaching EOL on December 31, 2018. See the EOL milestone for specifics.
+- Sensu Core: Documentation for . This project is reaching EOL on December 31, 2018. See the EOL milestone for specifics.
+- Sensu Core: Documentation for . This project is reaching EOL on December 31, 2018. See the EOL milestone for specifics.
 
 Product names are defined in a few key locations: config.toml, static/stylesheets/homepage.css, static.json, footer.js. See [this PR](https://github.com/sensu/sensu-docs/pull/875) as a reference for creating new products or changing product names.
 
@@ -116,3 +132,4 @@ The Sensu docs were originally part of the sensu/website project. They moved to 
 * Sensuctl docs design: A slot-machine style command builder that produces docs for different combinations 
 * Reference docs design: An expandable, contractable config template with built in docs using the data used for the dashboard form generator. See Nest API explorer: https://developers.nest.com/documentation/api-reference
 
+### Changelogs
