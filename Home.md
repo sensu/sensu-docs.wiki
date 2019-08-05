@@ -16,6 +16,7 @@ Sensu docs live primarily at docs.sensu.io, but they also include information st
 * sensu/examples: 
 * sensu/sandbox
 * sensu/katacoda-scenarios
+* https://github.com/sensu/sensu-go-plugin
 
 ## Organization
 
@@ -37,12 +38,12 @@ https://docs.sensu.io/sensu-go/5.11/api/overview
 
 ### Products
 
-- [Sensu Go](): Documentation for and . This is our most important content.
-- [Plugins: Originally created as a companion to the [Sensu Plugins organization](), these docs were ported over from http://sensu-plugins.io/ in mid-2018 and haven't been updated much since. They need to be updated to include Sensu Go and re-organized to be a helpful guide for people creating and maintaining Sensu plugins overall (in the Sensu Plugins org, through Bonsai, and otherwise).
-- [Sensu Core](): Documentation for . This project is reaching EOL on December 31, 2018. See the EOL milestone for specifics.
-- [Uchiwa](): Documentation for . This project is reaching EOL on December 31, 2018. See the EOL milestone for specifics.
-- [Sensu Enterprise](): Documentation for . This project is reaching EOL on March 31, 2020. See the EOL milestone for specifics.
-- [Sensu Enterprise Dashboard](): Documentation for . This project is reaching EOL on March 31, 2020. See the EOL milestone for specifics.
+- [Sensu Go](https://docs.sensu.io/sensu-go): Documentation for https://github.com/sensu/sensu-go and https://github.com/sensu/sensu-enterprise-go. This is our highest priority and most active content.
+- [Plugins](https://docs.sensu.io/plugins Originally created as a companion to the [Sensu Plugins organization](https://github.com/sensu-plugins), these docs were ported over from http://sensu-plugins.io/ in mid-2018 and haven't been updated much since. They need to be updated to include Sensu Go and re-organized to be a helpful guide for people creating and maintaining Sensu plugins overall (in the Sensu Plugins org, through Bonsai, and otherwise).
+- [Sensu Core](https://docs.sensu.io/sensu-core): Documentation for https://github.com/sensu/sensu and related projects like https://github.com/sensu/sensu-omnibus. This project is reaching [EOL on December 31, 2019](https://github.com/sensu/sensu-docs/milestone/34). 
+- [Uchiwa](https://docs.sensu.io/uchiwa): Documentation for https://github.com/sensu/uchiwa. This project is reaching EOL on December 31, 2019. See the EOL milestone for specifics.
+- [Sensu Enterprise](https://docs.sensu.io/sensu-enterprise): Documentation for https://github.com/sensu/sensu-enterprise. This project is reaching EOL on March 31, 2020. See the EOL milestone for specifics.
+- [Sensu Enterprise Dashboard](): Documentation for https://github.com/sensu/sensu-enterprise-dashboard. This project is reaching EOL on March 31, 2020. See the EOL milestone for specifics.
 
 Product names are defined in a few key locations: config.toml, static/stylesheets/homepage.css, static.json, footer.js. See [this PR](https://github.com/sensu/sensu-docs/pull/875) as a reference for creating new products or changing product names.
 
