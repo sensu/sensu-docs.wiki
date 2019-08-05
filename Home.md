@@ -1,3 +1,5 @@
+# Sensu Docs Manual
+
 ## Overview
 
 Sensu docs live primarily at docs.sensu.io, but they also include docs for associated projects:
