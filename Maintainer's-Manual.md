@@ -75,6 +75,7 @@ The following content within the Sensu Go docs is expected to be the same across
 ## User personas
 
 - [Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
+- [Company strategy docs with personas](https://docs.google.com/document/d/1RR6KTO8KiQ8HkYovHsgaQXdm8qP_j-rxENsNp-ioIcY/edit?ts=5cedaca1#heading=h.wx5kozb9r3bs)
 - Model-based thinkers
 
 
