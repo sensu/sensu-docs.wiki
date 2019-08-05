@@ -47,6 +47,32 @@ https://docs.sensu.io/sensu-go/5.11/api/overview
 
 Product names are defined in a few key locations: config.toml, static/stylesheets/homepage.css, static.json, footer.js. See [this PR](https://github.com/sensu/sensu-docs/pull/875) as a reference for creating new products or changing product names.
 
+### Versions
+
+Within each product, docs are versioned through 100% duplication, which means that for every version of each product, we have a folder containing all the docs.
+
+Versioned products:
+
+- Sensu Go (starts at 5.0)
+- Sensu Core
+- Sensu Enteprise (starts at 2.6)
+- Sensu Enteprise Dashboard (starts at 2.9)
+
+Non-versioned products:
+
+- Uchiwa: Although the Uchiwa project is versioned, historically the docs have always lived at /uchiwa/1.0. 
+- Plugins: Since this content isn't tied to a single codebase, all plugins content lives at /plugins/1.0.
+
+The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647. Remember: find-and-replace is your friend.
+
+See the [versioning wiki page]().
+
+#### Which versions do I need to update?
+
+- For usability and consistency updates, at a minimum, update the current version and any pre-releases versions. Bonus points for updating all versions supported under the Sensu License (current version + three previous minor versions).
+- For undocumented features, update all versions.
+- For important security-related updates, update all versions.
+
 ### Sensu product dimensions
 
 ```
