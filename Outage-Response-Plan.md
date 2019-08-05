@@ -8,5 +8,5 @@ You can test the hugo build locally using the ‘yarn` command, however this won
 
 ### If Heroku is having issues
 
-In this case, the site is probably down. You may need to wait until Heroku's issues are resolved for the site to come back up.
+In this case, the site is probably down. You may need to wait until Heroku's issues are resolved for the site to come back up. You can try restarting all dynos through Heroku (main sensu-docs view, More menu).
 
