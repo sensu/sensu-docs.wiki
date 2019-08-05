@@ -1,3 +1,5 @@
+## Sensupedia
+
 | Element | Source
 | --- | --- |
 source of truth for check configuration  | sensu-go/api/core/v2/check.proto
