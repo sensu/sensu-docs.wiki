@@ -2,7 +2,21 @@
 
 Welcome! This wiki is a resource for maintainers of the Sensu docs.
 
-[toc]
+- [Organization](#organization)
+	- [Home page](#home-page)
+	- [Products](#products)
+	- [Versions](#versions)
+	- [Sections](#sections)
+	- [Pages](#pages)
+- [Redirects](#redirects)
+- [Templating](#templating)
+- [Audience](#audience)
+- [Search](#search)
+- [Diagrams](#diagrams)
+- [Sandbox](#sandbox)
+- [History](#history)
+- [Branding](#branding)
+- [About Sensu](#about-sensu)
 
 ## Overview
 
