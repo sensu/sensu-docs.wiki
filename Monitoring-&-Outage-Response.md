@@ -1,3 +1,8 @@
+The Sensu docs are monitored using the Sensu CR Caviar project.
+
+- https://github.com/sensu/monitoring-caviar
+- https://docs.sensu.io/sensu-go/latest/getting-started/demo/
+
 ### If GitHub is having issues
 
 You can deploy the master branch directly from heroku in browser or via command line.
