@@ -17,6 +17,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [History](#history)
 - [Branding](#branding)
 - [About Sensu](#about-sensu)
+- **More wiki pages** -------------->
 
 ## Overview
 
