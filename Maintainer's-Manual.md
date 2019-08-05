@@ -23,6 +23,12 @@ https://docs.sensu.io/{ product name }/{ version number }/{ section name }/{ pag
 https://docs.sensu.io/sensu-go/5.11/api/overview
 ```
 
+### Home page
+- URL: https://docs.sensu.io/
+- Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/index.html
+- Styles: https://github.com/sensu/sensu-docs/blob/master/static/stylesheets/scss/_product-grid.scss
+- Content: https://github.com/sensu/sensu-docs/blob/master/config.toml
+
 ### Products
 
 - [Sensu Go](): Documentation for and . This is our most important content.
