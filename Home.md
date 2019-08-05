@@ -63,7 +63,7 @@ Non-versioned products:
 - Uchiwa: Although the Uchiwa project is versioned, historically the docs have always lived at /uchiwa/1.0. 
 - Plugins: Since this content isn't tied to a single codebase, all plugins content lives at /plugins/1.0.
 
-The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647. Remember: find-and-replace is your friend.
+The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. (See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647.) It might also be prudent to consider changing to a partially-versioned system or using a tool like [Netlify](https://github.com/istio/istio.io#creating-the-release-branch).
 
 See the [versioning wiki page]().
 
@@ -72,6 +72,8 @@ See the [versioning wiki page]().
 - For usability and consistency updates, at a minimum, update the current version and any pre-releases versions. Bonus points for updating all versions supported under the Sensu License (current version + three previous minor versions).
 - For undocumented features, update all versions.
 - For important security-related updates, update all versions.
+
+Remember: find-and-replace is your friend!
 
 ### Sensu product dimensions
 
