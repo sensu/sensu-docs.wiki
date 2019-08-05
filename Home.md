@@ -83,13 +83,26 @@ The latest redirect feature is configured in [static.json](https://github.com/se
 
 #### Version alert
 
+The version alert bar appears if you're viewing a version other than the latest; selecting it takes you to the latest version of the page. It can be dismissed, but the dismissed-state does not persist when navigating to other pages.
+
+- Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/alertSection.html
+- Javascript: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/alert.html
+
 #### Version dropdown
+
+Users can switch versions using the dropdown. Because the version dropdown is available on every page, it can create broken links for pages that don't exist in previous versions.
+
+- Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/productVersionDropdown.html
 
 #### Images and files
 
+Images are not versioned within the docs project. Images live at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
+
+Files have the option to be versioned or not. To create a versioned file, add the file to a `/files` directory within the version directory ([example](https://github.com/sensu/sensu-docs/tree/master/content/sensu-go/5.12/files)). To create a not versioned file, add the file to [`/static/files`](https://github.com/sensu/sensu-docs/tree/master/static/files).
+
 ### Sections
 
-Within a product and versions, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections include a homepage with an automatically generated list of pages. For example: https://docs.sensu.io/sensu-core/1.8/api. Sections require an `_index.md` file within the section directory ([example](https://github.com/sensu/sensu-docs/blob/master/content/sensu-go/5.12/guides/_index.md)).
+Within a product and version, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections include a homepage with an automatically generated list of pages. For example: https://docs.sensu.io/sensu-core/1.8/api. Sections require an `_index.md` file within the section directory ([example](https://github.com/sensu/sensu-docs/blob/master/content/sensu-go/5.12/guides/_index.md)).
 
 ### Pages
 
@@ -97,9 +110,58 @@ Docs are written as markdown files with extension `.md`. See the style guide.
 
 ## Redirects
 
+To redirect a URL, use Hugo's [aliases frontmatter attribute](https://gohugo.io/content-management/urls/#aliases).
+You can also use [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json) to apply redirects using URL matching.
 
+## Templating
+
+Here are some helpful variables when writing [Hugo templates]().
+
+- `.Section` --> `sensu-go`, `plugins`, etc.
+
+## Audience
+
+- [Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
+- [Company strategy docs with personas](https://docs.google.com/document/d/1RR6KTO8KiQ8HkYovHsgaQXdm8qP_j-rxENsNp-ioIcY/edit?ts=5cedaca1#heading=h.wx5kozb9r3bs)
+- Model-based thinkers
+
+### User research
+
+- Google Analytics
+- [Qualitative feedback spreadsheet](https://docs.google.com/spreadsheets/d/1fhTYke_fkesU7Ks_i8-jUnhbBu7ubqFtVnUyEZAsIpU/edit#gid=0)
+- Discourse
+- Community Slack
+- Helpscout tickets
+
+## Search
+
+The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability team credentials stored in 1Password.
+
+## Diagrams
+
+The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
+
+## Sandbox
+
+The sandbox currently includes a basic monitoring-event-pipline style workflow that can be summarized as follows:
+
+- Create events using the events API
+- Handle API-created events
+- Add an agent and create a check to collect metrics
+
+## History
+
+The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site in March 2018.
+
+## Branding
+
+- [Sensu <3s docs sticker files]()
 
 ## About Sensu
+
+### Sensu Go source code
+
+See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensupedia) for source code references for future automation.
 
 ### Sensu product dimensions
 
@@ -132,55 +194,3 @@ tier
 	free
 	licensed
 ```
-
-## Helpful variables
-
-- `.Section` --> `sensu-go`, `plugins`, etc.
-
-## User personas
-
-- [Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
-- [Company strategy docs with personas](https://docs.google.com/document/d/1RR6KTO8KiQ8HkYovHsgaQXdm8qP_j-rxENsNp-ioIcY/edit?ts=5cedaca1#heading=h.wx5kozb9r3bs)
-- Model-based thinkers
-
-
-## User research
-
-- Google Analytics
-- [Qualitative feedback spreadsheet](https://docs.google.com/spreadsheets/d/1fhTYke_fkesU7Ks_i8-jUnhbBu7ubqFtVnUyEZAsIpU/edit#gid=0)
-- Discourse
-- Community Slack
-- Helpscout tickets
-
-## Sensu Go source code
-
-See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensupedia) for source code references for future automation.
-
-## Search
-
-The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability team credentials stored in 1Password.
-
-## Diagrams
-
-The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
-
-## Sandbox
-
-The sandbox currently includes a basic monitoring-event-pipline style workflow that can be summarized as follows:
-
-- Create events using the events API
-- Handle API-created events
-- Add an agent and create a check to collect metrics
-
-## History
-
-The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site in March 2018.
-
-## Future design ideas
-
-* Sensuctl docs design: A slot-machine style command builder that produces docs for different combinations 
-* Reference docs design: An expandable, contractable config template with built in docs using the data used for the dashboard form generator. See Nest API explorer: https://developers.nest.com/documentation/api-reference
-
-### Changelogs
-
-### Branding
