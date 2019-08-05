@@ -5,7 +5,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 
 ---
 
-# Sensu Docs Wiki: Maintainers guide
+# Sensu docs wiki
 
 - [Organization](#organization)
 	- [Home page](#home-page)
