@@ -1,12 +1,15 @@
 ## Overview
 
-Sensu docs live primarily at docs.sensu.io, but they also include docs for associated projects and plugins.
+Sensu docs live primarily at docs.sensu.io, but they also include docs for associated projects:
 
 * Core feature docs  at docs.sensu.io
 * Enterprise and supported asset docs  bonsai.sensu.io
 * Associated project docs like https://github.com/sensu/grafana-sensu-go-datasource
 * Docs for writing Sensu plugins
 * Community plugin docs
+* sensu/examples: 
+* sensu/sandbox
+* sensu/katacoda-scenarios
 
 ## Products
 
@@ -17,6 +20,8 @@ Product names are defined in a few key locations: config.toml, static/stylesheet
 ## Versioning
 
 Within each product, docs are versioned through 100% duplication, which means that for every version of each product, we have a folder containing all the docs. Version numbers are included in the url.
+
+When making updates to multiple versions of the docs, find and replace is your friend!
 
 ### Sensu Go versioning
 
@@ -37,7 +42,9 @@ The following content within the Sensu Go docs is expected to be the same across
 
 ## User personas
 
-[Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
+- [Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
+- Model-based thinkers
+
 
 ## User research
 
@@ -58,3 +65,7 @@ The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability
 ## Diagrams
 
 The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
+
+## History
+
+The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site in March 2018. 
