@@ -151,13 +151,34 @@ The Sensu docs use Algolia DocSearch. Log in at algolia.com with the Reliability
 
 The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
 
-## Sandbox
+## Sensu Go getting started content
 
-The sandbox currently includes a basic monitoring-event-pipline style workflow that can be summarized as follows:
+- **Katacoda+Docker monitoring-event-pipeline tutorial**
+  - Tutorial: https://docs.sensu.io/sensu-go/latest/getting-started/tutorial
+  - Content: https://github.com/sensu/katacoda-scenarios/tree/master/sandbox
+  - Content milestone: https://github.com/sensu/katacoda-scenarios/milestone/1
+  - Source: https://github.com/sensu/sandbox/tree/master/sensu-go-docker
+  - Source enhancement ideas: https://github.com/sensu/sandbox/issues/58
+- **Vagrant monitoring-event-pipeline tutorial**
+  - Content: https://docs.sensu.io/sensu-go/latest/getting-started/learn-sensu
+  - Source: https://github.com/sensu/sandbox/tree/master/sensu-go
+- **Kubernetes+Sample app container-and-application-monitoring tutorial**
+  - Content: https://docs.sensu.io/sensu-go/latest/getting-started/sample-app
+  - Source: https://github.com/sensu/sensu-kube-demo
+- **Sensu+Prometheus metrics tutorial**
+  - Content: https://docs.sensu.io/sensu-go/latest/getting-started/prometheus-metrics
+  - Source: https://docs.sensu.io/sensu-go/latest/files/up_or_down_dashboard.json
+- **Live demo**
+  - Content: https://docs.sensu.io/sensu-go/latest/getting-started/demo
+  - Source: https://github.com/sensu/monitoring-caviar
 
-- Create events using the events API
-- Handle API-created events
-- Add an agent and create a check to collect metrics
+The Sensu monitoring-event-pipeline workflow can be summarized as follows:
+
+1. Create events using the events API
+2. Handle API-created events
+3. Add an agent and create a check to collect metrics
+
+See the [Katacoda wiki page](https://github.com/sensu/reliability/wiki/Katacoda).
 
 ## History
 
