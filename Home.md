@@ -104,15 +104,21 @@ Users can switch versions using the dropdown. Because the version dropdown is av
 
 - Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/productVersionDropdown.html
 
-#### Images and files
-
-Images are not versioned within the docs project. Images live at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
-
-Files have the option to be versioned or not. To create a versioned file, add the file to a `/files` directory within the version directory ([example](https://github.com/sensu/sensu-docs/tree/master/content/sensu-go/5.12/files)). To create a not versioned file, add the file to [`/static/files`](https://github.com/sensu/sensu-docs/tree/master/static/files).
-
 ### Sections
 
 Within a product and version, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections include a homepage with an automatically generated list of pages. For example: https://docs.sensu.io/sensu-core/1.8/api. Sections require an `_index.md` file within the section directory ([example](https://github.com/sensu/sensu-docs/blob/master/content/sensu-go/5.12/guides/_index.md)).
+
+Sensu Go sections:
+
+* Landing Page (top level)
+* Release notes (top level)
+* Getting Started
+* Installation
+* Guides
+* Dashboard
+* API
+* Sensuctl
+* Reference
 
 ### Pages
 
@@ -122,6 +128,23 @@ Docs are written as markdown files with extension `.md`. See the style guide.
 
 To redirect a URL, use Hugo's [aliases frontmatter attribute](https://gohugo.io/content-management/urls/#aliases).
 You can also use [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json) to apply redirects using URL matching.
+
+## Images
+
+Images are not versioned within the docs project. Images live at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
+
+Files have the option to be versioned or not. To create a versioned file, add the file to a `/files` directory within the version directory ([example](https://github.com/sensu/sensu-docs/tree/master/content/sensu-go/5.12/files)). To create a not versioned file, add the file to [`/static/files`](https://github.com/sensu/sensu-docs/tree/master/static/files).
+
+```
+# Reference an image in /static/images
+<div style="text-align:center">
+<img alt="Sensu Clustered Architecture" title="Clustered Sensu Go Backend with Embedded etcd." src="/images/clustered_architecture.svg" width="800 px">
+</div>
+<!-- Diagram source: https://www.lucidchart.com/documents/edit/475f950e-2770-4bf7-af73-57bc834cebdd -->
+
+# Reference a file in a versioned /files directory
+See the [example config file](../../files/agent.yml) for flags and defaults.
+```
 
 ## Templating
 
