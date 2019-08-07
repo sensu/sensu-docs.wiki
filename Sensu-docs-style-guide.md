@@ -181,6 +181,25 @@ sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000
 
 **DO** use comments within code samples to provide important context and enable scanning.
 
+### Language toggler
+Use the language toggler to create a code sample with tabs for difference languages or platforms.
+
+```
+{{< language-toggle >}}
+
+{{< highlight "Tab 1" >}}
+Hello, world!
+{{< /highlight >}}
+
+{{< highlight "Tab 2" >}}
+Hello, world!
+{{< /highlight >}}
+
+{{< /language-toggle >}}
+```
+
+Code samples labelled as {{< highlight json >}} must be valid JSON.
+
 ### Use angle brackets for placeholders
 
 Use angle brackets for placeholders, and tell the reader what a placeholder represents.
