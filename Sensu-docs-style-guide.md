@@ -175,11 +175,11 @@ sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000
 {{< /highlight >}}
 ```
 
-**DO** prepend `sudo` if the command needs to be run as root or add a note for platforms where that doesn’t work.
-
 **DON'T** prepend the command prompt (`$`) unless the command is presented in the same block as its output. Better yet, introduce the output with a description.
 
 **DON'T** include any indentation within highlight tags. This causes commands to fail when copy-pasted from the docs.
+
+**DO** use comments within code samples to provide important context and enable scanning.
 
 ### Use angle brackets for placeholders
 
