@@ -26,7 +26,7 @@
 - Manual posts from PR authors requesting reviews with emoji acceptances. This provides a way for the reliability team to volunteer for PR reviews without disruptive notifications.
 - GitHub integration with sensu-docs. This provides a summary of recent activity in the docs repo and increase visibility for our docs efforts.
 
-GitHub project: sensu docs
+GitHub project: [sensu-docs](https://github.com/orgs/sensu/projects/7)
 - In Monday planning meeting, review open PRs and make sure there’s an assigned reviewer (or two) and PRs are moving forward. This catches all PRs that have fallen through the cracks of Slack.
 - New PRs appear in the "In Progress" column.
 
