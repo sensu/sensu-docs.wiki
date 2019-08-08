@@ -169,7 +169,7 @@ Here are some helpful variables when writing [Hugo templates]().
 
 ## Search
 
-The Sensu docs use Algolia DocSearch configured in the [footer_js partial](https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html). Log in at algolia.com with the Reliability team credentials stored in 1Password to see search analytics.
+The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/) configured in the [footer_js partial](https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html). Log in at algolia.com with the Reliability team credentials stored in 1Password to see search analytics.
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
 
