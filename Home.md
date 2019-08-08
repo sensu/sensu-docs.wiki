@@ -15,7 +15,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [History](#history)
 - [Branding](#branding)
 - [About Sensu](#about-sensu)
-- [Future design ideas](#future-design-ideas)
+- [Design ideas](#design-ideas)
 
 ## Overview
 
@@ -252,7 +252,7 @@ tier
 	licensed
 ```
 
-## Future design ideas
+## Design ideas
 
 ### Tabs
 Include tabs along the bottom of the header. When selected, the tabs should cause a unique sidebar to display.
