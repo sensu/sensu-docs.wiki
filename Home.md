@@ -10,12 +10,12 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Templating](#templating)
 - [Audience](#audience)
 - [Search](#search)
-- [Images & Diagrams](#diagrams)
+- [Images & diagrams](#images-diagrams)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
-- [History](#history)
-- [Branding](#branding)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
+- [Branding](#branding)
+- [History](#history)
 
 ## Overview
 
@@ -206,14 +206,6 @@ The Sensu monitoring-event-pipeline workflow can be summarized as follows:
 
 See the [Katacoda wiki page](https://github.com/sensu/reliability/wiki/Katacoda).
 
-## History
-
-The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site and launched in March 2018.
-
-## Branding
-
-- [Sensu <3s docs sticker files](https://drive.google.com/drive/folders/17rTlBNQu4uj2po1Bo5kxzIPp35EVnb_A)
-
 ## About Sensu
 
 ### Sensu Go source code
@@ -288,3 +280,11 @@ API docs should be re-organized by task, expanded to include attribute details, 
 References:
 
 - https://themes.gohugo.io/docuapi/
+
+## Branding
+
+- [Sensu <3s docs sticker files](https://drive.google.com/drive/folders/17rTlBNQu4uj2po1Bo5kxzIPp35EVnb_A)
+
+## History
+
+The Sensu docs were originally part of the sensu/website project. They moved to a standalone Hugo site and launched in March 2018.
