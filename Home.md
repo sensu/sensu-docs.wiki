@@ -6,14 +6,16 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide)
 - [Organization](#organization)
 - [Redirects](#redirects)
+- [Images](#images)
 - [Templating](#templating)
 - [Audience](#audience)
 - [Search](#search)
 - [Diagrams](#diagrams)
-- [Sandbox](#sandbox)
+- [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [History](#history)
 - [Branding](#branding)
 - [About Sensu](#about-sensu)
+- [Future design ideas](#future-design-ideas)
 
 ## Overview
 
