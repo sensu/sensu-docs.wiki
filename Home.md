@@ -280,4 +280,7 @@ An expandable, contractable config template with built in docs using the data us
 Design references:
 
 - https://developers.nest.com/documentation/api-reference
-- https://fuschia-stretch.glitch.me/.
+- https://fuschia-stretch.glitch.me/
+
+### API docs
+As of August 2019, the API docs are in a minimum viable state. To be effective, API docs should be re-organized by task, include attribute details, and include guides to get started and accomplish common tasks.
