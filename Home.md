@@ -220,7 +220,7 @@ The Sensu docs were originally part of the sensu/website project. They moved to 
 
 See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensu-Go-source-code-map) for source code references for future automation.
 
-### Sensu product dimensions
+### Sensu Go product dimensions
 
 ```
 service
