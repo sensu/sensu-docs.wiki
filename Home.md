@@ -10,7 +10,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Templating](#templating)
 - [Audience](#audience)
 - [Search](#search)
-- [Diagrams](#diagrams)
+- [Images & Diagrams](#diagrams)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [History](#history)
 - [Branding](#branding)
@@ -133,7 +133,7 @@ Docs are written as markdown files with extension `.md`. See the style guide.
 To redirect a URL, use Hugo's [aliases frontmatter attribute](https://gohugo.io/content-management/urls/#aliases).
 You can also use [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json) to apply redirects using URL matching.
 
-## Images
+## Images & diagrams
 
 Images are not versioned within the docs project. Images live at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
 
@@ -149,6 +149,10 @@ Files have the option to be versioned or not. To create a versioned file, add th
 # Reference a file in a versioned /files directory
 See the [example config file](../../files/agent.yml) for flags and defaults.
 ```
+
+### Diagrams
+
+The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
 
 ## Templating
 
@@ -172,10 +176,6 @@ Here are some helpful variables when writing [Hugo templates]().
 The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/) configured in the [footer_js partial](https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html). Log in at algolia.com with the Reliability team credentials stored in 1Password to see search analytics.
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
-
-## Diagrams
-
-The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
 
 ## Sensu Go getting started content
 
