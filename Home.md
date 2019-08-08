@@ -283,4 +283,4 @@ Design references:
 - https://fuschia-stretch.glitch.me/
 
 ### API docs
-As of August 2019, the API docs are in a minimum viable state. To be effective, API docs should be re-organized by task, include attribute details, and include guides to get started and accomplish common tasks.
+As of August 2019, the API docs are in a minimum viable state. To be effective, API docs should be re-organized by task, expanded to include attribute details, and expanded to include guides to get started and accomplish common tasks.
