@@ -75,8 +75,6 @@ Non-versioned products:
 
 The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, we're working on a way to reduce the overall content surface area by deprecating outdated versions of the docs. (See [Trello](https://trello.com/c/kLtujuAU/120-deprecate-old-docs-version) and https://github.com/sensu/sensu-docs/issues/1647.) It might also be prudent to consider changing to a partially-versioned system or a deploy-a-branch pattern using a tool like Netlify ([reference](https://github.com/istio/istio.io#creating-the-release-branch)).
 
-See the [versioning wiki page]().
-
 #### Which versions do I need to update?
 
 - For usability and consistency updates, at a minimum, update the current version and any pre-releases versions. Bonus points for updating all versions supported under the Sensu License (current version + three previous minor versions).
@@ -84,6 +82,10 @@ See the [versioning wiki page]().
 - For important security-related updates, update all versions.
 
 Remember: find-and-replace is your friend!
+
+#### How do I add a version?
+
+See [this wiki page](https://github.com/sensu/sensu-docs/wiki/Adding-a-version).
 
 #### Latest
 
