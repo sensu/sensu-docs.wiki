@@ -1,4 +1,4 @@
-### Adding a new version
+### Adding a version
 
 Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterprise Dashboard require you to create a new copy of the docs, update the frontmatter, and update the site config.
 
