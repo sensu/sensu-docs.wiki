@@ -31,4 +31,4 @@ GitHub project: sensu docs
 - New PRs appear in the "In Progress" column.
 
 #documentation in community slack
-- Monthly docs digest updates
+- [Monthly docs digest updates](https://docs.google.com/document/d/1fo64bjucBsLmgDIhA7yn5sBJdYO3QH2Cizz1FIm61Kg/edit)
