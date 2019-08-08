@@ -156,17 +156,14 @@ Here are some helpful variables when writing [Hugo templates]().
 
 ## Audience
 
-- [Google doc](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
+- [Docs user personas](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
 - [Company strategy docs with personas](https://docs.google.com/document/d/1RR6KTO8KiQ8HkYovHsgaQXdm8qP_j-rxENsNp-ioIcY/edit?ts=5cedaca1#heading=h.wx5kozb9r3bs)
-- Model-based thinkers
+- "Model-based thinkers" (Reference: [YouTube](https://youtu.be/7iWUSetbaos))
 
 ### User research
 
 - Google Analytics
 - [Qualitative feedback spreadsheet](https://docs.google.com/spreadsheets/d/1fhTYke_fkesU7Ks_i8-jUnhbBu7ubqFtVnUyEZAsIpU/edit#gid=0)
-- Discourse
-- Community Slack
-- Helpscout tickets
 
 ## Search
 
