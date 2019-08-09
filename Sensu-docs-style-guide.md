@@ -25,7 +25,7 @@ Sensu docs style follows the internal [Sensu voice, tone, and style guide](https
 | --- | --- |
 | Say it clearly and plainly.  | Use jargon or cultural references.  |
 | Make it obvious and scannable.  | Write long paragraphs.   |
-| Refer to the reader as "you".  | Use passive voice.  |
+| Refer to the reader as "you".  | Overuse passive voice.  |
 
 **Code samples**
 
