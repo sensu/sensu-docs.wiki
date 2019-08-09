@@ -50,10 +50,10 @@ See the [installation guide][1].
 **Tables**
 
 ```
-heading | heading
---------|------
-text    | text
-text    | text
+heading | heading |
+--------|---------|
+text    | text    |
+text    | text    |
 ```
 
 **Multi-platform content**
