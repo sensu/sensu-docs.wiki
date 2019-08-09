@@ -126,7 +126,7 @@ Sensu Go sections:
 
 ### Pages
 
-Docs are written as markdown files with extension `.md`. See the style guide.
+Docs are written as markdown files with extension `.md`. See the [style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide).
 
 ## Redirects
 
