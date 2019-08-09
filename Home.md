@@ -22,7 +22,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere:
 
 * **docs.sensu.io**: Sensu docs
-* **bonsai.sensu.io**: Asset docs  and Bonsai instructions
+* **[bonsai.sensu.io](http://bonsai.sensu.io)**: Asset docs  and Bonsai instructions
 * **[grafana-sensu-go-datasource](https://github.com/sensu/grafana-sensu-go-datasource)** README
 * **[sensu-go-plugin](https://github.com/sensu/sensu-go-plugin)**: Sensu Go plugin skeleton
 * **[sensu/examples](https://github.com/sensu/examples)**: Repo of config examples and usage patterns for Sensu Go
