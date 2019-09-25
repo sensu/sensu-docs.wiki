@@ -392,4 +392,4 @@ considered new in a few months.
 
 ## Acknowledgements
 
-This style guide is based on the excellent [Kubernetes Documentation Style Guide](https://github.com/kubernetes/website/blob/master/content/en/docs/contribute/style/style-guide.md) and Anna MacLachlan's ever-helpful Sensu style guide.
+This style guide is based on the excellent [Kubernetes Documentation Style Guide](https://github.com/kubernetes/website/blob/master/content/en/docs/contribute/style/style-guide.md) and Anna MacLachlan's ever-helpful [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#).
