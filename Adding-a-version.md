@@ -8,7 +8,7 @@ Minor releases of Sensu Go, Sensu Core, and Sensu Enterprise, and Sensu Enterpri
   - `product-name-x.x:` (one change per page)
   - `content/product-name/x.x` (one change per sub-directory index page)
   - `menu: "product-name-x.x"` (one change per top-level page)
-> Available prouduct names: `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard`.
+> Available product names: `sensu-go`, `sensu-core`, `sensu-enterprise`, `sensu-enterprise-dashboard`.
 3. [**Sensu Go only**] Update version numbers in the installation docs. Within the `content/product-name/x.x/installation` directory, find-and-replace the prior version number with the new version number in the format `x.x.x`.
 3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add:
 ```
