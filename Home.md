@@ -10,7 +10,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Templating](#templating)
 - [Audience](#audience)
 - [Search](#search)
-- [Images & diagrams](#images--diagrams)
+- [Images & diagrams](#images-and-diagrams)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
@@ -133,7 +133,7 @@ Docs are written as markdown files with extension `.md`. See the [style guide](h
 To redirect a URL, use Hugo's [aliases frontmatter attribute](https://gohugo.io/content-management/urls/#aliases).
 You can also use [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json) to apply redirects using URL matching.
 
-## Images & diagrams
+## Images and diagrams
 
 Images are not versioned within the docs project. Images live at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
 
