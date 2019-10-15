@@ -156,9 +156,9 @@ The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invi
 
 ## Templating
 
-Here are some helpful variables when writing [Hugo templates]().
-
 - `.Section` --> `sensu-go`, `plugins`, etc.
+
+Refer to the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md).
 
 ## Audience
 
