@@ -373,9 +373,9 @@ Use simple and direct language. Avoid using unnecessary phrases, such as saying 
 
 ### Avoid Latin phrases
 
-Prefer English terms over Latin abbreviations.
+Prefer English terms over Latin abbreviations. Use "for example" rather than "e.g." and "in other words" instead of "i.e."
 
-Exception: Use "etc." for et cetera.
+*Exception*: Use "etc." for et cetera.
 
 ### Avoid jargon and idioms
 
