@@ -70,6 +70,8 @@ Linux-only step description
 
 ## Templates
 
+See also the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md).
+
 ### Frontmatter
 
 All content pages must start with a frontmatter section.
