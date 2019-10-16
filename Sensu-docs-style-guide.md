@@ -346,7 +346,9 @@ shell command
 
 ## Formatting
 
-**DO** use code style for filenames, directories, paths, commands, command-line tools, field names, and field values.
+**DO** use ` &mdash; ` to create an em-dash rather than ` -- `.
+
+**DO** use code style for filenames, directories, paths, commands, command line tools, field names, and field values.
 
 **DO** use text style for Sensu resource names, concepts, and services.
 
