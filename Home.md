@@ -10,7 +10,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Templating](#templating)
 - [Audience](#audience)
 - [Search](#search)
-- [Images & diagrams](#images-and-diagrams)
+- [Images and diagrams](#images-and-diagrams)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
