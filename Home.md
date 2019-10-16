@@ -7,7 +7,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Organization](#organization)
 - [Redirects](#redirects)
 - [Images](#images)
-- [Templating](#templating)
+- [Template](#template)
 - [Audience](#audience)
 - [Search](#search)
 - [Images and diagrams](#images-and-diagrams)
@@ -154,11 +154,9 @@ See the [example config file](../../files/agent.yml) for flags and defaults.
 
 The Sensu diagram template lives in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds; screenshots and diagrams using non-SVG logos are best uploaded as PNGs.
 
-## Templating
+## Template
 
-- `.Section` --> `sensu-go`, `plugins`, etc.
-
-Refer to the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md).
+Refer to the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md) and the [Templates section](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide#templates) in the Sensu docs style guide for template guidelines and requirements.
 
 ## Audience
 
