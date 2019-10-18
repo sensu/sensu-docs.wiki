@@ -56,18 +56,6 @@ text    | text    |
 text    | text    |
 ```
 
-**Multi-platform content**
-
-```
-{{< platformBlock "Linux" >}}
-
-**Linux**
-
-Linux-only step description
-
-{{< platformBlockClose >}}
-```
-
 ## Templates
 
 See also the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md).
@@ -233,11 +221,12 @@ To create multi-platform content, add `platformContent = true` and `platforms = 
 Then add platform tags to indicate platform content blocks.
 
 For example:
-
 ```
 {{< platformBlock "Linux" >}}
 
 **Linux**
+
+Linux-only step description
 
 {{< highlight shell >}}
 service sensu-agent restart
@@ -248,6 +237,8 @@ service sensu-agent restart
 {{< platformBlock "Windows" >}}
 
 **Windows**
+
+Windows-only step description.
 
 {{< highlight shell >}}
 sc restart sensu-agent
