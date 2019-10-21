@@ -11,6 +11,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Audience](#audience)
 - [Search](#search)
 - [Images and diagrams](#images-and-diagrams)
+- [Archive docs versions](#archive-docs-versions)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
@@ -175,9 +176,13 @@ The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/)
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
 
-## Create offline copies of docs
+## Archive docs versions
 
-Remove docs that are older than three versions from the docs.sensu.io website. Follow these steps to create the offline archive copy of the docs you are removing:
+Remove docs that are older than three versions from the docs.sensu.io website. Archive the docs by creating an offline PDF copy, saving the PDF to the docs archive, removing the live version from the docs website, and adding the offline PDF copy to the versions table in the docs.
+
+### Create offline copies of docs
+
+Follow these steps to create the offline archive copy of the docs you are removing:
 
 1. Clone a local copy of the docs repo, /sensu-docs.
 2. Run a local hugo server with offline layouts:
@@ -201,7 +206,11 @@ When the PDF is generated, save the file with this naming convention:
 `[version] - [product name] - Sensu Docs`
 For example, `5.12 - Sensu Go - Sensu Docs`
 
-### Archive offline docs
+### Remove archived docs from docs.sensu.io
+
+[Need to explain how to remove online copy of archived docs from docs.sensu.io]
+
+### Make archived docs available
 
 [Need to add where to save PDFs and how to update versions table in docs site]
 
