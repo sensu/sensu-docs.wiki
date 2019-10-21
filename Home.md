@@ -175,6 +175,36 @@ The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/)
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
 
+## Create offline copies of docs
+
+Remove docs that are older than three versions from the docs.sensu.io website. Follow these steps to create the offline archive copy of the docs you are removing:
+
+1. Clone a local copy of the docs repo, /sensu-docs.
+2. Run a local hugo server with offline layouts:
+
+`yarn`
+`yarn run server --layoutDir=offline`
+
+3. Navigate to http://localhost:1313/ and select the product and version you want to archive. Copy the local URL.
+4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page*.
+5. Paste the local URL in the *URL:* field.
+6. Click **Capture Multiple Levels** and select the following **Settings** options:
+
+- Leave **Get only ... level(s)** selected and change the number of levels to *10*.
+- Select **Stay on same path** and **Stay on same server**.
+
+7. Click the **Settings...** button. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
+8. In the ** window, click **OK**.
+9. In the ** window, click **Create**.
+
+When the PDF is generated, save the file with this naming convention:
+`[version] - [product name] - Sensu Docs`
+For example, `5.12 - Sensu Go - Sensu Docs`
+
+### Archive offline docs
+
+[Need to add where to save PDFs and how to update versions table in docs site]
+
 ## Sensu Go getting started content
 
 - **Katacoda+Docker monitoring-event-pipeline tutorial**
