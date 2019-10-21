@@ -187,24 +187,25 @@ Follow these steps to create the offline archive copy of the docs you are removi
 1. Clone a local copy of the docs repo, /sensu-docs.
 2. Run a local hugo server with offline layouts:
 
-`yarn`
-`yarn run server --layoutDir=offline`
+```
+yarn
+yarn run server --layoutDir=offline
+```
 
 3. Navigate to http://localhost:1313/ and select the product and version you want to archive. Copy the local URL.
-4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page*.
+4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
 5. Paste the local URL in the *URL:* field.
 6. Click **Capture Multiple Levels** and select the following **Settings** options:
 
 - Leave **Get only ... level(s)** selected and change the number of levels to *10*.
 - Select **Stay on same path** and **Stay on same server**.
 
-7. Click the **Settings...** button. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
-8. In the ** window, click **OK**.
-9. In the ** window, click **Create**.
+7. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
+8. In the *Web Page Conversion Settings* window, click **OK**.
+9. In the *Create PDF from Web Page* window, click **Create**.
 
 When the PDF is generated, save the file with this naming convention:
-`[version] - [product name] - Sensu Docs`
-For example, `5.12 - Sensu Go - Sensu Docs`
+`[version] - [product name] - Sensu Docs`. For example, `5.12 - Sensu Go - Sensu Docs`.
 
 ### Remove archived docs from docs.sensu.io
 
