@@ -171,6 +171,12 @@ sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000
 
 **DO** use comments within code samples to provide important context and enable scanning.
 
+### Resource naming
+
+In code examples, use resource names that start with the resource type, followed by a hyphen and a short description: `resource-desc`.
+
+For example, if your code example is for a CPU check, the resource name could be `check-cpu`. A Slack hander name in a code example might be `handler-slack`.
+
 ### Language toggler
 
 Use the language toggler to create a code sample with tabs for different languages or platforms.
