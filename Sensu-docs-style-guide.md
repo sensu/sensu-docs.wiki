@@ -172,7 +172,8 @@ sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000
 **DO** use comments within code samples to provide important context and enable scanning.
 
 ### Language toggler
-Use the language toggler to create a code sample with tabs for difference languages or platforms.
+
+Use the language toggler to create a code sample with tabs for different languages or platforms.
 
 ```
 {{< language-toggle >}}
@@ -188,7 +189,52 @@ Hello, world!
 {{< /language-toggle >}}
 ```
 
-Code samples labelled as {{< highlight json >}} must be valid JSON.
+### Resource definitions
+
+When providing code examples for resources and configurations, list the YAML example first, followed by the JSON example.
+
+{{< language-toggle >}}
+
+{{< highlight yml >}}
+type: CheckConfig
+api_version: core/v2
+metadata:
+  name: check-cpu
+  namespace: production
+spec:
+  check_hooks: null
+  command: check-cpu.sh -w 75 -c 90
+  handlers:
+  - slack
+  interval: 30
+  subscriptions:
+  - system
+  timeout: 0
+  ttl: 0
+{{< /highlight >}}
+
+{{< highlight json >}}
+{
+  "type": "CheckConfig",
+  "api_version": "core/v2",
+  "metadata": {
+    "name": "check-cpu",
+    "namespace": "production"
+  },
+  "spec": {
+    "check_hooks": null,
+    "command": "check-cpu.sh -w 75 -c 90",
+    "handlers": ["slack"],
+    "interval": 30,
+    "subscriptions": ["system"],
+    "timeout": 0,
+    "ttl": 0
+  }
+}{{< /highlight >}}
+
+{{< /language-toggle >}}
+
+Code samples labeled as {{< highlight json >}} must be valid JSON.
 
 ### Use angle brackets for placeholders
 
