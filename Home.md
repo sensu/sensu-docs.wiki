@@ -178,9 +178,9 @@ Search results should be scoped to the currently viewed product and version. Sea
 
 ## Archive docs versions
 
-Remove docs that are older than three versions from the docs.sensu.io website. Archive the docs by creating an offline PDF copy, saving the PDF to the docs archive, removing the live version from the docs website, and adding the offline PDF copy to the versions table in the docs.
+Remove docs that are more than three minor versions old from the docs.sensu.io website. To archive the docs, update and save the offline PDF copy, add the updated offline PDF copy to the table in `sensu-go/<version>/getting-started/versions.md`, and remove the archived version of the docs from docs.sensu.io.
 
-### Create offline copies of docs
+### Create an offline PDF copy
 
 Follow these steps to create the offline archive copy of the docs you are removing:
 
@@ -205,15 +205,15 @@ yarn run server --layoutDir=offline
 9. In the *Create PDF from Web Page* window, click **Create**.
 
 When the PDF is generated, save the file with this naming convention:
-`[version] - [product name] - Sensu Docs`. For example, `5.12 - Sensu Go - Sensu Docs`.
+`sensu-go-5-12_sensu-docs`
+
+### Offline docs PDF storage
+
+The offline docs PDFs are stored in Sensu's Amazon S3 account at `sensu-docs` > `pdfs`.
 
 ### Remove archived docs from docs.sensu.io
 
 [Need to explain how to remove online copy of archived docs from docs.sensu.io]
-
-### Make archived docs available
-
-[Need to add where to save PDFs and how to update versions table in docs site]
 
 ## Sensu Go getting started content
 
