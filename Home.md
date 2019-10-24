@@ -209,7 +209,7 @@ When the PDF is generated, save the file with this naming convention:
 
 ### Offline docs PDF storage
 
-The offline docs PDFs are stored in Sensu's Amazon S3 account at `sensu-docs` > `pdfs`.
+The offline docs PDFs are stored in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 
 ### Remove archived docs from docs.sensu.io
 
