@@ -339,6 +339,22 @@ _PRO TIP: You can override integration attributes on a per-contact basis using c
 
 ## Links
 
+### Link reference numbering
+
+```
+See the [installation guide][1].
+
+# Link to the current version in the current section
+[1]: ../overview
+
+# Link to the current version in another section
+[1]: ../../installation/overview
+```
+
+Use numbers to reference links. When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
+
+### Links and sections
+
 **To link to the current version in the current section:**
 
 ```
