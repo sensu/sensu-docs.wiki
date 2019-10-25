@@ -47,6 +47,8 @@ See the [installation guide][1].
 [1]: ../../installation/overview
 ```
 
+Use numbers to reference links. When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
+
 **Tables**
 
 ```
