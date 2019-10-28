@@ -211,6 +211,7 @@ yarn run server --layoutDir=offline
 
 1. Clone a local copy of the docs repo, /sensu-docs.
 2. Symlink the archived version into the live site content for local server usage.
+
    a. Change working directory to the product root:
    
    `cd content/sensu-go`
@@ -226,15 +227,15 @@ yarn run server --layoutDir=offline
 
 1. Create the archived and product directory. Run:
 
-`mkdir -p archived/sensu-go`
+   `mkdir -p archived/sensu-go`
 
 2. Use git to move the target version into the archive:
 
-`git mv content/sensu-go/5.0/ archived/sensu-go/`
+   `git mv content/sensu-go/5.0/ archived/sensu-go/`
 
 3. Edit config.toml to remove the version being archived:
 
-`vi config.toml`
+   `vi config.toml`
 
 4. Commit changes to the sensu-docs repo and create a pull request.
 
