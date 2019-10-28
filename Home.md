@@ -207,22 +207,6 @@ yarn run server --layoutDir=offline
 11. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 12. Update the Supported Versions page to mark the version as archived and link to the PDF saved in S3.
 
-### Create offline PDF of an archived version
-
-1. Clone a local copy of the docs repo, /sensu-docs.
-2. Symlink the archived version into the live site content for local server usage.
-
-   a. Change working directory to the product root:
-   
-   `cd content/sensu-go`
-   
-   b. Create a relative symlink to the archived doc content:
-   
-   `ln -sfv ../../archived/sensu-go/5.0`
-
-3. Run `yarn` and `yarn run server --layoutDir=offline`
-4. Open `http://localhost:1313/sensu-go/5.0/` and create the offline PDF.
-
 ### Archive a version of the docs
 
 1. Create the archived and product directory. Run:
@@ -238,6 +222,22 @@ yarn run server --layoutDir=offline
    `vi config.toml`
 
 4. Commit changes to the sensu-docs repo and create a pull request.
+
+### Create offline PDF of an archived version
+
+1. Clone a local copy of the docs repo, /sensu-docs.
+2. Symlink the archived version into the live site content for local server usage.
+
+   a. Change working directory to the product root:
+   
+   `cd content/sensu-go`
+   
+   b. Create a relative symlink to the archived doc content:
+   
+   `ln -sfv ../../archived/sensu-go/5.0`
+
+3. Run `yarn` and `yarn run server --layoutDir=offline`
+4. Open `http://localhost:1313/sensu-go/5.0/` and create the offline PDF.
 
 ## Sensu Go getting started content
 
