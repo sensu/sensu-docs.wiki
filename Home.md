@@ -192,20 +192,21 @@ yarn
 yarn run server --layoutDir=offline
 ```
 
-3. Navigate to http://localhost:1313/ and select the product and version you want to archive. Copy the local URL.
-4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
-5. Paste the local URL in the *URL:* field.
-6. Click **Capture Multiple Levels** and select the following **Settings** options:
+3. Delete the `versions.md` file from your local copy of the docs version you want to archive.
+4. Navigate to http://localhost:1313/ and select the product and version you want to archive. Copy the local URL.
+5. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
+6. Paste the local URL in the *URL:* field.
+7. Click **Capture Multiple Levels** and select the following **Settings** options:
 
 - Leave **Get only ... level(s)** selected and change the number of levels to *10*.
 - Select **Stay on same path** and **Stay on same server**.
 
-7. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
-8. In the *Web Page Conversion Settings* window, click **OK**.
-9. In the *Create PDF from Web Page* window, click **Create**.
-10. When the PDF is generated, save the file with this naming convention: `sensu-go-5-12_sensu-docs`
-11. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
-12. Update the Supported Versions page to mark the version as archived and link to the PDF saved in S3.
+8. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
+9. In the *Web Page Conversion Settings* window, click **OK**.
+10. In the *Create PDF from Web Page* window, click **Create**.
+11. When the PDF is generated, save the file with this naming convention: `sensu-go-5-12_sensu-docs`
+12. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
+13. Update the Supported Versions page to mark the version as archived and link to the PDF saved in S3.
 
 ### Archive a version of the docs
 
