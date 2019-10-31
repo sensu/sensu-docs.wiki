@@ -12,6 +12,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Search](#search)
 - [Images and diagrams](#images-and-diagrams)
 - [Archive docs versions](#archive-docs-versions)
+- [Issue cleanup](#issue-cleanup)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
@@ -239,6 +240,16 @@ yarn run server --layoutDir=offline
 
 3. Run `yarn` and `yarn run server --layoutDir=offline`
 4. Open `http://localhost:1313/sensu-go/5.0/` and create the offline PDF.
+
+## Issue cleanup
+
+Before starting issue cleanup (when you expect to close or update issues in bulk), run the following command in the #reliability Slack channel to pause alerts:
+
+`/github unsubscribe sensu/sensu-docs`
+
+When finished, restart with:
+
+`/github subscribe sensu/sensu-docs`
 
 ## Sensu Go getting started content
 
