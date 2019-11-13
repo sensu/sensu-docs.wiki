@@ -35,4 +35,4 @@ Should the need arise to manually update the site, you can use git to push your 
 git push heroku master
 ```
 
-The staging site for the docs is available at https://docs-staging.sensu.io. Deploying to staging is a manual, as-needed process, great for complex PR reviews and site functionality testing. To deploy to staging, see the [sensu-docs-stage](https://dashboard.heroku.com/apps/sensu-docs-stage) project on Heroku.
+The staging site for the docs is available at https://docs-staging.sensu.io. Deploying to staging is a manual, as-needed process, great for complex PR reviews and site functionality testing. To deploy to staging, see the [sensu-docs-stage](https://dashboard.heroku.com/apps/sensu-docs-stage) project on Heroku and the [Test the Sensu-docs site](https://github.com/sensu/sensu-docs/wiki/Test-the-sensu-docs-site) page in this wiki.
