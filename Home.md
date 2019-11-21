@@ -12,7 +12,7 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Search](#search)
 - [Images and diagrams](#images-and-diagrams)
 - [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
-- [Update the Supported Versions page](#update-the-supported-versions-page-versions-md)
+- [Update the Supported Versions page](#update-the-supported-versions-page)
 - [Archive docs versions](#archive-docs-versions)
 - [Issue cleanup](#issue-cleanup)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
@@ -206,7 +206,7 @@ yarn run server --layoutDir=offline
 11. When the PDF is generated, save the file with this naming convention: `sensu-go-5-12_sensu-docs`
 12. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 
-## Update the Supported Versions page (versions.md)
+## Update the Supported Versions page
 
 Update the supported versions page (versions.md) each time we release a minor version of Sensu Go. This requires making one addition and one revision to versions.md:
 - Add a row in the versions.md table for the new minor version. Update the link to the release notes and the offline PDF copy in AWS.
