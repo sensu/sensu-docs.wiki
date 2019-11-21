@@ -11,6 +11,8 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Audience](#audience)
 - [Search](#search)
 - [Images and diagrams](#images-and-diagrams)
+- [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
+- [Update the Supported Versions page](#update-the-supported-versions-page-versions-md)
 - [Archive docs versions](#archive-docs-versions)
 - [Issue cleanup](#issue-cleanup)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
@@ -177,13 +179,9 @@ The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/)
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
 
-## Archive docs versions
+## Create an offline PDF copy of docs
 
-Remove docs that are more than three minor versions old from the docs.sensu.io website. To archive the docs, update and save the offline PDF copy, add the updated offline PDF copy to the table in `sensu-go/<version>/getting-started/versions.md`, and remove the archived version of the docs from docs.sensu.io.
-
-### Create an offline PDF copy
-
-Follow these steps to create the offline archive copy of the docs you are removing:
+Follow these steps to create an offline PDF copy of a version of the docs:
 
 1. Clone a local copy of the docs repo, /sensu-docs.
 2. Run a local hugo server with offline layouts:
@@ -193,8 +191,8 @@ yarn
 yarn run server --layoutDir=offline
 ```
 
-3. Delete the `versions.md` file from your local copy of the docs version you want to archive.
-4. Navigate to http://localhost:1313/ and select the product and version you want to archive. Copy the local URL.
+3. Delete the `versions.md` file from your local copy of the docs version you want to PDF.
+4. Navigate to http://localhost:1313/ and select the product and version you want to PDF. Copy the local URL.
 5. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
 6. Paste the local URL in the *URL:* field.
 7. Click **Capture Multiple Levels** and select the following **Settings** options:
@@ -207,9 +205,16 @@ yarn run server --layoutDir=offline
 10. In the *Create PDF from Web Page* window, click **Create**.
 11. When the PDF is generated, save the file with this naming convention: `sensu-go-5-12_sensu-docs`
 12. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
-13. Update the Supported Versions page to mark the version as archived and link to the PDF saved in S3.
 
-### Archive a version of the docs
+## Update the Supported Versions page (versions.md)
+
+Update the supported versions page (versions.md) each time we release a minor version of Sensu Go. This requires making one addition and one revision to versions.md:
+- Add a row in the versions.md table for the new minor version. Update the link to the release notes and the offline PDF copy in AWS.
+- Mark the fourth previous version as "Not supported" in the versions.md table. For example, if you add version 5.15, mark version 5.12 as "Not supported."
+
+## Archive docs versions
+
+Remove docs that are more than three minor versions old from the docs.sensu.io website. Here's how to remove the archived version of the docs from docs.sensu.io:
 
 1. Create the archived and product directory. Run:
 
