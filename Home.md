@@ -208,9 +208,15 @@ yarn run server --layoutDir=offline
 
 ## Update the Supported Versions page
 
-Update the supported versions page (versions.md) each time we release a minor version of Sensu Go. This requires making one addition and one revision to versions.md:
-- Add a row in the versions.md table for the new minor version. Update the link to the release notes and the offline PDF copy in AWS.
-- Mark the fourth previous version as "Not supported" in the versions.md table. For example, if you add version 5.15, mark version 5.12 as "Not supported."
+Update the supported versions page (versions.md) each time we release a version of Sensu Go. The required updates depend on whether the release is a new minor version or a patch release:
+- If the release is a new minor version (with a new version of documentation):
+   - Create an offline PDF of the new docs version.
+   - Add a row in the versions.md table for the new minor version.
+   - Update the link to the release notes and the offline PDF copy in AWS.
+   - Mark the fourth previous version as "Not supported" in the versions.md table. For example, if you add version 5.15, mark version 5.12 as "Not supported."
+- If the release is a patch release (e.g., 5.x.x with no new version of documentation):
+   - Add a row in the versions.md table for the new release.
+   - Update the link to the release notes for the new version. Use the link for the offline PDF copy in AWS as for the last minor version. For example, the 5.14.2 release should link to the same offline PDF copy as 5.14.1 and 5.14.0.
 
 ## Archive docs versions
 
