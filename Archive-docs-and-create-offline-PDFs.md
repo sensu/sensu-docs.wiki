@@ -24,7 +24,7 @@ yarn run server --layoutDir=offline
 8. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
 9. In the *Web Page Conversion Settings* window, click **OK**.
 10. In the *Create PDF from Web Page* window, click **Create**.
-11. When the PDF is generated, save the file with this naming convention: `sensu-go-5-12_sensu-docs`
+11. Save the generated PDF file with this naming convention: `sensu-go-5-12_sensu-docs`
 12. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 
 ## Update the Supported Versions page
