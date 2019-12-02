@@ -101,44 +101,39 @@ menu:
 - `####`: as needed
 
 ### Sensu Go guide template
-Basic guides in the format How to X with Y. This is the place where we tell users what they need to know before they even get started. They should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl in order to cover the most common use cases.
+Basic guides in the format "X with Y" where 'X' is a verb. This is the place where we tell users what they need to know before they get started. Guides should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl to cover the most common use cases.
 
 ```
-## What are Sensu X?
 
-Explain what is X and the basic concepts associated to it.
+Begin by explaining what is Y and the basic concepts associated with it.
 
-## Why use X?
+## Reasons to use Y
 
 When to use X / common use cases.
 
-## Using z to do Y
+## Use Y to do X
 
-Quick guide on how to create X, with maybe one or two examples max. We should provide examples with sensuctl that uses flag parameters so users can copy/paste them.
+Quick guide on how to create X, with one or two examples. Provide examples with sensuctl, and use flag parameters so users can copy/paste the examples.
 
-We don’t need to explain how to update/delete/list the given resource, that would be the job of the sensuctl reference guide.
+Guides should not explain how to update/delete/list the given resource because that information is in the sensuctl reference guide.
 
 ## Next steps
-Recommended reading around possible interactions of X with other resources (e.g. checks & assets), further steps, etc.
+Recommended reading around possible interactions of Y with other resources (e.g., checks and assets), further steps, etc.
 ```
 
 ### Sensu Go reference template
-The reference documentation is comprehensive and pretty dry compared to the overview guides. We use JSON objects (that are compatible with the sensuctl create command) in order to do in-depth explanations of each object type. We should also have a New and improved section that covers the difference between the same object in 1.x & 2.x.
+The reference documentation is comprehensive and may seem dry compared to the guides. We use JSON objects (that are compatible with the `sensuctl create` command) to do in-depth explanations of each object type. We should also have a New and improved section that covers the difference between the same object in 1.x & 2.x.
 
 ```
-## How do X work?
+## How X works
 
-Explain in details how X works (e.g. How are events created?)
-
-## New and improved X
-
-Cover the difference between X in Sensu 1 & Sensu 2
+Explain in details how X works (e.g. Create events)
 
 ## X specification
 
 In-depth explanations of each attribute
 
-## X Examples
+## X examples
 
 Complete examples of X in JSON format
 ```
@@ -305,7 +300,7 @@ By default, the site shows all platform blocks, so make sure to introduce each b
 
 ## Callouts
 
-The Sensu docs support three styles of callout: note, warning, and pro tip.
+The Sensu docs support four styles of callout: note, warning, pro tip, and important.
 
 ### Note
 
@@ -335,6 +330,16 @@ For example:
 
 ```
 _PRO TIP: You can override integration attributes on a per-contact basis using contact routing._
+```
+
+### Important
+
+Use the important block to note major Sensu changes that users need to know about.
+
+For example:
+
+```
+_IMPORTANT: Sensu Core will reach end-of-life (EOL) on December 31, 2019, more than 8 years after its inception as an open source software project._
 ```
 
 ## Links
@@ -370,19 +375,19 @@ Use numbers to reference links. When adding new content, it is not necessary to 
 **To link to a specific version:**
 
 ```
-/sensu-core/1.4/installation/overview
+/sensu-go/5.15/installation/install-sensu
 ```
 
 **To link to the latest version in another product:**
 
 ```
-/sensu-core/latest/overview/architecture
+/sensu-core/latest/getting-started/versions
 ```
 
 **To link to a heading:**
 
 ```
-/sensu-core/latest/overview/architecture/#architectural-diagram
+/sensu-core/latest/installation/install-sensu/#architecture-overview
 ```
 
 Note: `latest` functionality doesn't work locally.
@@ -421,8 +426,7 @@ shell command
 
 ### Use present tense
 
-Exception: Use future or past tense if it is required to convey the correct
-meaning.
+Exception: Use future or past tense if it is required to convey the correct meaning.
 
 ### Use active voice
 
@@ -446,14 +450,13 @@ Some readers speak English as a second language. Avoid jargon and idioms to help
 
 ### Avoid statements about the future
 
-Avoid making promises (like "coming soon") or giving hints about the future. If you need to talk about
-an alpha feature, put the text under a heading that identifies it as alpha
-information.
+Avoid making promises (like "coming soon") or giving hints about the future.
+If you need to talk about an alpha feature, put the text under a heading that identifies it as alpha information.
 
 ### Avoid statements that will soon be out of date
 
-Avoid words like "currently" and "new." A feature that is new today might not be
-considered new in a few months.
+Avoid words like "currently" and "new."
+A feature that is new today might not be considered new in a few months.
 
 ## Acknowledgements
 
