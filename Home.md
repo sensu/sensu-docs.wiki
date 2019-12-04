@@ -6,7 +6,6 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide)
 - [Organization](#organization)
 - [Redirects](#redirects)
-- [Images](#images)
 - [Template](#template)
 - [Audience](#audience)
 - [Search](#search)
