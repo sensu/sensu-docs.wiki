@@ -54,10 +54,10 @@ Here's how to remove a version of the docs from docs.sensu.io:
 
 4. Edit config.toml to remove the version being archived:
 
-   `vi config.toml`
-   `i` to insert
-   `esc` to exit insert
-   `:w` to write and `:q` to quit vim
+   - `vi config.toml`
+   - `i` to insert
+   - `esc` to exit insert
+   - `:w` to write and `:q` to quit vim
 
 5. Commit changes to the sensu-docs repo and create a pull request.
 
