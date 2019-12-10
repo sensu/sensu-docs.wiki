@@ -43,25 +43,29 @@ Update the supported versions page (versions.md) each time we release a version 
 
 Here's how to remove a version of the docs from docs.sensu.io:
 
-1. Create the archived and product directory. Run:
+1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
+2. Create the archived and product directory. Run:
 
    `mkdir -p archived/sensu-go`
 
-2. Use git to move the target version into the archive:
+3. Use git to move the target version into the archive:
 
    `git mv content/sensu-go/5.0/ archived/sensu-go/`
 
-3. Edit config.toml to remove the version being archived:
+4. Edit config.toml to remove the version being archived:
 
    `vi config.toml`
+   `i` to insert
+   `esc` to exit insert
+   `:w` to write and `:q` to quit vim
 
-4. Commit changes to the sensu-docs repo and create a pull request.
+5. Commit changes to the sensu-docs repo and create a pull request.
 
 ### Create offline PDF of an archived version
 
 If you need to re-create the offline PDF of an archived version of the docs (for example, if you make a major correction in the docs), here's how:
 
-1. Clone a local copy of the docs repo, /sensu-docs.
+1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
 2. Symlink the archived version into the live site content for local server usage.
 
    a. Change working directory to the product root:
