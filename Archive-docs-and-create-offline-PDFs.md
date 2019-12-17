@@ -5,14 +5,14 @@ When we add a new minor version of Sensu Go or remove docs that are more than th
 Follow these steps to create an offline PDF copy of a version of the docs:
 
 1. Clone a local copy of the docs repo, /sensu-docs.
-2. Run a local hugo server with offline layouts:
+2. Delete the `versions.md` file from your local copy of the docs version you want to PDF.
+3. Run a local hugo server with offline layouts:
 
 ```
 yarn
 yarn run server --layoutDir=offline
 ```
 
-3. Delete the `versions.md` file from your local copy of the docs version you want to PDF.
 4. Navigate to http://localhost:1313/ and select the product and version you want to PDF. Copy the local URL.
 5. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
 6. Paste the local URL in the *URL:* field.
@@ -47,6 +47,8 @@ Here's how to remove a version of the docs from docs.sensu.io:
 2. Create the archived and product directory. Run:
 
    `mkdir -p archived/sensu-go`
+
+   The sensu-docs site already includes this folder, so if you're archiving a Sensu Go docs version, you can skip this step.
 
 3. Use git to move the target version into the archive:
 
