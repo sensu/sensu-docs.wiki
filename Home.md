@@ -184,7 +184,7 @@ Before starting issue cleanup (when you expect to close or update issues in bulk
 
 When finished, restart with:
 
-`/github subscribe sensu/sensu-docs issues pulls statuses commits public releases`
+`/github subscribe sensu/sensu-docs issues pulls statuses public releases`
 
 ## Sensu Go getting started content
 
