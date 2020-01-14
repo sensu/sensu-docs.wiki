@@ -186,6 +186,10 @@ When finished, restart with:
 
 `/github subscribe sensu/sensu-docs`
 
+Unsubscribe from deployments after you resubscribe:
+
+`/github unsubscribe sensu/sensu-docs deployments`
+
 ## Sensu Go getting started content
 
 - **Katacoda+Docker monitoring-event-pipeline tutorial**
