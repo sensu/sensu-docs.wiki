@@ -28,3 +28,4 @@ under:
   - Update the version number for the latest parameter (ex: `latest = "2.0"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), and the changelog page.
   - Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
   - [**Sensu Go only**] Update the installation guide with the new build ID. The build ID is a four-digit number used in the Windows package links (for example: `4888` for v5.11.0); you can find the build ID in the release checklist.
+ - Update [layouts/index.html](https://github.com/sensu/sensu-docs/blob/master/layouts/index.html) to update the Sensu Go tile to the latest version number for the Go docs.
