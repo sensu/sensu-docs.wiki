@@ -9,27 +9,26 @@ When we add a new minor version of Sensu Go or remove docs that are more than th
 Follow these steps to create an offline PDF copy of a version of the docs:
 
 1. Clone a local copy of the docs repo, /sensu-docs.
-2. Delete the `versions.md` file from your local copy of the docs version you want to PDF.
-3. Run a local hugo server with offline layouts:
+2. Run a local hugo server with offline layouts:
 
 ```
 yarn
 yarn run server --layoutDir=offline
 ```
 
-4. Navigate to http://localhost:1313/ and select the product and version you want to PDF. Copy the local URL.
-5. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
-6. Paste the local URL in the *URL:* field.
-7. Click **Capture Multiple Levels** and select the following **Settings** options:
+3. Navigate to http://localhost:1313/ and select the product and version you want to PDF. Copy the local URL.
+4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
+5. Paste the local URL in the *URL:* field.
+6. Click **Capture Multiple Levels** and select the following **Settings** options:
 
 - Leave **Get only ... level(s)** selected and change the number of levels to *10*.
 - Select **Stay on same path** and **Stay on same server**.
 
-8. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
-9. In the *Web Page Conversion Settings* window, click **OK**.
-10. In the *Create PDF from Web Page* window, click **Create**.
-11. Save the generated PDF file with this naming convention: `sensu-go-5-12_sensu-docs`
-12. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
+7. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
+8. In the *Web Page Conversion Settings* window, click **OK**.
+9. In the *Create PDF from Web Page* window, click **Create**.
+10. Save the generated PDF file with this naming convention: `sensu-go-5-12_sensu-docs`
+11. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 
 ## Archive a docs version
 
