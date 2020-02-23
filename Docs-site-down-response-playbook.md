@@ -1,15 +1,13 @@
-When you receive a PagerDuty notification that the Sensu docs site is down, follow these steps:
+When you receive a PagerDuty notification that the Sensu docs site is down, first visit docs.sensu.io to confirm the site is not working.
 
-1. Visit docs.sensu.io to confirm that the docs site is down.
-2. Redeploy the site with Heroku:
+If the site is in fact down, redeploy the site with Heroku:
+1. Log in to the [Sensu docs site app](https://dashboard.heroku.com/apps/sensu-docs-site).
+2. Click the *Deploy* tab.
+3. Scroll down to "Manual Deploy" and click *Deploy Branch*.
+4. Wait for the docs site to build.
+5. Visit docs.sensu.io to confirm that the manual deployment fixed the problem.
 
-   a. Log in to the [Sensu docs site app](https://dashboard.heroku.com/apps/sensu-docs-site).
-   b. Click the *Deploy* tab.
-   c. Scroll down to "Manual Deploy" and click *Deploy Branch*.
-   d. Wait for the docs site to build.
-   e. Visit docs.sensu.io to confirm that the manual deployment fixed the problem.
-
-If the manual deployment does not fix the problem:
+If the manual deployment did not fix the problem:
 1. Click the *Resources* tab.
 2. Scroll down to the "Add-ons" list and click *Papertrail*.
 3. In the Papertrail log window, search for the word "error."
