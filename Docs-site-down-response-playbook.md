@@ -2,6 +2,7 @@ When you receive a PagerDuty notification that the Sensu docs site is down, foll
 
 1. Visit docs.sensu.io to confirm that the docs site is down.
 2. Redeploy the site with Heroku:
+
    a. Log in to the [Sensu docs site app](https://dashboard.heroku.com/apps/sensu-docs-site).
    b. Click the *Deploy* tab.
    c. Scroll down to "Manual Deploy" and click *Deploy Branch*.
