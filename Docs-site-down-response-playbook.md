@@ -14,3 +14,5 @@ If the manual deployment did not fix the problem:
 4. Read through the search results and find the error that matches the date and time of the docs site failure.
 5. Find the error code in the [list of Heroku error codes](https://devcenter.heroku.com/articles/error-codes).
 6. Copy and paste the Papertrail log entry for the error and a link to the relevant error code information in the #reliability channel in Slack.
+
+We are tracking all incidents that cause the docs site to go down in the [Docs site down spreadsheet](https://docs.google.com/spreadsheets/d/101OTb26IoK0h-3GBPAEr0urecouv8o5nupmfluhOheA/edit#gid=0).
