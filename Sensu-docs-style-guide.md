@@ -317,7 +317,7 @@ It does not test user credentials defined via an authentication provider like [L
 {{% notice note %}}
 ```
 
-Important things to know about shortcodes:
+Important things to know about shortcode formatting for callouts:
 - The opening shortcode is different for each type of callout: `{{% notice note %}}`, `{{% notice warning %}}`, `{{% notice protip %}}`, and `{{% notice important %}}`.
 - The closing shortcode is the same for all four types of callouts: `{{% notice note %}}`.
 - The opening and closing shortcodes must be on a separate line from the text they encompass.
