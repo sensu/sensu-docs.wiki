@@ -301,48 +301,42 @@ By default, the site shows all platform blocks, so make sure to introduce each b
 ## Callouts
 
 The Sensu docs support four styles of callout: note, warning, pro tip, and important.
+- Use a note to highlight a tip or a piece of information that may be helpful to know.
+- Use a warning to indicate danger or a piece of information that is crucial to follow.
+- Use a pro tip to point out ways to get the most out of Sensu's advanced features.
+- Use an important callout to note major Sensu changes that users need to know about.
 
-### Note
+### Callout format for 5.18 and later versions
 
-Use a note to highlight a tip or a piece of information that may be helpful to know.
+As of 5.18, the Sensu Go docs use Hugo shortcodes to format callouts.
 
+```
+{{% notice note %}}
+**NOTE**: The `/auth/test` endpoint only tests user credentials created with Sensu's built-in [basic authentication provider](../../installation/auth#use-built-in-basic-authentication).
+It does not test user credentials defined via an authentication provider like [Lightweight Directory Access Protocol (LDAP)](../../installation/auth#ldap-authentication) or [Active Directory (AD)](../../installation/auth/#ad-authentication).
+{{% notice note %}}
+```
+
+Important things to know about shortcodes:
+- The opening shortcode is different for each type of callout: `{{% notice note %}}`, `{{% notice warning %}}`, `{{% notice protip %}}`, and `{{% notice important %}}`.
+- The closing shortcode is the same for all four types of callouts: `{{% notice note %}}`.
+- The opening and closing shortcodes must be on a separate line from the text they encompass.
+- Reference links do not work inside shortcodes. Instead, use inline links as shown in the example above.
+- Other markdown formatting does work inside shortcodes (such as code tics and bold/italic face).
+
+### Callout format for 5.17 and earlier versions
+
+Before version 5.18, the Sensu Go docs use underscores to trigger JavaScript formatting for callouts.
 For example:
 
 ```
-_NOTE: You can _still_ use Markdown inside these callouts._
-```
-
-### Warning
-
-Use a warning to indicate danger or a piece of information that is crucial to follow.
-
-For example:
-
-```
-_WARNING: This feature requires the latest version of Sensu._
-```
-
-### Pro tip
-
-Use a pro tip to point out ways to get the most out of Sensu's advanced features.
-
-For example:
-
-```
-_PRO TIP: You can override integration attributes on a per-contact basis using contact routing._
-```
-
-### Important
-
-Use the important block to note major Sensu changes that users need to know about.
-
-For example:
-
-```
-_IMPORTANT: Sensu Core will reach end-of-life (EOL) on December 31, 2019, more than 8 years after its inception as an open source software project._
+_NOTE: You can _still_ use **markdown** inside these callouts.
+You can also use [reference links][1] in pre-5.18 callouts._
 ```
 
 ## Links
+
+Use reference numbering for links **except in shortcode-formatted callouts**.
 
 ### Link reference numbering
 
