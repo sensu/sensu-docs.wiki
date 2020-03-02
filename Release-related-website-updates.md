@@ -3,7 +3,9 @@ For each release, the Customer Reliability rep is responsible for updating the r
 ## Updates for sensu.io (website)
 
 1. In a Terminal (bash or zsh) window, clone the website:
-`git clone git@github.com:sensu/website.git && cd website`
+```
+git clone git@github.com:sensu/website.git && cd website
+```
 
 2. Run the `scripts/update-sensu-version.sh` script to update the version and build numbers:
 
