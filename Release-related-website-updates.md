@@ -22,10 +22,10 @@ Updating Sensu version from 5.18.0 (build 9470) February 25, 2020 to 5.19.0 (bui
 
 This script makes the following updates:
 
--/sensu/website/blob/master/data/site.yaml (version and build number)
--/sensu/website/blob/master/data/pages/downloads.yaml (version and build numbers, including in package links, and release date)
--/sensu/website/blob/master/data/pages/index.yaml (version number)
--/sensu/website/blob/master/data/pages/get-started.yaml (version number)
+- /sensu/website/blob/master/data/site.yaml (version and build number)
+- /sensu/website/blob/master/data/pages/downloads.yaml (version and build numbers, including in package links, and release date)
+- /sensu/website/blob/master/data/pages/index.yaml (version number)
+- /sensu/website/blob/master/data/pages/get-started.yaml (version number)
 
 The script automatically makes and saves the updates in your local copy of the website.
 
