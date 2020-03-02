@@ -33,15 +33,11 @@ The script automatically makes and saves the updates in your local copy of the w
 
 1. In a Terminal (bash or zsh) window, clone the website:
 ```
-git clone git@github.com:sensu/website.git && cd sensu-docs
+git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
 ```
 
-2. Open `scripts/update-sensu-version.sh`. In lines 28, 29, 32, and 33, replace `X.XX` with the correct docs version number. For example, update:
-```
-content/sensu-go/X.XX/installation/install-sensu.md content/sensu-go/X.XX/installation/verify.md
-```
+2. Open `scripts/update-sensu-version.sh`. In lines 28, 29, 32, and 33, replace `X.XX` with the correct docs version number. For example:
 
-to:
 ```
 content/sensu-go/5.18/installation/install-sensu.md content/sensu-go/5.18/installation/verify.md
 ```
