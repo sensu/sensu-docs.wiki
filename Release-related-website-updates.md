@@ -5,17 +5,17 @@ For each release, the Customer Reliability rep is responsible for updating the r
 git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
 ```
 
-2. Run the `scripts/update-sensu-version.sh` script to update the version and build numbers:
+2. Run the `scripts/update-sensu-version.sh` script to update the version and build numbers in the appropriate docs version:
 
 ```
-$ ./scripts/update-sensu-version.sh OLD_VERSION_NUMBER OLD_BUILD_NUMBER NEW_VERSION_NUMBER NEW_BUILD_NUMBER
+$ ./scripts/update-sensu-version.sh OLD_VERSION_NUMBER OLD_BUILD_NUMBER NEW_VERSION_NUMBER NEW_BUILD_NUMBER DOCS_VERSION
 ```
 
 For example:
 
 ```
-$ ./scripts/update-sensu-version.sh 5.18.0 9470 5.19.0 9999
-Updating Sensu version from 5.18.0 (build 9470) to 5.19.0 (build 9999)
+$ ./scripts/update-sensu-version.sh 5.18.0 9470 5.19.0 9999 5.18
+Updating Sensu version from 5.18.0 (build 9470) to 5.19.0 (build 9999) for docs version 5.18
 ```
 
 This script makes the following updates:
