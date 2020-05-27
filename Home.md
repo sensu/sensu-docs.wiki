@@ -3,14 +3,16 @@
 Welcome! This wiki is a resource for maintainers of the Sensu docs.
 
 - [Contributing](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md)
-- [Style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide)
+
+On this page:
+
+- [Overview](#overview)
 - [Organization](#organization)
 - [Redirects](#redirects)
 - [Images and diagrams](#images-and-diagrams)
 - [Template](#template)
 - [Audience](#audience)
 - [Search](#search)
-- [Archive docs and create offline PDFs](https://github.com/sensu/sensu-docs/wiki/Archive-docs-and-create-offline-PDFs)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
