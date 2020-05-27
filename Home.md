@@ -11,7 +11,6 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 - [Audience](#audience)
 - [Search](#search)
 - [Archive docs and create offline PDFs](https://github.com/sensu/sensu-docs/wiki/Archive-docs-and-create-offline-PDFs)
-- [Issue cleanup](#issue-cleanup)
 - [Sensu Go getting started content](#sensu-go-getting-started-content)
 - [About Sensu](#about-sensu)
 - [Design ideas](#design-ideas)
@@ -175,16 +174,6 @@ Refer to the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/mast
 The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/) configured in the [footer_js partial](https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html). Log in at algolia.com with the Reliability team credentials stored in 1Password to see search analytics.
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
-
-## Issue cleanup
-
-Before starting issue cleanup (when you expect to close or update issues in bulk), run the following command in the #reliability Slack channel to pause alerts:
-
-`/github unsubscribe sensu/sensu-docs`
-
-When finished, restart with:
-
-`/github subscribe sensu/sensu-docs issues pulls statuses public releases`
 
 ## Sensu Go getting started content
 
