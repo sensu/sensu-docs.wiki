@@ -1,17 +1,35 @@
-### Adding Content
+- [Hugo requirements](#hugo-requirements)
+- [Hugo version upgrades](#hugo-version-upgrades)
+- [Add docs site content](#add-docs-site-content)
+- [Hugo front matter](#hugo-front-matter)
+
+## Hugo requirements
+
+The Sensu docs project requires Hugo version 0.34 or later.
+
+## Hugo version upgrades
+
+We expect that there may be desirable new features, breaking changes to Hugo's API and other changes that necessitate changing the minimum version of Hugo required by this project. That said, we also want to ensure we're using a known-good version of Hugo for building our site.
+
+Our `Gruntfile.js` implements tasks which automatically install Hugo as needed. The version to be installed is determined by the value of `HUGO_VERSION` environment variable, which grunt will default to 0.34.0 if not otherwise set.
+
+## Add docs site content
+
 Pages are stored in the `/content/` folder. Generally you will have a folder inside `/content/` which is called a section. We've organized each project (Sensu Core, Uchiwa, etc) into a section. Each section can have its own attributes called "front matter". You can set defaults for a section's front matter in the `/archetypes/` folder. Each project also requires configuration in the `/config.toml` file, an example is detailed [here](#variables-and-accessing-front-matter). We will talk about all of these shortly.
 
-#### Creating a Section
+### Create a section
+
 This will create a folder for us in `/content/`
 ```
 hugo new sensu-core
 ```
 
-### Adding Versions
+### Add a docs version
 
-See https://github.com/sensu/sensu-docs/wiki/Adding-versions
+See https://github.com/sensu/sensu-docs/wiki/Release-related-docs-updates#add-a-docs-version.
 
-### Understanding Front Matter
+## Hugo front matter
+
 Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archetypes, detailed in the next section. For now, I'll explain the current front matter we are using.
 ```
 ---
@@ -40,7 +58,8 @@ menu:
 
 Some of these attributes, such as version, are only needed because Hugo currently doesn't have a way of understanding a sub-section. As explained earlier, a section is the first level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-core/1.0/examplePage.md` does not know that it's contained within the `1.0` folder without some parsing of it's location. For the time being it's easier to assign a front matter attribute and track it that way.
 
-#### Setting Archetype
+### Set archetype
+
 In the `/archetypes/` folder, name the file after the section it will be used for, not forgetting the `.md` extension.
 
 Here's an example of pre-defined front matter for any content that will be created for Sensu Core.
@@ -58,20 +77,24 @@ product: "Sensu Core"
 
 Note: Date is mandatory when using archetypes.
 
-#### Creating Pages
+### Create pages
+
 Now you can run:
 ```
 hugo new sensu-core/getting-started.md
 ```
 It will generate a new `.md` file in `/content/sensu-core/` with your pre-defined front matter at the top of the file.
 
-#### Sub-Sections
+### Subsections
+
 While you can create sub-sections for versions or related sub-topics through the hugo new command, keep in mind the page's "section" attribute will remain that of it's parent.
 
-#### Landing Pages
+### Landing pages
+
 You can have an `index.html` page for each section or sub-section you've defined. While not mandatory it can create smoother user navigation.
 
-### Overriding the Theme
+### Override the theme
+
 Pre-built themes have limitations. However, Hugo makes it easy to override them. You should never edit any content in the `/themes/` folder. If you wish to alter things, you may copy the corresponding files to the `/layouts/`, `/layouts/_default/`, or `/layouts/partials/` folders respectively.
 
 The main index page for the site is `/layouts/index.html/`.
@@ -80,7 +103,8 @@ The `/layouts/_default/` directory contains `single.html` which is used as the m
 
 The `/layouts/partials/` directory contains small `.html` files which are components used in the other larger templates. There are things such as the header, dropdown menus, and footers here.
 
-### Variables and Accessing Front Matter
+### Variables and access to front matter
+
 View the full list [here.](https://gohugo.io/variables/)
 
 To be used with Go's templating.
