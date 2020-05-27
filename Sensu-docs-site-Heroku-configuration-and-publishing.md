@@ -1,8 +1,15 @@
+- [Install the heroku cli](#install-the-heroku-cli)
+- [Heroku configuration details](#heroku-configuration-details)
+- [Test the Sensu docs site](#test-the-sensu-docs-site)
+- [Publish to Heroku](#publish-to-heroku)
+
+The [Sensu docs site](https://docs.sensu.io/) is published with [Heroku](https://dashboard.heroku.com/).
+
 ## Install the `heroku` cli 
 
 The Heroku CLI provides helpful tooling to manage Heroku applications. Please see [Heroku's DevCenter documentation for installation instructions](https://devcenter.heroku.com/articles/heroku-cli).
 
-## Heroku Configuration Details
+## Heroku configuration details
 
 ### Buildpack
 
@@ -16,9 +23,23 @@ heroku buildpacks:add --index 1 heroku/nodejs
 heroku buildpacks:add --index 2 https://github.com/sensu/heroku-buildpack-static.git
 ```
 
-## Publishing to Heroku
+## Test the Sensu docs site
 
-## Add the `heroku` remote
+To test changes to the sensu-docs site before publishing, use Heroku to deploy it to https://docs-staging.sensu.io.
+
+1. Create a pull request for the site updates you want to test in the [sensu-docs repo](https://github.com/sensu/sensu-docs).
+2. Log in to the [Sensu Heroku apps](https://dashboard.heroku.com/teams/sensu/apps).
+3. Click **sensu-docs**.
+4. Click **sensu-docs-stage**.
+5. Select the **Deploy** tab.
+6. Scroll down to the **Manual deploy** section. In the drop-down menu, select the sensu-docs repo branch that includes the pull request you want to test.
+7. Click **Deploy Branch**.
+
+Wait for Heroku to run the deploy process. When it is finished, you will see the message "Your app was successfully deployed." with a **View** button. Click the **View** button or open https://docs-staging.sensu.io to view and test your changes on the staging site.
+
+## Publish to Heroku
+
+### Add the `heroku` remote
 
 Assuming you have Heroku's cli installed and the app created, add the `heroku` git remote to your local check out of the project like so:
 
@@ -26,7 +47,7 @@ Assuming you have Heroku's cli installed and the app created, add the `heroku` g
 heroku git:remote -a sensu-docs-site
 ```
 
-## Publishing Changes
+### Publish changes
 
 This project is automatically deployed to docs.sensu.io once changes are merged to `master` branch, through the [sensu-docs-site](https://dashboard.heroku.com/apps/sensu-docs-site) project on Heroku.
 Should the need arise to manually update the site, you can use git to push your changes to the `heroku` remote's `master` branch.
