@@ -93,6 +93,8 @@ menu:
 | `weight`   | |  Integer that controls the ordering of the page in the sidebar relative to other pages |
 | `platformContent`   |  | Boolean indicating whether the page should include a platform-switching dropdown at the top of the page, default = false  |
 | `platforms`   |   | Array of comma-separated strings representing platform names |
+| `offline` |   | Boolean: true to include page in offline layout for PDF generation; false to exclude page from offline layout for PDF generation |
+| `toc` |   | Boolean: true to include a floating table of contents in right margin of the page; otherwise, false. Helpful for pages with too many level-2 headings to list (e.g. release notes). For pages that use this attribute, include a manual table of contents at the top of the page content.
 
 ### Headings
 
