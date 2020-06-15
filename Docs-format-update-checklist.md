@@ -1,0 +1,7 @@
+- Katacoda scenarios
+- Platform switchers
+- Offline docs PDF generation
+- Scrolling on the page
+- Links in shortcodes (like notes)
+- Images display properly
+- Code blocks display properly
