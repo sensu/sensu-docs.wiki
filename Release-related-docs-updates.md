@@ -1,11 +1,11 @@
 - [Add a docs version](#add-a-docs-version)
   - [Promote the new version to latest](#promote-the-new-version-to-latest)
 - [Update version and build numbers for release](#update-version-and-build-numbers-for-release)
+- [Update build for Katacoda scenarios](#update-build-for-katacoda-scenarios)
 - [Archive docs and create offline PDFs](#archive-docs-and-create-offline-pdfs)
   - [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
   - [Archive a docs version](#archive-a-docs-version)
   - [Update the Supported Versions page](#update-the-supported-versions-page)
-- [Update build for Katacoda scenarios](#update-build-for-katacoda-scenarios)
 
 ## Add a docs version
 
@@ -72,6 +72,16 @@ This script makes the following updates:
 - /sensu-go/{version}/installation/platforms.md (version numbers in AWS links)
 
 **NOTE**: If you run the script but `git status` doesn't list any changes to the **build number** on your branch, it may be because the new doc set was created from an earlier release (not the most recent release) and uses that release's build number. Check the Windows links under https://docs.sensu.io/sensu-go/latest/installation/install-sensu/#agent-download for the old build number to use in the script.
+
+## Update build for Katacoda scenarios
+
+For every Sensu Go release:
+
+1. Trigger new build by merging a change to https://github.com/sensu/katacoda-scenarios/blob/master/environments/sensu-docker-sandbox/build/1_setup.sh
+2. Wait for build to complete. You can still check this at https://dashboard.katacoda.com/environments/builds/sensu
+3. Confirm the build didn't break the scenario by testing through beta.katacoda.com/sensu
+4. Back at https://dashboard.katacoda.com/environments/builds/sensu, if the beta environment testing is OK, click "Promote" for the build
+5. Wait 24 hours for an email from Katacoda confirming that the build is in production
 
 ## Archive docs and create offline PDFs
 
@@ -168,13 +178,3 @@ Update the supported versions page (versions.md) each time we release a version 
 - If the release is a patch release (e.g., 5.x.x with no new version of documentation):
    - Add a row in the versions.md table for the new release.
    - Update the link to the release notes for the new version. Use the link for the offline PDF copy in AWS as for the last minor version. For example, the 5.14.2 release should link to the same offline PDF copy as 5.14.1 and 5.14.0.
-
-## Update build for Katacoda scenarios
-
-For every Sensu Go release:
-
-1. Trigger new build by merging a change to https://github.com/sensu/katacoda-scenarios/blob/master/environments/sensu-docker-sandbox/build/1_setup.sh
-2. Wait for build to complete. You can still check this at https://dashboard.katacoda.com/environments/builds/sensu
-3. Confirm the build didn't break the scenario by testing through beta.katacoda.com/sensu
-4. Back at https://dashboard.katacoda.com/environments/builds/sensu, if the beta environment testing is OK, click "Promote" for the build
-5. Wait 24 hours for an email from Katacoda confirming that the build is in production
