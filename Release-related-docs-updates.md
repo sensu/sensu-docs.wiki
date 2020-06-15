@@ -39,6 +39,8 @@ under:
 When you're ready to promote the new version as the latest version, create a PR with the following changes:
 
 1. Update the version number for the `latest` parameter (ex: `latest = "5.20"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json).
+  - In config.toml: `latest = "5.20"`
+  - In static.json: `"~ ^/sensu-go/5.21/?((?<=\/).*)?$": {`
 2. Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
 3. Update https://github.com/sensu/sensu-docs/blob/master/layouts/index.html to update the Sensu Go tile to the latest version number for the Go docs.
 
@@ -67,7 +69,7 @@ Updating Sensu version from 5.18.0 (build 9470) to 5.19.0 (build 9999) for docs 
 This script makes the following updates:
 
 - /sensu-go/{version}/installation/install-sensu.md (build numbers)
-- /sensu-go/{version}/installation/verify.md (version numbers in AWS links)
+- /sensu-go/{version}/installation/platforms.md (version numbers in AWS links)
 
 **NOTE**: If you run the script but `git status` doesn't list any changes to the **build number** on your branch, it may be because the new doc set was created from an earlier release (not the most recent release) and uses that release's build number. Check the Windows links under https://docs.sensu.io/sensu-go/latest/installation/install-sensu/#agent-download for the old build number to use in the script.
 
