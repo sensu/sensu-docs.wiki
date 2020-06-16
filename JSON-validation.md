@@ -1,14 +1,14 @@
-Sensu docs now has a JSON validator test. The test is a Python script that looks for content inside the `{{< highlight json >}}{{< /highlight >}}` tags, within all .md files inside the content directory and then validates it against the Python json library.
+Sensu docs now has a JSON validator test. The test is a Python script that looks for content inside the `{{< code json >}}{{< /code >}}` tags, within all .md files inside the content directory and then validates it against the Python json library.
 
 
 Guidelines due to technical inconsistencies:
-1.  Any JSON related log entries should be put into shell tags `{{< highlight shell >}}{{< /highlight >}}`. The validator will then skip over them. In using json tags, the Python json library throws an error for multi-line log snip-its as they are not valid JSON. Log entries will also retain their code look on the final documentation site.
+1.  Any JSON related log entries should be put into shell tags `{{< code shell >}}{{< /code >}}`. The validator will then skip over them. In using json tags, the Python json library throws an error for multi-line log snip-its as they are not valid JSON. Log entries will also retain their code look on the final documentation site.
 
 Example:
 `{"timestamp":"2018-06-10T16:39:15.988000+0200","level":"warn","message":"transport connection error","reason":"tcp connection lost"}
 {"timestamp":"2018-06-10T16:39:15.989000+0200","level":"warn","message":"transport connection error","reason":"possible authentication failure. wrong credentials?","user":"sensu"}`
 
-2. Some Sensu 2 JSON blocks should go into shell tags `{{< highlight shell >}}{{< /highlight >}}`. Through testing in the Python library and Sensu 2, there are examples that work with Sensu 2, `sensuctl create -f file.json`, but fail in the Python library. As well as, work in the Python library but fail for `sensuctl create -f file.json`.
+2. Some Sensu 2 JSON blocks should go into shell tags `{{< code shell >}}{{< /code >}}`. Through testing in the Python library and Sensu 2, there are examples that work with Sensu 2, `sensuctl create -f file.json`, but fail in the Python library. As well as, work in the Python library but fail for `sensuctl create -f file.json`.
 
 Example that works in Sensu 2 but not in Python json library:
 https://gist.github.com/rgeniesse/93331e52184e9d0305220aac4d18825a
