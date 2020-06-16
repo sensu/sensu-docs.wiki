@@ -30,9 +30,9 @@ Sensu docs style follows the internal [Sensu voice, tone, and style guide](https
 **Code samples**
 
 ```
-{{< highlight shell >}}
+{{< code shell >}}
 sensuctl entity list
-{{< /highlight >}}
+{{< /code >}}
 ```
 
 **Links**
@@ -144,29 +144,35 @@ These templates originated with the Sensu 2.x documentation structure doc by [Me
 
 ## Code samples
 
-**DO** use highlight tags to indicate code samples and assign a [syntax highlighter](https://gohugo.io/content-management/syntax-highlighting).
+**DO** use code tags to indicate code samples and assign a [syntax highlighter](https://gohugo.io/content-management/syntax-highlighting/#list-of-chroma-highlighting-languages).
+
+```
+{{< code supported_language_name "Optional Display Name" >}}
+Code example here
+{{< /code >}}
+```
 
 **DO** separate commands from output using a description.
 
 ```
 To see the systems monitored by Sensu:
 
-{{< highlight shell >}}
+{{< code shell >}}
 sensuctl entity list
-{{< /highlight >}}
+{{< /code >}}
 
 You should see a list of monitored entities:
 
-{{< highlight shell >}}
+{{< code shell >}}
 ID         Class    OS        Subscriptions                 Last Seen            
 ─────────────── ─────── ─────── ────────────────────── ─────────────────────────────── 
 sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000 UTC  
-{{< /highlight >}}
+{{< /code >}}
 ```
 
 **DON'T** prepend the command prompt (`$`) unless the command is presented in the same block as its output. Better yet, introduce the output with a description.
 
-**DON'T** include any indentation within highlight tags. This causes commands to fail when copy-pasted from the docs.
+**DON'T** include any indentation within code tags. This causes commands to fail when copy-pasted from the docs.
 
 **DO** use comments within code samples to provide important context and enable scanning.
 
@@ -183,13 +189,13 @@ Use the language toggler to create a code sample with tabs for different languag
 ```
 {{< language-toggle >}}
 
-{{< highlight "Tab 1" >}}
+{{< code shell "Tab 1" >}}
 Hello, world!
-{{< /highlight >}}
+{{< /code >}}
 
-{{< highlight "Tab 2" >}}
+{{< code shell "Tab 2" >}}
 Hello, world!
-{{< /highlight >}}
+{{< /code >}}
 
 {{< /language-toggle >}}
 ```
@@ -200,7 +206,7 @@ When providing code examples for resources and configurations, list the YAML exa
 
 {{< language-toggle >}}
 
-{{< highlight yml >}}
+{{< code yml >}}
 type: CheckConfig
 api_version: core/v2
 metadata:
@@ -216,9 +222,9 @@ spec:
   - system
   timeout: 0
   ttl: 0
-{{< /highlight >}}
+{{< /code >}}
 
-{{< highlight json >}}
+{{< code json >}}
 {
   "type": "CheckConfig",
   "api_version": "core/v2",
@@ -235,11 +241,11 @@ spec:
     "timeout": 0,
     "ttl": 0
   }
-}{{< /highlight >}}
+}{{< /code >}}
 
 {{< /language-toggle >}}
 
-Code samples labeled as {{< highlight json >}} must be valid JSON.
+Code samples labeled as {{< code json >}} must be valid JSON.
 
 ### Use angle brackets for placeholders
 
@@ -248,20 +254,20 @@ Use angle brackets for placeholders, and tell the reader what a placeholder repr
 ```
 To see the systems monitored by Sensu:
 
-{{< highlight shell >}}
+{{< code shell >}}
 sensuctl entity <entity-name> info
-{{< /highlight >}}
+{{< /code >}}
 
 where `<entity-name>` is the name of one of your entities.
 ```
 
 ### Validation
 
-You can see any validation errors detected by [the syntax highlighter]((https://github.com/alecthomas/chroma)) when previewing the site locally.
+You can see any validation errors detected by [the syntax highlighter](https://gohugo.io/content-management/syntax-highlighting) when previewing the site locally.
 Any red highlighting will also appear on the live site, so be sure to resolve any errors, by specifying `text` as the highlighter if you need to.
 
 The Sensu docs also includes a python-based JSON validator that TravisCI runs when testing PRs.
-Because it looks for code samples marked with `{{< highlight json >}}`, it's important that you only use that tag for valid JSON samples, otherwise use `{{< highlight text >}}`.
+Because it looks for code samples marked with `{{< code json >}}`, it's important that you only use that tag for valid JSON samples, otherwise use `{{< code text >}}`.
 To see errors detected by the JSON validator, see the page for your pull request within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
 
 ## Multi-platform content
@@ -279,9 +285,9 @@ For example:
 
 Linux-only step description
 
-{{< highlight shell >}}
+{{< code shell >}}
 service sensu-agent restart
-{{< /highlight >}}
+{{< /code >}}
 
 {{< platformBlockClose >}}
 
@@ -291,9 +297,9 @@ service sensu-agent restart
 
 Windows-only step description.
 
-{{< highlight shell >}}
+{{< code shell >}}
 sc restart sensu-agent
-{{< /highlight >}}
+{{< /code >}}
 
 {{< platformBlockClose >}}
 ```
@@ -397,15 +403,15 @@ For example:
 
 ```
 1. Do a thing
-{{< highlight shell >}}
+{{< code shell >}}
 shell command
-{{< /highlight >}}
+{{< /code >}}
 _NOTE: Note about this step._
 
 2. Do another thing
-{{< highlight shell >}}
+{{< code shell >}}
 shell command
-{{< /highlight >}}
+{{< /code >}}
 ```
 
 ## Formatting
