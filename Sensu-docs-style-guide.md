@@ -76,6 +76,7 @@ version: "2.0"
 product: "Sensu Core"
 platformContent: true
 platforms: ["Ubuntu/Debian", "RHEL/CentOS", "Windows", "macOS", "Docker"]
+toc: false
 menu:
   sensu-core-2.0:
     parent: getting-started
@@ -101,6 +102,16 @@ menu:
 - `##`: major headings
 - `###`: subheadings
 - `####`: as needed
+
+### Floating table of contents
+
+Each page includes a table of contents (TOC) that lists all the H2-level (`##`) headings on the page.
+This TOC appears in the right margin of the page and "floats" down the page as readers scroll.
+
+Readers can click any heading in the floating TOC to jump to that section.
+The top-most heading currently displayed on the page is highlighted in the floating TOC.
+
+To omit the floating TOC on a page (like the release notes page), add `toc: false` in the page's frontmatter.
 
 ### Sensu Go guide template
 Basic guides in the format "X with Y" where 'X' is a verb. This is the place where we tell users what they need to know before they get started. Guides should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl to cover the most common use cases.
