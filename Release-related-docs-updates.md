@@ -11,16 +11,19 @@
 
 Minor releases of Sensu Go require you to create a new copy of the docs, update the front matter, and update the site config.
 
-1. Create a copy of the latest version directory (ex: `content/sensu-go/5.19`) and rename it with the new version number (ex: `content/sensu-go/5.20`).
-2. Update the front matter with find-and-replace within your new directory for the following:
-  - `version: "x.x"` (one change per page)
-  - `product-name-x.x:` (one change per page)
-  - `menu: "product-name-x.x"` (one change per top-level page)
-> Available product name: `sensu-go`.
-3. In [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add:
+The sensu-docs repo includes a script to automatically create a new version of the docs and update all of the required frontmatter.
+The command to run the script is:
+
+`./scripts/new-docs-version.sh 'OLD_SENSU_VERSION' 'NEW_SENSU_VERSION'`
+
+For example, to create a docset for version 5.25 based on version 5.24, run:
+
+`./scripts/new-docs-version.sh '5.24' '5.25'`
+
+After you run the script, in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add:
 ```
     [[params.products.sensu_go.versions]]
-    version = "5.20"
+    version = "5.25"
     platforms = []
 ```
 under:
@@ -30,9 +33,13 @@ under:
     name = "Sensu Go"
     description = "The next-generation monitoring event pipeline"
     weight = 1
-    latest = "5.19"
+    latest = "5.24"
 ```
-4. After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one. This ensures that existing pull requests are able to update new versions. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
+
+To confirm that the site builds correctly, run it locally with `yarn run server`.
+Then, commit your changes and create and merge a sensu-docs PR.
+
+After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one. This ensures that existing pull requests are able to update new versions. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
 
 ### Promote the new version to latest
 
