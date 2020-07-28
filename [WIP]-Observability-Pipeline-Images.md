@@ -19,7 +19,7 @@ Use relative links in images.
 - Copy SVG files into sensu-go/static/images
 - Open SVG files in text editor
 - Replace `width="1380.42" height="345.12"` with `viewBox="0 0 1450 350" preserveAspectRatio="xMidYMid meet"` to scale the SVG to the available space and resize responsively
-- Replace `http://` with `/` to create relative links
+- Replace `http://` with `/` or remove `http://` altogether to create relative links
 - Add code comment just inside the </svg> tag that includes the link to the source image in Lucidchart
 - Save all updates to the SVG file
 - Copy all code in the SVG file and paste as inline code in the markdown content file where you want the image to appear 
