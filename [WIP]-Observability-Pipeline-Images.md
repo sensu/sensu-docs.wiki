@@ -1,13 +1,13 @@
 Images created using Lucidchart:
 - observability-pipeline https://app.lucidchart.com/invitations/accept/35b37027-88c1-4b10-bd7a-a554ade58d05
-- observability-pipeline-section-base https://app.lucidchart.com/invitations/accept/52ac2837-f74a-4469-9dbc-ccc5ecfcfb7e
-- observability-pipeline-agent https://app.lucidchart.com/invitations/accept/08781509-e254-4975-b1c2-a1f8d388d297
-- observability-pipeline-backend https://app.lucidchart.com/invitations/accept/1ac5d0c9-8c70-4424-be3c-bdca6aa42d52
-- observability-pipeline-entity https://app.lucidchart.com/invitations/accept/d8de1c8b-d708-4621-b465-6aebcd589574
-- observability-pipeline-checks https://app.lucidchart.com/invitations/accept/ed5b99fd-0ac4-433b-8138-c46e44f7f52f
-- observability-pipeline-filter https://app.lucidchart.com/invitations/accept/d28025c1-05f6-440d-a1a1-9d8cf43b1cd2
-- observability-pipeline-transform https://app.lucidchart.com/invitations/accept/00b51b39-652e-41ee-b6a6-7f41ebc8fc0e
-- observability-pipeline-process https://app.lucidchart.com/invitations/accept/d8f0dc1a-4b5f-4583-8fed-80c62637bcad
+- observability-pipeline-obs-pipeline-page https://app.lucidchart.com/invitations/accept/0eabdb9f-bdc4-42cc-b728-7ffe180cdd0b
+- observability-pipeline-section-base https://app.lucidchart.com/invitations/accept/97373ced-eaaf-4198-adfc-c99e938f37dd
+- observability-pipeline-agent-backend https://app.lucidchart.com/invitations/accept/783b47c9-4af8-4879-a7e1-46cc250bc3ec
+- observability-pipeline-entities https://app.lucidchart.com/invitations/accept/481a017a-589a-4e43-b80a-abcb7c93a436
+- observability-pipeline-checks-events https://app.lucidchart.com/invitations/accept/dff94f24-1224-41ba-afb5-d93e2b931fe5
+- observability-pipeline-filter https://app.lucidchart.com/invitations/accept/80d5d5fd-2fef-46ed-b4a2-e75f4f08d250
+- observability-pipeline-transform https://app.lucidchart.com/invitations/accept/aee35efc-a40c-44dd-80f4-9be4d6fbb9e7
+- observability-pipeline-process https://app.lucidchart.com/invitations/accept/77921c26-a633-4c38-b39d-9442a6d3a5c5
 
 Add green outline 10px for individual shapes. Use green shade pre-loaded in Lucidchart --> need to get hex/rgb code for this shade
 
