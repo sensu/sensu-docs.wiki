@@ -69,8 +69,8 @@ $ ./scripts/update-sensu-version.sh OLD_VERSION_NUMBER OLD_BUILD_NUMBER NEW_VERS
 For example:
 
 ```
-$ ./scripts/update-sensu-version.sh 5.18.0 9470 5.19.0 9999 5.18
-Updating Sensu version from 5.18.0 (build 9470) to 5.19.0 (build 9999) for docs version 5.18
+$ ./scripts/update-sensu-version.sh 5.18.0 9470 5.19.0 9999 5.19
+Updating Sensu version from 5.18.0 (build 9470) to 5.19.0 (build 9999) for docs version 5.19
 ```
 
 This script makes the following updates:
