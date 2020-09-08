@@ -36,6 +36,11 @@ under:
     latest = "5.24"
 ```
 
+After you update [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), update layouts/shortcodes/typeListing.html to use the new docs version:
+```
+    {{ if eq .Params.version "5.25" }}
+```
+
 To confirm that the site builds correctly, run it locally with `yarn run server`.
 Then, commit your changes and create and merge a sensu-docs PR.
 
