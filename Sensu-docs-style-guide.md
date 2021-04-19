@@ -2,14 +2,15 @@ Thank you for your interest in contributing to the Sensu docs!
 If you haven't yet, please read through our [contributing guide](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md) and [code of conduct](https://sensu.io/conduct).
 If you're new (Welcome!), check out the [quick start](#sensu-docs-style-quick-start) and feel free to ask any questions by [opening an issue](https://github.com/sensu/sensu-docs/issues/new) or dropping by in #documentation in the [Sensu community Slack](http://slack.sensu.io/).
 
-The Sensu docs use [US English](https://github.com/sensu/sensu-docs/issues/172), [Hugo static site generation](https://gohugo.io/documentation/) (including [Blackfriday Markdown](https://github.com/russross/blackfriday), [Go templates](https://golang.org/pkg/html/template/), and [Chroma syntax highlighting](https://github.com/alecthomas/chroma)), [TravisCI](https://travis-ci.org/sensu/sensu-docs) continuous integration, and [Heroku](https://dashboard.heroku.com/apps/sensu-docs-site) deployment.
+The Sensu docs use [US English](https://github.com/sensu/sensu-docs/issues/172), [Hugo static site generation](https://gohugo.io/documentation/) (including [Goldmark Markdown](https://github.com/yuin/goldmark/), [Go templates](https://golang.org/pkg/html/template/), and [Chroma syntax highlighting](https://github.com/alecthomas/chroma)), [TravisCI](https://travis-ci.org/sensu/sensu-docs) continuous integration, and [Heroku](https://dashboard.heroku.com/apps/sensu-docs-site) deployment.
 Sensu docs style follows the internal [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#heading=h.mggumz8guvzo) and defaults to its recommendations.
 
-- [Quick start](#sensu-docs-style-quick-start)
 - [Page templates](#templates)
 	- [Frontmatter](#frontmatter)
 	- [Sensu Go guide template](#sensu-go-guide-template)
 	- [Sensu Go reference template](#sensu-go-reference-template)
+- [Floating table of contents](#floating-table-of-contents)
+- [Guides and reference indexes](#guides-and-reference-indexes)
 - [Code samples](#code-samples)
 - [Multi-platform content](#multi-platform-content)
 - [Callouts](#callouts)
@@ -18,45 +19,6 @@ Sensu docs style follows the internal [Sensu voice, tone, and style guide](https
 - [Formatting](#formatting)
 - [Writing style](#writing-style)
 - [Acknowledgements](#acknowledgements)
-
-## Sensu docs style quick start
-
-| Do | Don't |
-| --- | --- |
-| Say it clearly and plainly.  | Use jargon or cultural references.  |
-| Make it obvious and scannable.  | Write long paragraphs.   |
-| Refer to the reader as "you".  | Overuse passive voice.  |
-
-**Code samples**
-
-```
-{{< code shell >}}
-sensuctl entity list
-{{< /code >}}
-```
-
-**Links**
-
-```
-See the [installation guide][1].
-
-# Link to the current version in the current section
-[1]: ../overview
-
-# Link to the current version in another section
-[1]: ../../installation/overview
-```
-
-Use numbers to reference links. When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
-
-**Tables**
-
-```
-heading | heading |
---------|---------|
-text    | text    |
-text    | text    |
-```
 
 ## Templates
 
@@ -99,25 +61,15 @@ menu:
 
 ### Headings
 
-- `##`: major headings
+- `##`: major headings (will appear in [floating table of contents](#floating-table-of-contents)
 - `###`: subheadings
-- `####`: as needed
-
-### Floating table of contents
-
-Each page includes a table of contents (TOC) that lists all the H2-level (`##`) headings on the page.
-This TOC appears in the right margin of the page and "floats" down the page as readers scroll.
-
-Readers can click any heading in the floating TOC to jump to that section.
-The top-most heading currently displayed on the page is highlighted in the floating TOC.
-
-To omit the floating TOC on a page (like the release notes page), add `toc: false` in the page's frontmatter.
+- `####` and `#####`: as needed
 
 ### Sensu Go guide template
+
 Basic guides in the format "X with Y" where 'X' is a verb. This is the place where we tell users what they need to know before they get started. Guides should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl to cover the most common use cases.
 
 ```
-
 Begin by explaining what is Y and the basic concepts associated with it.
 
 ## Reasons to use Y
@@ -131,10 +83,12 @@ Quick guide on how to create X, with one or two examples. Provide examples with 
 Guides should not explain how to update/delete/list the given resource because that information is in the sensuctl reference guide.
 
 ## Next steps
-Recommended reading around possible interactions of Y with other resources (e.g., checks and assets), further steps, etc.
+
+Recommended reading for possible interactions of Y with other resources (e.g., checks and assets), further steps, etc.
 ```
 
 ### Sensu Go reference template
+
 The reference documentation is comprehensive and may seem dry compared to the guides. We use JSON objects (that are compatible with the `sensuctl create` command) to do in-depth explanations of each object type. We should also have a New and improved section that covers the difference between the same object in 1.x & 2.x.
 
 ```
@@ -152,6 +106,28 @@ Complete examples of X in JSON format
 ```
 
 These templates originated with the Sensu 2.x documentation structure doc by [Mercedes Coyle](https://vimeo.com/274820910).
+
+## Floating table of contents
+
+Each page includes a table of contents (TOC) that lists all the H2-level (`##`) headings on the page.
+This TOC appears in the right margin of the page and "floats" down the page as readers scroll.
+
+Readers can click any heading in the floating TOC to jump to that section.
+The top-most heading currently displayed on the page is highlighted in the floating TOC.
+
+To omit the floating TOC on a page (like the release notes page), add `toc: false` in the page's frontmatter.
+
+## Guides and reference indexes
+
+We use special shortcode files to automatically generate lists of guides and references on an index page in the Sensu Go docs: [guidetypeListing](https://github.com/sensu/sensu-docs/blob/master/layouts/shortcodes/guidetypeListing.html) and [reftypeListing](https://github.com/sensu/sensu-docs/blob/master/layouts/shortcodes/reftypeListing.html).
+This allows you to place guide and reference documents within any category and still include them in the pages listed in the [Guides Index](https://docs.sensu.io/sensu-go/latest/guides/) or [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/) in the documentation.
+
+The [API overview](https://docs.sensu.io/sensu-go/latest/api/#available-apis) also includes an automatically generated list of available APIs using the [apitypeListing shortcode](https://github.com/sensu/sensu-docs/blob/master/layouts/shortcodes/apitypeListing.html). The API shortcode uses frontmatter elements as well as dedicated CSS to create automatic columns.
+
+These shortcodes rely on two frontmatter elements: `$_title` and `type`.
+- To list a page in the Guides Index, add the `guide_title` element and specify the title to use in the index. Add the `type: "guide"` element so that the shortcode can identify the page as a guide.
+- To list a page in the Reference Index, add the `reference_title` element and specify the title to use in the index. Add `type: "reference"` so that the shortcode can identify the page as a reference.
+- To list a page in the Available APIs, add the `api_title` element and specify the title to use in the list. Add `type: "api"` so that the shortcode can identify the page as a reference.
 
 ## Code samples
 
@@ -181,7 +157,7 @@ sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000
 {{< /code >}}
 ```
 
-**DON'T** prepend the command prompt (`$`) unless the command is presented in the same block as its output. Better yet, introduce the output with a description.
+**DON'T** prepend the command prompt (`$`).
 
 **DON'T** include any indentation within code tags. This causes commands to fail when copy-pasted from the docs.
 
@@ -252,11 +228,14 @@ spec:
     "timeout": 0,
     "ttl": 0
   }
-}{{< /code >}}
+}
+{{< /code >}}
 
 {{< /language-toggle >}}
 
 Code samples labeled as {{< code json >}} must be valid JSON.
+
+Include wrapped JSON examples where appropriate.
 
 ### Use angle brackets for placeholders
 
@@ -278,7 +257,7 @@ You can see any validation errors detected by [the syntax highlighter](https://g
 Any red highlighting will also appear on the live site, so be sure to resolve any errors, by specifying `text` as the highlighter if you need to.
 
 The Sensu docs also includes a python-based JSON validator that TravisCI runs when testing PRs.
-Because it looks for code samples marked with `{{< code json >}}`, it's important that you only use that tag for valid JSON samples, otherwise use `{{< code text >}}`.
+Because it looks for code samples marked with `{{< code json >}}`, it's important that you only use that tag for valid JSON samples. Otherwise use `{{< code text "JSON" >}}`.
 To see errors detected by the JSON validator, see the page for your pull request within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
 
 ## Multi-platform content
@@ -357,6 +336,11 @@ You can also use [reference links][1] in pre-5.18 callouts._
 
 Use reference numbering for links **except in shortcode-formatted callouts**.
 
+In shortcode-formatted callouts, include the complete inline link:
+```
+For links in shortcode-formatted callouts, [use this link formatting](../../path-to-linked-page).
+```
+
 ### Link reference numbering
 
 ```
@@ -369,7 +353,7 @@ See the [installation guide][1].
 [1]: ../../installation/overview
 ```
 
-Use numbers to reference links. When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
+When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
 
 ### Links and sections
 
@@ -417,7 +401,9 @@ For example:
 {{< code shell >}}
 shell command
 {{< /code >}}
-_NOTE: Note about this step._
+{{% notice note %}}
+**NOTE**: Note about this step.
+{{% /notice %}}
 
 2. Do another thing
 {{< code shell >}}
@@ -427,7 +413,7 @@ shell command
 
 ## Formatting
 
-**DO** use ` &mdash; ` to create an em-dash rather than ` -- `.
+**DO** use `&mdash;` to create an em-dash rather than ` -- `.
 
 **DO** use code style for filenames, directories, paths, commands, command line tools, field names, and field values.
 
@@ -436,6 +422,12 @@ shell command
 **DO** write Markdown files with one sentence per line.
 
 ## Writing style
+
+| Do | Don't |
+| --- | --- |
+| Say it clearly and plainly.  | Use jargon or cultural references.  |
+| Make it obvious and scannable.  | Write long paragraphs.   |
+| Refer to the reader as "you".  | Overuse passive voice.  |
 
 ### Use present tense
 
@@ -464,7 +456,7 @@ Some readers speak English as a second language. Avoid jargon and idioms to help
 ### Avoid statements about the future
 
 Avoid making promises (like "coming soon") or giving hints about the future.
-If you need to talk about an alpha feature, put the text under a heading that identifies it as alpha information.
+If you need to talk about an alpha feature, put the text under a heading that identifies it as alpha or beta information.
 
 ### Avoid statements that will soon be out of date
 
