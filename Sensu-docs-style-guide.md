@@ -322,7 +322,7 @@ Important things to know about shortcode formatting for callouts:
 - Reference links do not work inside shortcodes. Instead, use inline links as shown in the example above.
 - Other markdown formatting does work inside shortcodes (such as code tics and bold/italic face).
 
-### Callout format for 5.17 and earlier versions
+### Callout format for Sensu Go pre-5.18 and Core, Enterprise, Enterprise Dashboard, and Uchiwa docs
 
 Before version 5.18, the Sensu Go docs use underscores to trigger JavaScript formatting for callouts.
 For example:
