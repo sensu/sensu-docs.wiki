@@ -1,7 +1,6 @@
 - [Add a docs version](#add-a-docs-version)
   - [Promote the new version to latest](#promote-the-new-version-to-latest)
 - [Update version and build numbers for release](#update-version-and-build-numbers-for-release)
-- [Update build for Katacoda scenarios](#update-build-for-katacoda-scenarios)
 - [Archive docs and create offline PDFs](#archive-docs-and-create-offline-pdfs)
   - [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
   - [Archive a docs version](#archive-a-docs-version)
@@ -80,16 +79,6 @@ This script makes the following updates:
 
 **NOTE**: If you run the script but `git status` doesn't list any changes to the **build number** on your branch, it may be because the new doc set was created from an earlier release (not the most recent release) and uses that release's build number. Check the Windows links under https://docs.sensu.io/sensu-go/latest/installation/install-sensu/#agent-download for the old build number to use in the script.
 
-## Update build for Katacoda scenarios
-
-For every Sensu Go release:
-
-1. Trigger new build by merging a change to https://github.com/sensu/katacoda-scenarios/blob/master/environments/sensu-docker-sandbox/build/1_setup.sh
-2. Wait for build to complete. You can still check this at https://dashboard.katacoda.com/environments/builds/sensu
-3. Confirm the build didn't break the scenario by testing through beta.katacoda.com/sensu
-4. Back at https://dashboard.katacoda.com/environments/builds/sensu, if the beta environment testing is OK, click "Promote" for the build
-5. Wait 24 hours for an email from Katacoda confirming that the build is in production
-
 ## Archive docs and create offline PDFs
 
 When we add a new minor version of Sensu Go or remove docs that are more than three minor versions old from the docs.sensu.io website, we create an offline PDF copy of the docs and update the Supported Versions page. This section describes how.
@@ -129,24 +118,18 @@ yarn run server --layoutDir=offline
 Here's how to remove a version of the docs from docs.sensu.io:
 
 1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
-2. Create the archived and product directory. Run:
-
-   `mkdir -p archived/sensu-go`
-
-   The sensu-docs site already includes this folder, so if you're archiving a Sensu Go docs version, you can skip this step.
-
-3. Use git to move the target version into the archive:
+2. Use git to move the target version into the `archived/sensu-go/` directory:
 
    `git mv content/sensu-go/5.0/ archived/sensu-go/`
 
-4. Edit config.toml to remove the version being archived:
+3. Edit config.toml to remove the version being archived:
 
    - `vi config.toml`
    - `i` to insert
    - `esc` to exit insert
    - `:w` to write and `:q` to quit vim
 
-5. Edit static.json to update the regex to include the version being archived:
+4. Edit static.json to update the regex to include the version being archived:
 
    - `vi static.json`
    - `i` to insert
@@ -154,7 +137,7 @@ Here's how to remove a version of the docs from docs.sensu.io:
    - `esc` to exit insert
    - `:w` to write and `:q` to quit vim
 
-6. Commit changes to the sensu-docs repo and create a pull request.
+5. Commit changes to the sensu-docs repo and create a pull request.
 
 #### Create offline PDF of an archived version
 
