@@ -10,19 +10,36 @@
 
 Minor releases of Sensu Go require you to create a new copy of the docs, update the front matter, and update the site config.
 
-The sensu-docs repo includes a script to automatically create a new version of the docs and update all of the required frontmatter.
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
+```
+git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+```
+
+2. Create a new branch:
+```
+git checkout -b Version.number/add-docset
+```
+
+3. Update the following command with the old and new Sensu version numbers and run the command:
+```
+./scripts/new-docs-version.sh 'OLD_SENSU_VERSION' 'NEW_SENSU_VERSION'
+```
+
+3. The sensu-docs repo includes the `scripts/new-docs-version.sh` script to automatically create a new version of the docs and update all of the required frontmatter.
 The command to run the script is:
+```
+./scripts/new-docs-version.sh 'OLD_SENSU_VERSION' 'NEW_SENSU_VERSION'
+```
+Update the command and run the script.
+For example, to create a docset for version 6.4 based on version 6.3:
+```
+./scripts/new-docs-version.sh '6.3' '6.4'
+```
 
-`./scripts/new-docs-version.sh 'OLD_SENSU_VERSION' 'NEW_SENSU_VERSION'`
-
-For example, to create a docset for version 5.25 based on version 5.24, run:
-
-`./scripts/new-docs-version.sh '5.24' '5.25'`
-
-After you run the script, in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml), list the new version (and applicable platforms) under the product parameters. For example: add:
+4. In your local copy of sensu-docs, open the [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and add the new version under the product parameters. For example: add:
 ```
     [[params.products.sensu_go.versions]]
-    version = "5.25"
+    version = "6.4"
     platforms = []
 ```
 under:
@@ -32,21 +49,24 @@ under:
     name = "Sensu Go"
     description = "The next-generation monitoring event pipeline"
     weight = 1
-    latest = "5.24"
+    latest = "6.3"
 ```
 
-To confirm that the site builds correctly, run it locally with `yarn run server`.
-Then, commit your changes and create and merge a sensu-docs PR.
+5. Confirm that the site builds correctly: run it locally with `yarn && yarn run server`.
 
-After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one. This ensures that existing pull requests are able to update new versions. Contributors will need to delete their local branch and re-fetch the branch from GitHub.
+6. Commit your changes and create and merge a sensu-docs PR to add the new version's docs.
+
+After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one.
+This ensures that existing pull requests are able to update new versions.
+Contributors will need to delete their local branch and re-fetch the branch from GitHub.
 
 ### Promote the new version to latest
 
 When you're ready to promote the new version as the latest version, create a PR with the following changes:
 
-1. Update the version number for the `latest` parameter (ex: `latest = "5.20"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json).
-  - In config.toml: `latest = "5.20"`
-  - In static.json: `"~ ^/sensu-go/5.20/?((?<=\/).*)?$": {`
+1. Update the version number for the `latest` parameter (ex: `latest = "6.4"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json).
+  - In config.toml: `latest = "6.4"`
+  - In static.json: `"~ ^/sensu-go/6.4/?((?<=\/).*)?$": {`
 2. Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
 3. Update https://github.com/sensu/sensu-docs/blob/master/layouts/index.html to update the Sensu Go tile to the latest version number for the Go docs.
 
@@ -54,22 +74,20 @@ When you're ready to promote the new version as the latest version, create a PR 
 
 For each release, the Customer Reliability rep is responsible for updating the version and build numbers in [docs.sensu.io](https://docs.sensu.io/) site pages.
 
-1. In a Terminal (bash or zsh) window, clone the website:
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
 ```
 git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
 ```
 
 2. Run the `scripts/update-sensu-version.sh` script to update the version and build numbers in the appropriate docs version:
-
 ```
-$ ./scripts/update-sensu-version.sh OLD_VERSION_NUMBER OLD_BUILD_NUMBER NEW_VERSION_NUMBER NEW_BUILD_NUMBER DOCS_VERSION
+./scripts/update-sensu-version.sh OLD_VERSION_NUMBER OLD_BUILD_NUMBER NEW_VERSION_NUMBER NEW_BUILD_NUMBER DOCS_VERSION
 ```
 
 For example:
-
 ```
-$ ./scripts/update-sensu-version.sh 5.18.0 9470 5.19.0 9999 5.19
-Updating Sensu version from 5.18.0 (build 9470) to 5.19.0 (build 9999) for docs version 5.19
+./scripts/update-sensu-version.sh 6.3.0 9470 6.4.0 9999 6.4
+Updating Sensu version from 6.3.0 (build 9470) to 6.4.0 (build 9999) for docs version 6.4
 ```
 
 This script makes the following updates:
@@ -93,7 +111,6 @@ Follow these steps to create an offline PDF copy of a version of the docs:
 
 1. Clone a local copy of the docs repo, /sensu-docs.
 2. Run a local hugo server with offline layouts:
-
 ```
 yarn
 yarn run server --layoutDir=offline
@@ -119,8 +136,9 @@ Here's how to remove a version of the docs from docs.sensu.io:
 
 1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
 2. Use git to move the target version into the `archived/sensu-go/` directory:
-
-   `git mv content/sensu-go/5.0/ archived/sensu-go/`
+```
+git mv content/sensu-go/6.3/ archived/sensu-go/
+```
 
 3. Edit config.toml to remove the version being archived:
 
@@ -133,7 +151,7 @@ Here's how to remove a version of the docs from docs.sensu.io:
 
    - `vi static.json`
    - `i` to insert
-   - In `"~ ^/sensu-go/5.1[0-2]/?((?<=\/).*)?$": {`, update the range inside `[]` to include the version being archived. For example, to archive version 5.13, update to `[0-3]`.
+   - In `"~ ^/sensu-go/6.[0-2]/?((?<=\/).*)?$": {`, update the range inside `[]` to include the version being archived. For example, to archive version 6.3, update to `[0-3]`.
    - `esc` to exit insert
    - `:w` to write and `:q` to quit vim
 
@@ -152,19 +170,21 @@ If you need to re-create the offline PDF of an archived version of the docs (for
    
    b. Create a relative symlink to the archived doc content:
    
-   `ln -sfv ../../archived/sensu-go/5.0`
+   `ln -sfv ../../archived/sensu-go/6.3`
 
 3. Run `yarn` and `yarn run server --layoutDir=offline`
-4. Open `http://localhost:1313/sensu-go/5.0/` and create the offline PDF.
+4. Open `http://localhost:1313/sensu-go/6.3/` and create the offline PDF.
 
 ### Update the Supported Versions page
 
-Update the supported versions page (versions.md) each time we release a version of Sensu Go. The required updates depend on whether the release is a new minor version or a patch release:
-- If the release is a new minor version (with a new version of documentation):
-   - Create an offline PDF of the new docs version.
-   - Add a row in the versions.md table for the new minor version.
-   - Update the link to the release notes and the offline PDF copy in AWS.
-   - Mark the fourth previous version as "Not supported" in the versions.md table. For example, if you add version 5.15, mark version 5.12 as "Not supported."
-- If the release is a patch release (e.g., 5.x.x with no new version of documentation):
-   - Add a row in the versions.md table for the new release.
-   - Update the link to the release notes for the new version. Use the link for the offline PDF copy in AWS as for the last minor version. For example, the 5.14.2 release should link to the same offline PDF copy as 5.14.1 and 5.14.0.
+Update the supported versions page (versions.md) each time we release a version of Sensu Go. The required updates depend on whether the release is a new minor version or a patch release.
+
+If the release is a new minor version (with a new version of documentation):
+1. Create an offline PDF of the new docs version.
+2. Add a row in the versions.md table for the new minor version.
+3. Update the link to the release notes and the offline PDF copy in AWS.
+4. Mark the fourth previous version as "Not supported" in the versions.md table. For example, if you add version 6.4, mark version 6.0 as "Not supported."
+
+If the release is a patch release (e.g., 5.x.x with no new version of documentation):
+1. Add a row in the versions.md table for the new release.
+2. Update the link to the release notes for the new version. Use the link for the offline PDF copy in AWS as for the last minor version. For example, the 5.14.2 release should link to the same offline PDF copy as 5.14.1 and 5.14.0.
