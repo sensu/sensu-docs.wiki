@@ -25,7 +25,7 @@ git checkout -b Version.number/add-docset
 ./scripts/new-docs-version.sh 'OLD_SENSU_VERSION' 'NEW_SENSU_VERSION'
 ```
 
-3. The sensu-docs repo includes the `scripts/new-docs-version.sh` script to automatically create a new version of the docs and update all of the required frontmatter.
+4. The sensu-docs repo includes the `scripts/new-docs-version.sh` script to automatically create a new version of the docs and update all of the required frontmatter.
 The command to run the script is:
 ```
 ./scripts/new-docs-version.sh 'OLD_SENSU_VERSION' 'NEW_SENSU_VERSION'
@@ -36,7 +36,7 @@ For example, to create a docset for version 6.4 based on version 6.3:
 ./scripts/new-docs-version.sh '6.3' '6.4'
 ```
 
-4. In your local copy of sensu-docs, open the [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and add the new version under the product parameters. For example: add:
+5. In your local copy of sensu-docs, open the [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and add the new version under the product parameters. For example: add:
 ```
     [[params.products.sensu_go.versions]]
     version = "6.4"
@@ -52,9 +52,9 @@ under:
     latest = "6.3"
 ```
 
-5. Confirm that the site builds correctly: run it locally with `yarn && yarn run server`.
+6. Confirm that the site builds correctly: run it locally with `yarn && yarn run server`.
 
-6. Commit your changes and create and merge a sensu-docs PR to add the new version's docs.
+7. Commit your changes and create and merge a sensu-docs PR to add the new version's docs.
 
 After merging the PR to create the new version, go through open PRs and select the "update branch" button on each one.
 This ensures that existing pull requests are able to update new versions.
