@@ -298,11 +298,11 @@ By default, the site shows all platform blocks, so make sure to introduce each b
 
 ## Callouts
 
-The Sensu docs support four styles of callout: note, warning, pro tip, and important.
+The Sensu docs support four styles of callout: note, warning, pro tip, and commercial.
 - Use a note to highlight a tip or a piece of information that may be helpful to know.
 - Use a warning to indicate danger or a piece of information that is crucial to follow.
 - Use a pro tip to point out ways to get the most out of Sensu's advanced features.
-- Use an important callout to note major Sensu changes that users need to know about.
+- Use a commercial callout to note documented commercial features.
 
 ### Callout format for 5.18 and later versions
 
@@ -315,8 +315,7 @@ It does not test user credentials defined via an authentication provider like [L
 {{% notice note %}}
 ```
 
-Important things to know about shortcode formatting for callouts:
-- The opening shortcode is different for each type of callout: `{{% notice note %}}`, `{{% notice warning %}}`, `{{% notice protip %}}`, and `{{% notice important %}}`.
+- The opening shortcode is different for each type of callout: `{{% notice note %}}`, `{{% notice warning %}}`, `{{% notice protip %}}`, and `{{% notice commercial %}}`.
 - The closing shortcode is the same for all four types of callouts: `{{% notice note %}}`.
 - The opening and closing shortcodes must be on a separate line from the text they encompass.
 - Reference links do not work inside shortcodes. Instead, use inline links as shown in the example above.
