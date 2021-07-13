@@ -1,8 +1,8 @@
 - [Add a docs version](#add-a-docs-version)
 - [Update the Supported Versions page](#update-the-supported-versions-page)
+- [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
 - [Update version and build numbers for release](#update-version-and-build-numbers-for-release)
 - [Archive docs and create offline PDFs](#archive-docs-and-create-offline-pdfs)
-  - [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
 - [Archive a docs version](#archive-a-docs-version)
 - [Promote the new version to latest](#promote-the-new-version-to-latest)
 
@@ -88,16 +88,50 @@ You can copy and paste the row for the most current version as a starting point.
 2. Add a link to the new version's release notes at the bottom of the page and update the link reference in the new version's table row.
 3. Mark the fourth previous version as "Not supported" in the versions.md table.
 For example, if you add version 6.4, mark version 6.0 as "Not supported."
+4. Update the new table row with the anticipated release date.
+
+New major or minor versions also require an [offline PDF](#create-an-offline-pdf-copy-of-docs) for the new docs version.
 
 If the release is a patch (for example, 6.x.x with no new version of documentation):
 1. Add a row in the versions.md table for the new patch.
 You can copy and paste the row for the most current patch release as a starting point.
 2. Add a link to the new version's release notes at the bottom of the page and update the link reference in the new version's table row.
-
-New major or minor versions also require an [offline PDF](#create-an-offline-pdf-copy-of-docs) for the new docs version.
+3. Update the new table row with the anticipated release date.
 
 Patch releases use the offline PDF for the associated minor version.
 For example, the 6.4.0, 6.4.1, and 6.4.2 table rows will all use the same offline PDF link (which would be the offline PDF for minor verson 6.4).
+
+Commit your changes to the sensu-docs repo and create a sensu-docs PR for the updated supported versions page.
+Because release dates can change, hold the PR until the release party to make sure the table lists the correct release date before merging.
+
+## Create an offline PDF copy of docs
+
+We create an offline PDF copy of each docset to link on the [supported versions](https://docs.sensu.io/sensu-go/latest/versions/) page.
+Creating the offline PDF requires a licensed copy of Adobe Acrobat, so you may need to contact the license holder to complete this task.
+Currently, Acrobat is licensed to the Principal Technical Writer.  
+
+To create an offline PDF copy of a version of the docs:
+
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
+2. Run a local hugo server with offline layouts:
+    ```
+    yarn
+    yarn run server --layoutDir=offline
+    ```
+3. Navigate to http://localhost:1313/ and select the product and version you want to PDF. Copy the local URL.
+4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
+5. Paste the local URL in the *URL:* field.
+6. Click **Capture Multiple Levels** and select the following **Settings** options:
+    - Leave **Get only ... level(s)** selected and change the number of levels to *10*.
+    - Select **Stay on same path** and **Stay on same server**.
+7. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
+8. In the *Web Page Conversion Settings* window, click **OK**.
+9. In the *Create PDF from Web Page* window, click **Create**.
+10. Save the generated PDF file with this naming convention: `sensu-go-6-4_sensu-docs`
+11. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 
 ## Update version and build numbers for release
 
@@ -134,30 +168,7 @@ When we add a new minor version of Sensu Go or remove docs that are more than th
 - [Archive a docs version](#archive-a-docs-version)
 - [Update the Supported Versions page](#update-the-supported-versions-page)
 
-### Create an offline PDF copy of docs
 
-Follow these steps to create an offline PDF copy of a version of the docs:
-
-1. Clone a local copy of the docs repo, /sensu-docs.
-2. Run a local hugo server with offline layouts:
-```
-yarn
-yarn run server --layoutDir=offline
-```
-
-3. Navigate to http://localhost:1313/ and select the product and version you want to PDF. Copy the local URL.
-4. Open Acrobat and navigate to *File* → *Create* → *PDF from Web Page* to open the *Create PDF from Web Page* window.
-5. Paste the local URL in the *URL:* field.
-6. Click **Capture Multiple Levels** and select the following **Settings** options:
-
-- Leave **Get only ... level(s)** selected and change the number of levels to *10*.
-- Select **Stay on same path** and **Stay on same server**.
-
-7. Click the **Settings...** button to open the *Web Page Conversion Settings* window. Make sure the *File type* is **HTML**. Under *PDF Settings*, select only **Create bookmarks**.
-8. In the *Web Page Conversion Settings* window, click **OK**.
-9. In the *Create PDF from Web Page* window, click **Create**.
-10. Save the generated PDF file with this naming convention: `sensu-go-5-12_sensu-docs`
-11. Save the PDF in Sensu's Amazon S3 account in the `sensu-docs` bucket, inside the `pdfs` folder.
 
 ### Archive a docs version
 
