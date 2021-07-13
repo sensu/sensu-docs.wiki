@@ -208,6 +208,8 @@ When you're ready to promote the new version as the latest version, create a PR 
   - In static.json: `"~ ^/sensu-go/6.4/?((?<=\/).*)?$": {`
 4. Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
 5. Update docs.sensu.io (https://github.com/sensu/sensu-docs/blob/master/layouts/index.html) to link the Sensu Go tile to the latest version number for the Go docs.
+6. Commit your changes to the sensu-docs repo and create a sensu-docs PR to promote the new version to `latest`.
+Hold the PR until the Engineering rep publishes all build packages during the release party.
 
 ## Archive a docs version
 
@@ -241,7 +243,7 @@ Here's how to remove a version of the docs from docs.sensu.io:
     - `:w` to write and `:q` to quit vim
 
 6. Commit your changes to the sensu-docs repo and create a sensu-docs PR to archive the docs version.
-Hold the PR until after you merge the PR to [promote the new docs version to latest](#promote-the-new-version-to-latest).
+Hold the PR until you merge the PR to [promote the new docs version to latest](#promote-the-new-version-to-latest).
 
 ### Create offline PDF of an archived version
 
