@@ -2,7 +2,6 @@
 - [Update the Supported Versions page](#update-the-supported-versions-page)
 - [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
 - [Update version and build numbers for release](#update-version-and-build-numbers-for-release)
-- [Archive docs and create offline PDFs](#archive-docs-and-create-offline-pdfs)
 - [Archive a docs version](#archive-a-docs-version)
 - [Promote the new version to latest](#promote-the-new-version-to-latest)
 
@@ -192,39 +191,66 @@ This script makes the following updates:
 4. Commit your changes to the sensu-docs repo and create a sensu-docs PR for the updated version and build numbers.
 Because build numbers can change depending on Engineering release task findings, hold the PR until the release party to make sure it includes the correct build number before merging.
 
+## Promote the new version to latest
+
+When you're ready to promote the new version as the latest version, create a PR with the following changes:
+
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
+2. Create a new branch:
+    ```
+    git checkout -b <version_number>/promote-to-latest
+    ```
+3. Update the version number for the `latest` parameter (ex: `latest = "6.4"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json).
+  - In config.toml: `latest = "6.4"`
+  - In static.json: `"~ ^/sensu-go/6.4/?((?<=\/).*)?$": {`
+4. Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
+5. Update docs.sensu.io (https://github.com/sensu/sensu-docs/blob/master/layouts/index.html) to link the Sensu Go tile to the latest version number for the Go docs.
+
 ## Archive a docs version
 
 When we add a new minor version of Sensu Go or remove docs that are more than three minor versions old from the docs.sensu.io website, we create an offline PDF copy of the docs and update the Supported Versions page. This section describes how.
 Here's how to remove a version of the docs from docs.sensu.io:
 
-1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
-2. Use git to move the target version into the `archived/sensu-go/` directory:
-```
-git mv content/sensu-go/6.3/ archived/sensu-go/
-```
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
+2. Create a new branch:
+    ```
+    git checkout -b <version_number>/archive-docs
+    ```
+3. Use git to move the target version into the `archived/sensu-go/` directory (replace `6.3` with the correct target version):
+    ```
+    git mv content/sensu-go/6.3/ archived/sensu-go/
+    ```
+4. Edit config.toml to remove the version being archived:
 
-3. Edit config.toml to remove the version being archived:
+    - `vi config.toml`
+    - `i` to insert
+    - `esc` to exit insert
+    - `:w` to write and `:q` to quit vim
+5. Edit static.json to update the regex to include the version being archived:
 
-   - `vi config.toml`
-   - `i` to insert
-   - `esc` to exit insert
-   - `:w` to write and `:q` to quit vim
+    - `vi static.json`
+    - `i` to insert
+    - In `"~ ^/sensu-go/6.[0-2]/?((?<=\/).*)?$": {`, update the range inside `[]` to include the version being archived. For example, to archive version 6.3, update to `[0-3]`.
+    - `esc` to exit insert
+    - `:w` to write and `:q` to quit vim
 
-4. Edit static.json to update the regex to include the version being archived:
+6. Commit your changes to the sensu-docs repo and create a sensu-docs PR to archive the docs version.
+Hold the PR until after you merge the PR to [promote the new docs version to latest](#promote-the-new-version-to-latest).
 
-   - `vi static.json`
-   - `i` to insert
-   - In `"~ ^/sensu-go/6.[0-2]/?((?<=\/).*)?$": {`, update the range inside `[]` to include the version being archived. For example, to archive version 6.3, update to `[0-3]`.
-   - `esc` to exit insert
-   - `:w` to write and `:q` to quit vim
-
-5. Commit changes to the sensu-docs repo and create a pull request.
-
-#### Create offline PDF of an archived version
+### Create offline PDF of an archived version
 
 If you need to re-create the offline PDF of an archived version of the docs (for example, if you make a major correction in the docs), here's how:
 
-1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
 2. Symlink the archived version into the live site content for local server usage.
 
    a. Change working directory to the product root:
@@ -237,13 +263,3 @@ If you need to re-create the offline PDF of an archived version of the docs (for
 
 3. Run `yarn` and `yarn run server --layoutDir=offline`
 4. Open `http://localhost:1313/sensu-go/6.3/` and create the offline PDF.
-
-## Promote the new version to latest
-
-When you're ready to promote the new version as the latest version, create a PR with the following changes:
-
-1. Update the version number for the `latest` parameter (ex: `latest = "6.4"`) in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json).
-  - In config.toml: `latest = "6.4"`
-  - In static.json: `"~ ^/sensu-go/6.4/?((?<=\/).*)?$": {`
-2. Update the Algolia search version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
-3. Update https://github.com/sensu/sensu-docs/blob/master/layouts/index.html to update the Sensu Go tile to the latest version number for the Go docs.
