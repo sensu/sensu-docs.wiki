@@ -32,8 +32,8 @@ The command to run the script is:
     ```
     ./scripts/new-docs-version.sh 'version_to_copy' 'new_version_number'
     ```
-    - `version_to_copy` is the number for the version of the docs that is currently marked as `latest`
-    - `new_version_number` is the number for the version of the docs you want to add
+    - `<version_to_copy>` is the number for the version of the docs that is currently marked as `latest`
+    - `<new_version_number>` is the number for the version of the docs you want to add
 
     For example, the initial docset for new Sensu Go version 6.4 would be a copy of the docs for version 6.3:
     ```
@@ -82,6 +82,21 @@ Contributors will need to delete their local branch and re-fetch the branch from
 
 Update the supported versions page, [versions.md](https://docs.sensu.io/sensu-go/latest/versions/), each time we release a version of Sensu Go. The required updates depend on whether the release is a new major or minor version or a patch.
 
+In both cases, start by cloning the sensu-docs repo and creating a new local branch:
+
+1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
+2. Create a new branch:
+    ```
+    git checkout -b <version_number>/supp-vers
+    ```
+
+Continue according to whether the release is a [major or minor](#major-or-minor-versions) or [patch](#patch-releases).
+
+### Major or minor versions
+
 If the release is a new major or minor version (for example, 6.x with a new version of documentation):
 1. Add a row in the versions.md table for the new version.
 You can copy and paste the row for the most current version as a starting point.
@@ -89,24 +104,27 @@ You can copy and paste the row for the most current version as a starting point.
 3. Mark the fourth previous version as "Not supported" in the versions.md table.
 For example, if you add version 6.4, mark version 6.0 as "Not supported."
 4. Update the new table row with the anticipated release date.
+5. Commit your changes to the sensu-docs repo and create a sensu-docs PR for the updated supported versions page.
+Because release dates can change, hold the PR until the release party to make sure the table lists the correct release date before merging.
 
 New major or minor versions also require an [offline PDF](#create-an-offline-pdf-copy-of-docs) for the new docs version.
+
+### Patch releases
 
 If the release is a patch (for example, 6.x.x with no new version of documentation):
 1. Add a row in the versions.md table for the new patch.
 You can copy and paste the row for the most current patch release as a starting point.
 2. Add a link to the new version's release notes at the bottom of the page and update the link reference in the new version's table row.
 3. Update the new table row with the anticipated release date.
+4. Commit your changes to the sensu-docs repo and create a sensu-docs PR for the updated supported versions page.
+Because release dates can change, hold the PR until the release party to make sure the table lists the correct release date before merging.
 
 Patch releases use the offline PDF for the associated minor version.
 For example, the 6.4.0, 6.4.1, and 6.4.2 table rows will all use the same offline PDF link (which would be the offline PDF for minor verson 6.4).
 
-Commit your changes to the sensu-docs repo and create a sensu-docs PR for the updated supported versions page.
-Because release dates can change, hold the PR until the release party to make sure the table lists the correct release date before merging.
-
 ## Create an offline PDF copy of docs
 
-We create an offline PDF copy of each docset to link on the [supported versions](https://docs.sensu.io/sensu-go/latest/versions/) page.
+We create an offline PDF copy of each docset and link to it on the [supported versions](https://docs.sensu.io/sensu-go/latest/versions/) page.
 Creating the offline PDF requires a licensed copy of Adobe Acrobat, so you may need to contact the license holder to complete this task.
 Currently, Acrobat is licensed to the Principal Technical Writer.  
 
@@ -135,43 +153,48 @@ To create an offline PDF copy of a version of the docs:
 
 ## Update version and build numbers for release
 
-For each release, the Customer Reliability rep is responsible for updating the version and build numbers in [docs.sensu.io](https://docs.sensu.io/) site pages.
+Because we create the docset for upcoming releases by copying the docset for the previous release, the new release's docset will contain the version and build numbers for the previous release until you update them.
+
+The sensu-docs repo includes a script, `scripts/update-sensu-version.sh`, that searches a docset for the old version and build numbers and replaces them with the new version and build numbers you specify.
 
 1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
-```
-git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
-```
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
+2. Create a new branch:
+    ```
+    git checkout -b <version_number>/update-vers-build
+    ```
+3. Run the `scripts/new-docs-version.sh` command.
+The command to run the script is:
+    ```
+   ./scripts/update-sensu-version.sh <version_number_to_replace> <build_number_to_replace> <new_version_number> <new_build_number> <docset_number>
+   ```
+    - `<version_number_to_replace>` is the version number that should be replaced
+    - `<build_number_to_replace>` is the build number that should be replaced
+    - `<new_version_number>` is the correct version number for the upcoming release (the release number, like 6.4.0 or 6.4.2)
+    - `<new_build_number>` is the correct build number for the upcoming release (available on the **Key** tab in the release checklist)
+    - `<docset_number>` is the number for the docset in which the version and build numbers should be replaced
 
-2. Run the `scripts/update-sensu-version.sh` script to update the version and build numbers in the appropriate docs version:
-```
-./scripts/update-sensu-version.sh OLD_VERSION_NUMBER OLD_BUILD_NUMBER NEW_VERSION_NUMBER NEW_BUILD_NUMBER DOCS_VERSION
-```
+    For example, to update the version and build numbers in the 6.4 docs, which would be based on the 6.3 docs:
+    ```
+    ./scripts/update-sensu-version.sh 6.3.0 9470 6.4.0 9999 6.4
+    Updating Sensu version from 6.3.0 (build 9470) to 6.4.0 (build 9999) for docs version 6.4
+    ```
 
-For example:
-```
-./scripts/update-sensu-version.sh 6.3.0 9470 6.4.0 9999 6.4
-Updating Sensu version from 6.3.0 (build 9470) to 6.4.0 (build 9999) for docs version 6.4
-```
-
+    Update the command with the desired version and build numbers and run the command.
 This script makes the following updates:
+    - /sensu-go/{version}/installation/install-sensu.md (build numbers)
+    - /sensu-go/{version}/installation/platforms.md (version numbers in AWS links)
 
-- /sensu-go/{version}/installation/install-sensu.md (build numbers)
-- /sensu-go/{version}/installation/platforms.md (version numbers in AWS links)
+    **NOTE**: If you run the script but `git status` doesn't list any changes to the **build number** on your branch, it may be because the new doc set was created from an earlier release (not the most recent release) and uses that release's build number. Check the Windows links under https://docs.sensu.io/sensu-go/latest/installation/install-sensu/#agent-download for the old build number to use in the script.
 
-**NOTE**: If you run the script but `git status` doesn't list any changes to the **build number** on your branch, it may be because the new doc set was created from an earlier release (not the most recent release) and uses that release's build number. Check the Windows links under https://docs.sensu.io/sensu-go/latest/installation/install-sensu/#agent-download for the old build number to use in the script.
+4. Commit your changes to the sensu-docs repo and create a sensu-docs PR for the updated version and build numbers.
+Because build numbers can change depending on Engineering release task findings, hold the PR until the release party to make sure it includes the correct build number before merging.
 
-## Archive docs and create offline PDFs
+## Archive a docs version
 
 When we add a new minor version of Sensu Go or remove docs that are more than three minor versions old from the docs.sensu.io website, we create an offline PDF copy of the docs and update the Supported Versions page. This section describes how.
-
-- [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
-- [Archive a docs version](#archive-a-docs-version)
-- [Update the Supported Versions page](#update-the-supported-versions-page)
-
-
-
-### Archive a docs version
-
 Here's how to remove a version of the docs from docs.sensu.io:
 
 1. Clone a local copy of the docs repo, /sensu-docs, and cd in.
@@ -214,8 +237,6 @@ If you need to re-create the offline PDF of an archived version of the docs (for
 
 3. Run `yarn` and `yarn run server --layoutDir=offline`
 4. Open `http://localhost:1313/sensu-go/6.3/` and create the offline PDF.
-
-
 
 ## Promote the new version to latest
 
