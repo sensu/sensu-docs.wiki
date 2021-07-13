@@ -18,27 +18,27 @@ The docs version numbers correspond to the major and minor Sensu Go release numb
 To add a docset for a new Sensu Go version:
 
 1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
-   ```
-git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
-```
+    ```
+    git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+    ```
 
 2. Create a new branch:
-   ```
-git checkout -b <version_number>/add-docset
-```
+    ```
+    git checkout -b <version_number>/add-docset
+    ```
 
 3. Update and run the `scripts/new-docs-version.sh` command.
 The command to run the script is:
-   ```
-./scripts/new-docs-version.sh 'version_to_copy' 'new_version_number'
-```
-- `version_to_copy` is the number for the version of the docs that is currently marked as `latest`
-- `new_version_number` is the number for the version of the docs you want to add
+    ```
+    ./scripts/new-docs-version.sh 'version_to_copy' 'new_version_number'
+    ```
+    - `version_to_copy` is the number for the version of the docs that is currently marked as `latest`
+    - `new_version_number` is the number for the version of the docs you want to add
 
-   For example, the initial docset for new Sensu Go version 6.4 would be a copy of the docs for version 6.3:
-```
-./scripts/new-docs-version.sh '6.3' '6.4'
-```
+    For example, the initial docset for new Sensu Go version 6.4 would be a copy of the docs for version 6.3:
+    ```
+    ./scripts/new-docs-version.sh '6.3' '6.4'
+    ```
    Update the command with the desired version numbers and run the command to create the new docset.
 
 4. Add the new docset to the docs version menu.
@@ -46,26 +46,26 @@ In your local copy of sensu-docs, open [config.toml](https://github.com/sensu/se
 Copy the parameter object for the version you copied, paste it immediately under the product parameter object, and update it with the new version number.
 
    For example, to add version 6.4 to the docs version menu, find this object in your local config.toml file:
-```
+    ```
     [[params.products.sensu_go.versions]]
     version = "6.3"
     platforms = []
-```
+    ```
    Copy the 6.3 object and paste it directly under this object:
-```
-  [params.products.sensu_go]
-    identifier = "sensu-go"
-    name = "Sensu Go"
-    description = "The next-generation monitoring event pipeline"
-    weight = 1
-    latest = "6.3"
-```
-   Update the pasted object to use the new version number and save the file:
-```
+    ```
+   [params.products.sensu_go]
+     identifier = "sensu-go"
+     name = "Sensu Go"
+     description = "The next-generation monitoring event pipeline"
+     weight = 1
+     latest = "6.3"
+    ```
+    Update the pasted object to use the new version number and save the file:
+    ```
     [[params.products.sensu_go.versions]]
     version = "6.4"
     platforms = []
-```
+    ```
 
 5. Confirm that the site builds correctly: run it locally with `yarn && yarn run server`.
 In the running local version, make sure the docs version menu lists the new docset.
