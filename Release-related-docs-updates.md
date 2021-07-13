@@ -18,38 +18,40 @@ The docs version numbers correspond to the major and minor Sensu Go release numb
 To add a docset for a new Sensu Go version:
 
 1. In a Terminal (bash or zsh) window, clone the sensu-docs repo:
-```
+   ```
 git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
 ```
 
 2. Create a new branch:
-```
+   ```
 git checkout -b <version_number>/add-docset
 ```
 
 3. Update and run the `scripts/new-docs-version.sh` command.
 The command to run the script is:
-```
+   ```
 ./scripts/new-docs-version.sh 'version_to_copy' 'new_version_number'
 ```
 - `version_to_copy` is the number for the version of the docs that is currently marked as `latest`
 - `new_version_number` is the number for the version of the docs you want to add
-For example, the initial docset for new Sensu Go version 6.4 would be a copy of the docs for version 6.3:
+
+   For example, the initial docset for new Sensu Go version 6.4 would be a copy of the docs for version 6.3:
 ```
 ./scripts/new-docs-version.sh '6.3' '6.4'
 ```
-Update the command with the desired version numbers and run the command to create the new docset.
+   Update the command with the desired version numbers and run the command to create the new docset.
 
 4. Add the new docset to the docs version menu.
 In your local copy of sensu-docs, open [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml).
 Copy the parameter object for the version you copied, paste it immediately under the product parameter object, and update it with the new version number.
-For example, to add version 6.4 to the docs version menu, find this object in your local config.toml file:
+
+   For example, to add version 6.4 to the docs version menu, find this object in your local config.toml file:
 ```
     [[params.products.sensu_go.versions]]
     version = "6.3"
     platforms = []
 ```
-Copy the 6.3 object and paste it directly under this object:
+   Copy the 6.3 object and paste it directly under this object:
 ```
   [params.products.sensu_go]
     identifier = "sensu-go"
@@ -58,7 +60,7 @@ Copy the 6.3 object and paste it directly under this object:
     weight = 1
     latest = "6.3"
 ```
-Update the pasted object to use the new version number and save the file:
+   Update the pasted object to use the new version number and save the file:
 ```
     [[params.products.sensu_go.versions]]
     version = "6.4"
@@ -66,7 +68,8 @@ Update the pasted object to use the new version number and save the file:
 ```
 
 5. Confirm that the site builds correctly: run it locally with `yarn && yarn run server`.
-Check the docs version menu to make sure it lists the new docset (it should be listed *above* the current version's docset, which is designated with `(latest)`).
+In the running local version, make sure the docs version menu lists the new docset.
+It should be listed *above* the current version's docset, which is designated with `(latest)`.
 
 6. Commit your changes to the sensu-docs repo.
 Create and merge a sensu-docs PR to add the new version's docset.
@@ -77,17 +80,24 @@ Contributors will need to delete their local branch and re-fetch the branch from
 
 ## Update the Supported Versions page
 
-Update the supported versions page (versions.md) each time we release a version of Sensu Go. The required updates depend on whether the release is a new minor version or a patch release.
+Update the supported versions page, [versions.md](https://docs.sensu.io/sensu-go/latest/versions/), each time we release a version of Sensu Go. The required updates depend on whether the release is a new major or minor version or a patch.
 
-If the release is a new minor version (with a new version of documentation):
-1. Create an offline PDF of the new docs version.
-2. Add a row in the versions.md table for the new minor version.
-3. Update the link to the release notes and the offline PDF copy in AWS.
-4. Mark the fourth previous version as "Not supported" in the versions.md table. For example, if you add version 6.4, mark version 6.0 as "Not supported."
+If the release is a new major or minor version (for example, 6.x with a new version of documentation):
+1. Add a row in the versions.md table for the new version.
+You can copy and paste the row for the most current version as a starting point.
+2. Add a link to the new version's release notes at the bottom of the page and update the link reference in the new version's table row.
+3. Mark the fourth previous version as "Not supported" in the versions.md table.
+For example, if you add version 6.4, mark version 6.0 as "Not supported."
 
-If the release is a patch release (e.g., 5.x.x with no new version of documentation):
-1. Add a row in the versions.md table for the new release.
-2. Update the link to the release notes for the new version. Use the link for the offline PDF copy in AWS as for the last minor version. For example, the 5.14.2 release should link to the same offline PDF copy as 5.14.1 and 5.14.0.
+If the release is a patch (for example, 6.x.x with no new version of documentation):
+1. Add a row in the versions.md table for the new patch.
+You can copy and paste the row for the most current patch release as a starting point.
+2. Add a link to the new version's release notes at the bottom of the page and update the link reference in the new version's table row.
+
+New major or minor versions also require an [offline PDF](#create-an-offline-pdf-copy-of-docs) for the new docs version.
+
+Patch releases use the offline PDF for the associated minor version.
+For example, the 6.4.0, 6.4.1, and 6.4.2 table rows will all use the same offline PDF link (which would be the offline PDF for minor verson 6.4).
 
 ## Update version and build numbers for release
 
