@@ -204,16 +204,16 @@ When you're ready to promote the new version as the latest version, create a PR 
     git checkout -b <version_number>/promote-to-latest
     ```
 3. Update the version number for the `latest` parameter to the new release version number in [config.toml](https://github.com/sensu/sensu-docs/blob/master/config.toml) and [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json).
-  - In config.toml: `latest = "6.4"`
-  - In static.json: `"~ ^/sensu-go/6.4/?((?<=\/).*)?$": {`
+    - In config.toml: `latest = "6.4"`
+    - In static.json: `"~ ^/sensu-go/6.4/?((?<=\/).*)?$": {`
 4. Update the Algolia search version to use the new release version number in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/footer_js.html
 5. Update docs.sensu.io (https://github.com/sensu/sensu-docs/blob/master/layouts/index.html) to link the Sensu Go tile to the new release version number for the Go docs.
 6. Update the noindex version in https://github.com/sensu/sensu-docs/blob/master/layouts/partials/head.html (replace the listed version number with the new release version number):
-  ```
-  {{ if not (eq .Params.version "6.4") }}
-  <meta name="robots" content="noindex">
-  {{ end }}
-  ```
+    ```
+    {{ if not (eq .Params.version "6.4") }}
+    <meta name="robots" content="noindex">
+    {{ end }}
+    ```
 7. Commit your changes to the sensu-docs repo and create a sensu-docs PR to promote the new version to `latest`.
 Hold the PR until the Engineering rep publishes all build packages during the release party.
 
