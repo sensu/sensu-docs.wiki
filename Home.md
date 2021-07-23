@@ -84,7 +84,7 @@ Update the current version and all versions supported under the Sensu License (c
 
 #### Add a version
 
-Read [Add a version](https://github.com/sensu/sensu-docs/wiki/Adding-a-version) in this wiki for more information.
+Read [Add a docs version](https://github.com/sensu/sensu-docs/wiki/Release-related-docs-updates#add-a-docs-version) in this wiki for more information.
 
 #### Latest
 
