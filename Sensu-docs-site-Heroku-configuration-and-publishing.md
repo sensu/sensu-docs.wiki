@@ -1,8 +1,3 @@
-- [Install the heroku cli](#install-the-heroku-cli)
-- [Heroku configuration details](#heroku-configuration-details)
-- [Test the Sensu docs site](#test-the-sensu-docs-site)
-- [Publish to Heroku](#publish-to-heroku)
-
 The [Sensu docs site](https://docs.sensu.io/) is published with [Heroku](https://dashboard.heroku.com/).
 
 ## Install the `heroku` cli 
