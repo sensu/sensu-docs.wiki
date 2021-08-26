@@ -1,8 +1,3 @@
-- [Hugo requirements](#hugo-requirements)
-- [Hugo version upgrades](#hugo-version-upgrades)
-- [Add docs site content](#add-docs-site-content)
-- [Hugo front matter](#hugo-front-matter)
-
 ## Hugo requirements
 
 The Sensu docs project requires Hugo version 0.34 or later.
