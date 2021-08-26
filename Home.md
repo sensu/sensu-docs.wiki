@@ -8,13 +8,13 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 
 Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere:
 
-* **docs.sensu.io**: Sensu docs
-* **[bonsai.sensu.io](http://bonsai.sensu.io)**: Docs  for individual assets and Bonsai instructions
+* **[docs.sensu.io](https://docs.sensu.io)**: Sensu docs
+* **[bonsai.sensu.io](https://bonsai.sensu.io)**: Docs  for individual assets and Bonsai instructions
 * **[grafana-sensu-go-datasource](https://github.com/sensu/grafana-sensu-go-datasource)** README
 * **[sensu-go-plugin](https://github.com/sensu/sensu-go-plugin)**: Sensu Go plugin skeleton
 * **[sensu/examples](https://github.com/sensu/examples)**: Repo of config examples and usage patterns for Sensu Go
 * **[sensu/sandbox](https://github.com/sensu/sandbox)**: Source code for the [Vagrant-based sandbox](https://github.com/sensu/sandbox/tree/master/sensu-go) and the [Katacoda+Docker sandbox](https://github.com/sensu/sandbox/blob/master/sensu-go-docker)
-* **[sensu-kube-demo](https://github.com/sensu/sensu-kube-demo)**: Source code for the [K8s tutorial](https://docs.sensu.io/sensu-go/latest/getting-started/sample-app/)
+* **[sensu-k8s-quick-start](https://github.com/sensu/sensu-k8s-quick-start)**: Source code for a Kubernetes tutorial
 * **[sensu/katacoda-scenarios](https://github.com/sensu/katacoda-scenarios)**: Scenario content for the Katacoda+Docker sandbox (sunsetted at the end of March 2021) -- the three published scenarios (up-and-running, sandbox, and sensu-pagerduty) have been reproduced in the docs as guides
 
 ## Organization
