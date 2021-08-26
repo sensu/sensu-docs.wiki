@@ -1,10 +1,3 @@
-- [Add a docs version](#add-a-docs-version)
-- [Update the Supported Versions page](#update-the-supported-versions-page)
-- [Create an offline PDF copy of docs](#create-an-offline-pdf-copy-of-docs)
-- [Update version and build numbers for release](#update-version-and-build-numbers-for-release)
-- [Archive a docs version](#archive-a-docs-version)
-- [Promote the new version to latest](#promote-the-new-version-to-latest)
-
 ## Add a docs version
 
 For major and minor releases of Sensu Go, we create a new version of the docs to contain documentation for the upcoming release.
