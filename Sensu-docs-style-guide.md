@@ -5,21 +5,6 @@ If you're new (Welcome!), check out the [quick start](#sensu-docs-style-quick-st
 The Sensu docs use [US English](https://github.com/sensu/sensu-docs/issues/172), [Hugo static site generation](https://gohugo.io/documentation/) (including [Goldmark Markdown](https://github.com/yuin/goldmark/), [Go templates](https://golang.org/pkg/html/template/), and [Chroma syntax highlighting](https://github.com/alecthomas/chroma)), [TravisCI](https://travis-ci.org/sensu/sensu-docs) continuous integration, and [Heroku](https://dashboard.heroku.com/apps/sensu-docs-site) deployment.
 Sensu docs style follows the internal [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#heading=h.mggumz8guvzo) and defaults to its recommendations.
 
-- [Page templates](#templates)
-	- [Frontmatter](#frontmatter)
-	- [Sensu Go guide template](#sensu-go-guide-template)
-	- [Sensu Go reference template](#sensu-go-reference-template)
-- [Floating table of contents](#floating-table-of-contents)
-- [Guides and reference indexes](#guides-and-reference-indexes)
-- [Code samples](#code-samples)
-- [Multi-platform content](#multi-platform-content)
-- [Callouts](#callouts)
-- [Links](#links)
-- [Lists](#lists)
-- [Formatting](#formatting)
-- [Writing style](#writing-style)
-- [Acknowledgements](#acknowledgements)
-
 ## Templates
 
 See also the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md).
