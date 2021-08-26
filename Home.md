@@ -4,21 +4,6 @@ Welcome! This wiki is a resource for maintainers of the Sensu docs.
 
 - [Contributing](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md)
 
-On this page:
-
-- [Overview](#overview)
-- [Organization](#organization)
-- [Redirects](#redirects)
-- [Images and diagrams](#images-and-diagrams)
-- [Template](#template)
-- [Audience](#audience)
-- [Search](#search)
-- [Sensu Go getting started content](#sensu-go-getting-started-content)
-- [About Sensu](#about-sensu)
-- [Design ideas](#design-ideas)
-- [Branding](#branding)
-- [History](#history)
-
 ## Overview
 
 Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere:
