@@ -92,7 +92,7 @@ Users can switch versions using the dropdown. Because the version dropdown is av
 
 ### Sections
 
-Within a product and version, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections require an `_index.md` file within the section directory ([example](https://github.com/sensu/sensu-docs/blob/master/content/sensu-go/5.12/guides/_index.md)).
+Within a product and version, individual docs can live at the root level or within a section. Sections are surfaced in the sidebar. Sections require an `_index.md` file within the section directory.
 
 Sensu Go sections:
 
