@@ -176,8 +176,8 @@ The command to run the script is:
 
     Update the command with the desired version and build numbers and run the command.
 This script makes the following updates:
-    - /sensu-go/{version}/installation/install-sensu.md (build numbers)
-    - /sensu-go/{version}/installation/platforms.md (version numbers in AWS links)
+    - /sensu-go/{version}/operations/deploy-sensu/install-sensu.md (build numbers)
+    - /sensu-go/{version}/platforms.md (version numbers in AWS links)
 
     **NOTE**: If you run the script but `git status` doesn't list any changes to the **build number** on your branch, it may be because the new doc set was created from an earlier release (not the most recent release) and uses that release's build number. Check the Windows links under https://docs.sensu.io/sensu-go/latest/installation/install-sensu/#agent-download for the old build number to use in the script.
 
