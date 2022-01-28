@@ -44,11 +44,11 @@ heroku git:remote -a sensu-docs-site
 
 ### Publish changes
 
-This project is automatically deployed to docs.sensu.io once changes are merged to `master` branch, through the [sensu-docs-site](https://dashboard.heroku.com/apps/sensu-docs-site) project on Heroku.
-Should the need arise to manually update the site, you can use git to push your changes to the `heroku` remote's `master` branch.
+This project is automatically deployed to docs.sensu.io once changes are merged to `main` branch, through the [sensu-docs-site](https://dashboard.heroku.com/apps/sensu-docs-site) project on Heroku.
+Should the need arise to manually update the site, you can use git to push your changes to the `heroku` remote's `main` branch.
 
 ```
-git push heroku master
+git push heroku main
 ```
 
 The staging site for the docs is available at https://docs-staging.sensu.io. Deploying to staging is a manual, as-needed process, great for complex PR reviews and site functionality testing. To deploy to staging, see the [sensu-docs-stage](https://dashboard.heroku.com/apps/sensu-docs-stage) project on Heroku and the [Test the Sensu docs site](https://github.com/sensu/sensu-docs/wiki/Test-the-sensu-docs-site) page in this wiki.
