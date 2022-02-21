@@ -1,6 +1,6 @@
 ## Hugo requirements
 
-The Sensu docs project requires Hugo version 0.34 or later.
+The Sensu docs project requires Hugo version 0.72.0 or later.
 
 ## Hugo version upgrades
 
