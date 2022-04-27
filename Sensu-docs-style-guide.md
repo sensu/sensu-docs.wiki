@@ -79,7 +79,7 @@ The reference documentation is comprehensive and may seem dry compared to the gu
 ```
 ## How X works
 
-Explain in details how X works (e.g. Create events)
+Explain in detail how X works (e.g. Create events)
 
 ## X specification
 
@@ -124,23 +124,25 @@ Code example here
 {{< /code >}}
 ```
 
-**DO** separate commands from output using a description.
+**DO** separate commands from responses/output in the description **and** by using the text shortcode for information that does not need to be copied.
 
 ```
-To see the systems monitored by Sensu:
+To view a list of entities Sensu monitors:
 
 {{< code shell >}}
 sensuctl entity list
 {{< /code >}}
 
-You should see a list of monitored entities:
+The response should list the monitored entities:
 
-{{< code shell >}}
+{{< code text >}}
 ID         Class    OS        Subscriptions                 Last Seen            
 ─────────────── ─────── ─────── ────────────────────── ─────────────────────────────── 
 sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000 UTC  
 {{< /code >}}
 ```
+
+**DON'T** use the text shortcode `{{< code text >}}` for any other code examples except responses or output (code that does not need to be copied).
 
 **DON'T** prepend the command prompt (`$`).
 
