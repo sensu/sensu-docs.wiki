@@ -18,25 +18,21 @@ heroku buildpacks:add --index 1 heroku/nodejs
 heroku buildpacks:add --index 2 https://github.com/sensu/heroku-buildpack-static.git
 ```
 
-## Test the Sensu docs site
-
-To test changes to the sensu-docs site before publishing, use Heroku to deploy it to https://docs-staging.sensu.io.
-
-1. Create a pull request for the site updates you want to test in the [sensu-docs repo](https://github.com/sensu/sensu-docs).
-2. Log in to the [Sensu Heroku apps](https://dashboard.heroku.com/teams/sensu/apps).
-3. Click **sensu-docs**.
-4. Click **sensu-docs-stage**.
-5. Select the **Deploy** tab.
-6. Scroll down to the **Manual deploy** section. In the drop-down menu, select the sensu-docs repo branch that includes the pull request you want to test.
-7. Click **Deploy Branch**.
-
-Wait for Heroku to run the deploy process. When it is finished, you will see the message "Your app was successfully deployed." with a **View** button. Click the **View** button or open https://docs-staging.sensu.io to view and test your changes on the staging site.
-
 ## Publish to Heroku
+
+**NOTE**: You must [install the Heroku CLI](#install-the-heroku-cli) before following these steps.
+
+### Clone the sensu-docs repo
+
+Start with a clean copy of the sensu-docs repo. Make sure you have merged all pull requests whose changes you want to publish.
+
+```
+git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
+```
 
 ### Add the `heroku` remote
 
-Assuming you have Heroku's cli installed and the app created, add the `heroku` git remote to your local check out of the project like so:
+Add the `heroku` git remote to your local check out of the project like so:
 
 ```
 heroku git:remote -a sensu-docs-site
@@ -52,3 +48,17 @@ git push heroku main
 ```
 
 The staging site for the docs is available at https://docs-staging.sensu.io. Deploying to staging is a manual, as-needed process, great for complex PR reviews and site functionality testing. To deploy to staging, see the [sensu-docs-stage](https://dashboard.heroku.com/apps/sensu-docs-stage) project on Heroku and the [Test the Sensu docs site](https://github.com/sensu/sensu-docs/wiki/Test-the-sensu-docs-site) page in this wiki.
+
+## Test the Sensu docs site
+
+To test changes to the sensu-docs site before publishing, use Heroku to deploy it to https://docs-staging.sensu.io.
+
+1. Create a pull request for the site updates you want to test in the [sensu-docs repo](https://github.com/sensu/sensu-docs).
+2. Log in to the [Sensu Heroku apps](https://dashboard.heroku.com/teams/sensu/apps).
+3. Click **sensu-docs**.
+4. Click **sensu-docs-stage**.
+5. Select the **Deploy** tab.
+6. Scroll down to the **Manual deploy** section. In the drop-down menu, select the sensu-docs repo branch that includes the pull request you want to test.
+7. Click **Deploy Branch**.
+
+Wait for Heroku to run the deploy process. When it is finished, you will see the message "Your app was successfully deployed." with a **View** button. Click the **View** button or open https://docs-staging.sensu.io to view and test your changes on the staging site.
