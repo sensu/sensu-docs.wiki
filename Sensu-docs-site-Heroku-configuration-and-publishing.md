@@ -76,3 +76,14 @@ Warning: Your slug size (308 MB) exceeds our soft limit (300 MB) which may affec
 ```
 
 We are not near the 500-MB hard limit right now, but we will approach it as we add docs (especially when the web UI diverges among Sensu versions).
+
+To get a list of everything the Heroku slug includes, run:
+
+```
+heroku run bash -a sensu-docs-site
+```
+and then run:
+
+```
+du -hs *
+```
