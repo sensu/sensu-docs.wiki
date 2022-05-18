@@ -4,15 +4,16 @@ The [Sensu docs site](https://docs.sensu.io/) is published with [Heroku](https:/
 
 The Heroku CLI provides helpful tooling to manage Heroku applications. Please see [Heroku's DevCenter documentation for installation instructions](https://devcenter.heroku.com/articles/heroku-cli).
 
-## Heroku configuration details
+## Add Heroku buildpacks
 
-### Buildpack
+To deploy to Heroku, you need to configure the app with buildpacks. The buildpack configuration is persistent and shouldn't need to be modified on a regular basis.
 
-In order to deploy to Heroku, we need to configure our app with one or more buildpacks. The buildpack configuration is persistent and shouldn't need to be modified on a regular basis.
-
-We use a combination of two build packs:
+We use a combination of two buildpacks:
 * heroku/nodejs
 * our own fork of [heroku-buildpack-static](https://github.com/sensu/heroku-buildpack-static.git)
+
+To add the buildpacks, run:
+
 ```
 heroku buildpacks:add --index 1 heroku/nodejs
 heroku buildpacks:add --index 2 https://github.com/sensu/heroku-buildpack-static.git
