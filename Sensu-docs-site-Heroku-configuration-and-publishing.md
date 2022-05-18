@@ -63,3 +63,16 @@ To test changes to the sensu-docs site before publishing, use Heroku to deploy i
 7. Click **Deploy Branch**.
 
 Wait for Heroku to run the deploy process. When it is finished, you will see the message "Your app was successfully deployed." with a **View** button. Click the **View** button or open https://docs-staging.sensu.io to view and test your changes on the staging site.
+
+## Heroku slug size
+
+During app deployment, Heroku compiles a [slug](https://devcenter.heroku.com/articles/slug-compiler), essentially a compressed and optimized copy of the app.
+
+Heroku enforces [slug size](https://devcenter.heroku.com/articles/slug-compiler#slug-size) limits (300 MB soft and 500 MG hard).
+When your slug size exceeds 300 MB, you will see the following message in the Heroku deployment log:
+
+```
+Warning: Your slug size (308 MB) exceeds our soft limit (300 MB) which may affect boot time.
+```
+
+We are not near the 500-MB hard limit right now, but we will approach it as we add docs (especially when the web UI diverges among Sensu versions).
