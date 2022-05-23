@@ -11,6 +11,7 @@ Default resources | https://github.com/sensu/sensu-go/blob/main/backend/seeds/se
 Path variable defaults | https://github.com/sensu/sensu-go/blob/main/util/path/path.go
 Agent config flags | https://github.com/sensu/sensu-go/blob/main/agent/config.go
 Backend config flags | https://github.com/sensu/sensu-go/blob/main/backend/config.go
+Sensuctl functions for resources | https://github.com/sensu/sensu-go/tree/main/cli/client
 Namespaced resource types | **Needed for Sensu Go**
 web UI check schema | **Needed for Sensu Go**
 etcd version | sensu-go/Gopkg.toml
