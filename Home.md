@@ -46,6 +46,8 @@ https://docs.sensu.io/sensu-go/5.11/api/overview
 
 Product names are defined in a few key locations: config.toml, static/stylesheets/homepage.css, static.json, footer.js. See [this PR](https://github.com/sensu/sensu-docs/pull/875) as a reference for creating new products or changing product names.
 
+The [Platforms and distributions](https://docs.sensu.io/sensu-go/latest/platforms/) page lists the versions of RHEL/CentOS, Debian, Ubuntu, and Windows with supported commercial distributions. We add a note explaining that users can search [packagecloud](https://packagecloud.io/sensu/stable/) for supported commercial distributions for other platforms.
+
 ### Versions
 
 Within each product, docs are versioned through 100% duplication, which means that for every version of each product, we have a folder containing all the docs.
