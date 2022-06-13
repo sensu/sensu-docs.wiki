@@ -126,17 +126,55 @@ To redirect a URL, use [static.json](https://github.com/sensu/sensu-docs/blob/ma
 
 Images are not versioned within the docs project. Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
 
-Files have the option to be versioned or not. To create a versioned file, add the file to a `/files` directory within the version directory ([example](https://github.com/sensu/sensu-docs/tree/master/content/sensu-go/5.12/files)). To create a not versioned file, add the file to [`/static/files`](https://github.com/sensu/sensu-docs/tree/master/static/files).
+If you need to create a versioned image, add the image file to a `/files` directory within the version directory ([example](https://github.com/sensu/sensu-docs/tree/master/content/sensu-go/5.12/files)).
+
+### Image file naming
+
+Use image names that briefly describe what the image shows. Use underscores (not hyphens) in file names.
+
+For example:
 
 ```
-# Reference an image in /static/images
-<div style="text-align:center">
-<img alt="Sensu Clustered Architecture" title="Clustered Sensu Go Backend with Embedded etcd." src="/images/clustered_architecture.svg" width="800 px">
-</div>
-<!-- Diagram source: https://www.lucidchart.com/documents/edit/475f950e-2770-4bf7-af73-57bc834cebdd -->
+namespace_switcher.png
+```
 
-# Reference a file in a versioned /files directory
-See the [example config file](../../files/agent.yml) for flags and defaults.
+### Image directory naming
+
+Inside the `/static/images` director, store images within subdirectories for the product name and page name.
+
+The product names are:
+- `core`
+- `enterprise`
+- `enterprise_dashboard`
+- `go`
+- `uchiwa`
+
+Name the page subdirectory after the page name in the URL.
+
+For example, the subdirectory name for [View and manage resources in the web UI](https://docs.sensu.io/sensu-go/latest/web-ui/view-manage-resources/), whose page name in the URL is `view-manage-resources`, is `view_manage_resources`. The correct subdirectory structure for an image in [View and manage resources in the web UI](https://docs.sensu.io/sensu-go/latest/web-ui/view-manage-resources/) is `/static/images/go/view_manage_resources`.
+
+### Reference images in text
+
+To display an image in the text, add an image reference where you want the image to appear on the page.
+
+If the image is saved in /static/images, use the following reference format:
+
+```
+{{< figure src="/images/go/bsm_module/create_service_670.gif" alt="Add a new business service with the web UI module" link="/images/go/bsm_module/create_service_670.gif" target="_blank" >}}
+```
+
+If the image is saved in a versioned /files directory, use the following reference format:
+
+```
+See the [example config file][1] for flags and defaults.
+
+[1]: ../../files/agent.yml
+```
+
+If the image was created in Lucidchart, add the source link on the line immediately following the image reference:
+
+```
+<!-- Diagram source: https://www.lucidchart.com/documents/edit/475f950e-2770-4bf7-af73-57bc834cebdd -->
 ```
 
 ### Diagrams
