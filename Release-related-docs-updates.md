@@ -126,6 +126,9 @@ To create an offline PDF copy of a version of the docs:
     ```
     git clone https://github.com/sensu/sensu-docs.git && cd sensu-docs
     ```
+
+    **NOTE**: Any images in SVG format, whether saved as a file or embedded with code, must be replaced in the text *before* continuing to step 2. The observability pipeline diagrams displayed on the Sensu Go version homepages and in the observability pipeline category index pages are embedded SVG images. PNG versions of the embedded SVG images are saved in `/static/images`. In the documentation source files, replace the embedded code with references to the PNG image files (for example, `{{< figure src="/images/observability-pipeline.png" link="/images/observability-pipeline.png" target="_blank" >}}`) before continuing to step 2.
+
 2. Run a local hugo server with offline layouts:
     ```
     yarn
