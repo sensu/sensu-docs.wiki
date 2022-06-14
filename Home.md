@@ -138,6 +138,19 @@ For example:
 namespace_switcher.png
 ```
 
+### Image optimization and compression
+
+To conserve space in the [Heroku slug](https://devcenter.heroku.com/articles/slug-compiler), use [ImageMagick](https://imagemagick.org/) to optimize and compress every GIF and PNG before you reference it in the docs.
+
+Use these ImageMagick commands:
+
+- For every still png image:
+     `magick mogrify -layers 'optimize' <PNG_NAME>.png`
+- For every animated gif image:
+     `magick mogrify -layers 'optimize' -fuzz 3% <GIF_NAME>.gif`
+
+In addition, when images appear only in archived docs version, move the images in that version to the `archived_version_images` directory, which is listed in the .slugignore file and therefore does not count toward the slug size.
+
 ### Image directory naming
 
 Inside the `/static/images` director, store images within subdirectories for the product name and page name.
