@@ -174,6 +174,10 @@ The command to run the script is:
     For example, to update the version and build numbers in the 6.4 docs, which would be based on the 6.3 docs:
     ```
     ./scripts/update-sensu-version.sh 6.3.0 9470 6.4.0 9999 6.4
+    ```
+
+    You will see a confirmation response after running the script:
+    ```
     Updating Sensu version from 6.3.0 (build 9470) to 6.4.0 (build 9999) for docs version 6.4
     ```
 
