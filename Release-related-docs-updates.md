@@ -50,9 +50,9 @@ The content of the release notes will depend on what's included in each release,
    - Links in release notes should be versioned. Do not use links that include `latest` or relative links that would redirect to `latest`. For example, to link to the commercial features page for 6.8.1, use `/sensu-go/6.8/commercial/` and not `/sensu-go/latest/commercial/` or `../../commercial/`.
    - In the release notes, use only the NEW FEATURES, IMPROVEMENTS, and FIXES categories for the notes. The changelogs may use different categories or list a fix as an improvement. Use your judgment to place notes for each change in the best category in the release notes. **Exception**: If a release includes breaking changes, add a fourth category: BREAKING CHANGES FOR SENSU GO <RELEASE_NUMBER>.
    - In addition to listing each change, release notes should indicate what each change means for users and add any context that could help users understand what the change might mean for them. If the changelog entries do not provide enough information for you to explain each change, other sources of information include the issues and PRs associated with each change in the sensu/sensu-go and sensu/sensu-enterprise-go repos.
-   - For patch releases, the Customer Engineering rep writes the release synopsis. For minor and major releases, request the release synopsis in the #sensu-release channel. You may need to add a placeholder while you wait for the synopsis so that the release notes themselves can be reviewed in a timely manner.
-7. Commit and push your changes to the sensu-docs repo and create a sensu-docs PR for the updated release notes page.
-8. Request review for the release notes PR from the release's Engineering rep.
+7. If the release is a patch, write a brief release synopsis that summarizes the changes in the release. For minor and major releases, request the release synopsis in the #sensu-release channel. You may need to add a placeholder while you wait for the synopsis so that the release notes themselves can be reviewed in a timely manner, but do not publish the release notes without a synopsis.
+8. Commit and push your changes to the sensu-docs repo and create a sensu-docs PR for the updated release notes page.
+9. Request review for the release notes PR from the release's Engineering rep.
 
 ## Update the supported versions page (all releases)
 
