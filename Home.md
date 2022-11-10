@@ -124,9 +124,7 @@ To redirect a URL, use [static.json](https://github.com/sensu/sensu-docs/blob/ma
 
 ## Images and diagrams
 
-Images are not versioned within the docs project. Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
-
-If you need to create a versioned image, add the image file to a `/files` directory within the version directory ([example](https://github.com/sensu/sensu-docs/tree/master/content/sensu-go/5.12/files)).
+Images are not stored with content within the docs project. Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
 
 ### Image file naming
 
@@ -137,6 +135,8 @@ For example:
 ```
 namespace_switcher.png
 ```
+
+If you need to create a versioned image, add the Sensu version to the image filename. For example: `confirm_proxy_entity_690`.
 
 ### Image optimization and compression
 
@@ -176,19 +176,15 @@ If the image is saved in /static/images, use the following reference format:
 {{< figure src="/images/go/bsm_module/create_service_670.gif" alt="Add a new business service with the web UI module" link="/images/go/bsm_module/create_service_670.gif" target="_blank" >}}
 ```
 
-If the image is saved in a versioned /files directory, use the following reference format:
-
-```
-See the [example config file][1] for flags and defaults.
-
-[1]: ../../files/agent.yml
-```
-
 If the image was created in Lucidchart, add the source link on the line immediately following the image reference:
 
 ```
 <!-- Diagram source: https://www.lucidchart.com/documents/edit/475f950e-2770-4bf7-af73-57bc834cebdd -->
 ```
+
+### Screenshot callouts
+
+Use color `#b71e11` for screenshot callouts like arrows and boxes.
 
 ### Diagrams
 
