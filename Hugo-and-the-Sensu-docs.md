@@ -1,23 +1,20 @@
 ## Hugo requirements
 
-The Sensu docs project requires Hugo version 0.72.0 or later.
+The Sensu docs project requires Hugo version 0.101.0 or later.
 
 ## Hugo version upgrades
 
-We expect that there may be desirable new features, breaking changes to Hugo's API and other changes that necessitate changing the minimum version of Hugo required by this project. That said, we also want to ensure we're using a known-good version of Hugo for building our site.
+We expect that there may be desirable new features, breaking changes to Hugo's API, and other changes that require updating the minimum required Hugo version. That said, we also want to ensure we're using a known-good version of Hugo for building our site.
 
 Our `Gruntfile.js` implements tasks which automatically install Hugo as needed. The version to be installed is determined by the value of `HUGO_VERSION` environment variable, which grunt will default to 0.34.0 if not otherwise set.
 
 ## Add docs site content
 
-Pages are stored in the `/content/` folder. Generally you will have a folder inside `/content/` which is called a section. We've organized each project (Sensu Core, Uchiwa, etc) into a section. Each section can have its own attributes called "front matter". You can set defaults for a section's front matter in the `/archetypes/` folder. Each project also requires configuration in the `/config.toml` file, an example is detailed [here](#variables-and-accessing-front-matter). We will talk about all of these shortly.
+Most docs pages are stored in the `/content/` folder. Inside `/content/`, each Sensu project is organized into a section. 
 
-### Create a section
+Each section can have its own attributes called "front matter". You can set defaults for a section's front matter in the `/archetypes/` folder.
 
-This will create a folder for us in `/content/`
-```
-hugo new sensu-core
-```
+Each project also requires configuration in the `/config.toml` file ([example](#variables-and-accessing-front-matter)).
 
 ### Add a docs version
 
@@ -25,39 +22,81 @@ See https://github.com/sensu/sensu-docs/wiki/Release-related-docs-updates#add-a-
 
 ## Hugo front matter
 
-Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archetypes, detailed in the next section. For now, I'll explain the current front matter we are using.
+Front matter is the page-level attributes that are defined in yaml at the top of each page of Markdown. You can define default front matter with archetypes (in the `/archetypes/` folder).
+
+For pages in the Sensu Go project, here is the standard front matter:
+
 ```
 ---
-title: "Sensu Aggregates API"
-description: "Sensu Aggregates API reference documentation."
-product: "Sensu Core"
-version: "1.0"
-weight: 5
-next: "../checks"
-previous: "../clients"
+title: "Populate metrics in InfluxDB with handlers"
+linkTitle: "Populate Metrics in InfluxDB"
+guide_title: "Populate metrics in InfluxDB with handlers"
+type: "guide"
+description: "Follow this guide to populate Sensu metrics into the time-series database InfluxDB with a handler, an action the Sensu backend executes when an event occurs."
+weight: 160
+version: "6.9"
+product: "Sensu Go"
+platformContent: false
 menu:
-  sensu-core-1.0:
-    parent: api
+  sensu-go-6.9:
+    parent: observe-process
 ---
 ```
 
-- Title: Mandatory. Displayed at the top of the window, in the sidebar, and as the top-most header for the page.
-- Description: Optional. A description of the page. Currently not being used on the site.
-- Weight: Mandatory. For ordering pages in menus and lists.
-- Next: Optional. A relative link to the next file in the reading order, gets used in the footer.
-- Previous: Optional. A relative link to the previous file in the reading order, gets used in the footer.
-- Menu: Mandatory. The menu context the page belongs to. Currently made of the project name and version. This will likely change.
-  - parent: this is a folder in the `1.0` directory that contains the file.
-- Version: Optional. Only special pages will not have a version, these will likely be landing pages or pages not associated with a project.
-- Product: Project that the page belongs to in a readable fashion. `.Section` gives this as well, so this field could potentially be deprecated.
+```
+---
+title: "Pipelines reference"
+linkTitle: "Pipelines Reference"
+reference_title: "Pipelines"
+type: "reference"
+description: "Pipelines are observation event processing workflows made up of filters, mutators, and handlers. Read the reference doc to learn about pipelines."
+weight: 40
+version: "6.9"
+product: "Sensu Go"
+platformContent: false
+menu:
+  sensu-go-6.9:
+    parent: observe-process
+---
+```
 
-Some of these attributes, such as version, are only needed because Hugo currently doesn't have a way of understanding a sub-section. As explained earlier, a section is the first level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-core/1.0/examplePage.md` does not know that it's contained within the `1.0` folder without some parsing of it's location. For the time being it's easier to assign a front matter attribute and track it that way.
+```
+---
+title: "Supported platforms and distributions"
+linkTitle: "Platforms and Distributions"
+description: "Get Sensu Go for your platform: Linux, Windows, macOS, FreeBSD, and Solaris. Sensu Go is available as a package, Docker image, or binary-only distribution."
+weight: -60
+version: "6.9"
+product: "Sensu Go"
+menu: "sensu-go-6.9"
+platformContent: true
+platforms: ["Linux", "Windows", "macOS", "FreeBSD", "Solaris"]
+---
+```
+
+Attribute | Description | Required?
+--------- | ----------- | ---------
+title | Text to display as the top-most header for the page. In sentence case. | Yes
+linkTitle | Text to display in the left navigation menu as the title for the page. In title case. Usually a shortened verson of the `title`. If a page does not have a `linkTitle`, the docs site defaults to using the `title` instead. | No
+guideTitle | For guide pages only. Text to display as the page title in the [Guides Index](https://docs.sensu.io/sensu-go/latest/guides/). In sentence case. | Yes (for guides)
+reference_title | For reference pages only. Text to display as the page title in the [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/). In sentence case | Yes (for references)
+type | Page type. Allowed values are `guide` or `reference`. Indicates that the page should be listed in the Guides Index](https://docs.sensu.io/sensu-go/latest/guides/) or [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/). | Yes (for guides and references only)
+description | Meta description for the page. Keep between 130 and 160 characters. In sentence case. | Yes
+weight | Numeral used to specify the order of pages in the left navigation menu. If omitted, the docs site defaults to alphabetical order by title. | No
+version | Major or minor Sensu Go version that the page belongs to. | Yes
+product | Project that the page belongs to, in human-readable format. For example, `"Sensu Go"`. | Yes
+platformContent | Indicate whether the page includes platform-specific code blocks or instructions. Boolean. If `true`, the docs site will display a dropdown menu for platform selection at the top of the page. | No
+platforms | Array of platform names to display in the platform dropdown menu at the top of the page. | No
+menu | Project that the page belongs to in a specific format. For top-level pages that are not nested within a category, see the `Supported platforms and distributions` example above. For pages that are nested within a category, see the guide and reference examples above. | Yes
+parent | Category the page is nested within. For categorized pages only (not top-level pages). See the guide and reference examples above. | Yes (for nested pages)
+
+Some front matter attributes like version are only needed because Hugo doesn't have a way of understanding a sub-section. A section is the first-level folder inside `/content/`. Any subsequent folders keep that folder name as their `.Section`. This means that `/sensu-go/6.9/examplePage.md` does not know that it's contained within the `6.9` folder without some parsing of its location. For the time being it's easier to assign a front matter attribute and track it that way.
 
 ### Set archetype
 
-In the `/archetypes/` folder, name the file after the section it will be used for, not forgetting the `.md` extension.
+In the `/archetypes/` folder, name the file after the section it will be used for. Don't forget to include the `.md` extension.
 
-Here's an example of pre-defined front matter for any content that will be created for Sensu Core.
+Here's an example of pre-defined front matter for any content that will be created for Sensu Core:
 ```
 ---
 title: "{{ replace .TranslationBaseName "-" " " | title }}"
@@ -74,23 +113,19 @@ Note: Date is mandatory when using archetypes.
 
 ### Create pages
 
-Now you can run:
+To create a new page from the command line, run:
 ```
-hugo new sensu-core/getting-started.md
+hugo new sensu-go/6.9/new-page-name.md
 ```
-It will generate a new `.md` file in `/content/sensu-core/` with your pre-defined front matter at the top of the file.
-
-### Subsections
-
-While you can create sub-sections for versions or related sub-topics through the hugo new command, keep in mind the page's "section" attribute will remain that of it's parent.
+It will generate a new `.md` file in `/content/sensu-go/6.9/` with pre-defined front matter from the sensu-go archetype file at the top.
 
 ### Landing pages
 
-You can have an `index.html` page for each section or sub-section you've defined. While not mandatory it can create smoother user navigation.
+Create an `index.html` page for each section or sub-section.
 
 ### Override the theme
 
-Pre-built themes have limitations. However, Hugo makes it easy to override them. You should never edit any content in the `/themes/` folder. If you wish to alter things, you may copy the corresponding files to the `/layouts/`, `/layouts/_default/`, or `/layouts/partials/` folders respectively.
+Pre-built themes have limitations. However, Hugo makes it easy to override them. You should never edit any content in the `/themes/` folder. If you wish to alter things, copy the corresponding files to the `/layouts/`, `/layouts/_default/`, or `/layouts/partials/` folders respectively.
 
 The main index page for the site is `/layouts/index.html/`.
 
@@ -100,9 +135,9 @@ The `/layouts/partials/` directory contains small `.html` files which are compon
 
 ### Variables and access to front matter
 
-View the full list [here.](https://gohugo.io/variables/)
+View the full [list of Hugo variables](https://gohugo.io/variables/).
 
-To be used with Go's templating.
+Use variables with Go's templating.
 
 A page's front matter can be accessed through the `.Params` variable.
 
