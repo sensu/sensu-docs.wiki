@@ -1,21 +1,19 @@
-# Sensu docs wiki
-
-Welcome! This wiki is a resource for maintainers of the Sensu docs.
+Welcome! This wiki is a resource for those who write and maintain the Sensu documentation.
 
 - [Contributing](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md)
 
 ## Overview
 
-Sensu docs live primarily at docs.sensu.io, but they also include information stored elsewhere:
+The official Sensu docs are stored at https://github.com/sensu/sensu-docs and published at https://docs.sensu.io/.
 
-* **[docs.sensu.io](https://docs.sensu.io)**: Sensu docs
-* **[bonsai.sensu.io](https://bonsai.sensu.io)**: Docs  for individual assets and Bonsai instructions
-* **[grafana-sensu-go-datasource](https://github.com/sensu/grafana-sensu-go-datasource)** README
-* **[sensu-go-plugin](https://github.com/sensu/sensu-go-plugin)**: Sensu Go plugin skeleton
-* **[sensu/examples](https://github.com/sensu/examples)**: Repo of config examples and usage patterns for Sensu Go
-* **[sensu/sandbox](https://github.com/sensu/sandbox)**: Source code for the [Vagrant-based sandbox](https://github.com/sensu/sandbox/tree/master/sensu-go) and the [Katacoda+Docker sandbox](https://github.com/sensu/sandbox/blob/master/sensu-go-docker)
-* **[sensu-k8s-quick-start](https://github.com/sensu/sensu-k8s-quick-start)**: Source code for a Kubernetes tutorial
-* **[sensu/katacoda-scenarios](https://github.com/sensu/katacoda-scenarios)**: Scenario content for the Katacoda+Docker sandbox (sunsetted at the end of March 2021) -- the three published scenarios (up-and-running, sandbox, and sensu-pagerduty) have been reproduced in the docs as guides
+Other Sensu resources and GitHub repos are relevant to the docs and include helpful information:
+
+* **[bonsai.sensu.io](https://bonsai.sensu.io)**: Docs  for individual assets and Bonsai instructions, with links to the GitHub repos for individual plugins
+* **[sensu/sensu-go](https://github.com/sensu/sensu-go)](https://github.com/sensu/sensu-go)**: Code repository for Sensu Go
+* **[sensu/sensu-enterprise-go](https://github.com/sensu/sensu-enterprise-go)**: Code repository for commercial features in Sensu Go
+* **[Sensu Customer Engineering Google drive](https://drive.google.com/drive/u/0/folders/1EUOVSHf399s4soSAfAddzFlHDhbHMkg-)**: Many pages of planning, project, background, and historical information about the Sensu docs.
+
+Find all of Sensu's GitHub repositories at https://github.com/sensu.
 
 ## Organization
 
@@ -23,45 +21,53 @@ The docs site is organized by product, version, and section.
 
 ```
 # URL structure
-https://docs.sensu.io/{ product name }/{ version number }/{ section name }/{ page name }
+https://docs.sensu.io/{ product name }/{ version number }/{ section name }/{ subsection name }/{ page name }
 
-# Example
-https://docs.sensu.io/sensu-go/5.11/api/overview
+# Examples
+https://docs.sensu.io/sensu-go/6.9/api/overview
+https://docs.sensu.io/sensu-go/6.9/observability-pipeline/observe-events/events/
 ```
 
-### Home page
+The current docs version number is aliased as `latest`. For example, if the current Sensu version is 6.10, the URLs for pages in the 6.10 docs set will be:
+```
+# URL structure
+https://docs.sensu.io/{ product name }/latest/{ section name }/{ subsection name }/{ page name }
+
+# Examples
+https://docs.sensu.io/sensu-go/latest/api/overview
+https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-events/events/
+```
+
+### Docs landing page
 - URL: https://docs.sensu.io/
-- Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/index.html
-- Styles: https://github.com/sensu/sensu-docs/blob/master/static/stylesheets/scss/_product-grid.scss
-- Content: https://github.com/sensu/sensu-docs/blob/master/config.toml
+- Layout and content: https://github.com/sensu/sensu-docs/blob/master/layouts/index.html
+- Styles:
+    - https://github.com/sensu/sensu-docs/static/stylesheets/scss/_nav.scss
+    - https://github.com/sensu/sensu-docs/static/stylesheets/scss/_layout.scss
+
+### Docs site configuration
+
+The file https://github.com/sensu/sensu-docs/blob/master/config.toml controls the product and version information at the top of each page. `config.toml` also includes the docs site Google Analytics info and other site configuration details.
 
 ### Products
 
-- **[Sensu Go](https://docs.sensu.io/sensu-go)**: Documentation for https://github.com/sensu/sensu-go and https://github.com/sensu/sensu-enterprise-go. This is our highest priority and most active content.
-- [removed] **[Plugins](https://docs.sensu.io/plugins)**: Originally created as a companion to the [Sensu Plugins organization](https://github.com/sensu-plugins), these docs were ported over from http://sensu-plugins.io/ in mid-2018. The plugins docs were updated for Sensu Go in early 2021 and moved into the [plugins category](https://docs.sensu.io/sensu-go/latest/plugins/) in the Sensu Go docs.
+The **[Sensu Go](https://docs.sensu.io/sensu-go)** documentation for https://github.com/sensu/sensu-go and https://github.com/sensu/sensu-enterprise-go is our active product.
+
+**[Plugins](https://docs.sensu.io/plugins)** documentation was originally created as a companion to the [Sensu Plugins organization](https://github.com/sensu-plugins). Plugins content was ported over from http://sensu-plugins.io/ in mid-2018. The plugins docs were updated for Sensu Go in early 2021 and moved into the [plugins category](https://docs.sensu.io/sensu-go/latest/plugins/) in the Sensu Go docs.
+
+These products have reached end-of-life or have otherwise been deprecated:
 - **[Sensu Core](https://docs.sensu.io/sensu-core)**: Documentation for https://github.com/sensu/sensu and related projects like https://github.com/sensu/sensu-omnibus. This project reached [EOL on December 31, 2019](https://github.com/sensu/sensu-docs/milestone/34).
 - **[Uchiwa](https://docs.sensu.io/uchiwa)**: Documentation for https://github.com/sensu/uchiwa. This project reached [EOL on December 31, 2019](https://github.com/sensu/sensu-docs/milestone/34).
 - **[Sensu Enterprise](https://docs.sensu.io/sensu-enterprise)**: Documentation for https://github.com/sensu/sensu-enterprise. This project reached [EOL on March 31, 2020](https://github.com/sensu/sensu-docs/milestone/34).
 - **[Sensu Enterprise Dashboard](https://docs.sensu.io/sensu-enterprise-dashboard)**: Documentation for https://github.com/sensu/sensu-enterprise-dashboard. This project reached [EOL on March 31, 2020](https://github.com/sensu/sensu-docs/milestone/34).
 
-Product names are defined in a few key locations: config.toml, static/stylesheets/homepage.css, static.json, footer.js. See [this PR](https://github.com/sensu/sensu-docs/pull/875) as a reference for creating new products or changing product names.
+Product names are defined in a few key locations: config.toml, static.json, footer.js.
 
-The [Platforms and distributions](https://docs.sensu.io/sensu-go/latest/platforms/) page lists the versions of RHEL/CentOS, Debian, Ubuntu, and Windows with supported commercial distributions. We add a note explaining that users can search [packagecloud](https://packagecloud.io/sensu/stable/) for supported commercial distributions for other platforms.
+The [Platforms and distributions](https://docs.sensu.io/sensu-go/latest/platforms/) page lists the versions of RHEL, Debian, Ubuntu, and Windows with supported commercial distributions. Users can search [packagecloud](https://packagecloud.io/sensu/stable/) for supported commercial distributions for other platforms.
 
 ### Versions
 
-Within each product, docs are versioned through 100% duplication, which means that for every version of each product, we have a folder containing all the docs.
-
-Versioned products:
-
-- Sensu Go (starts at 5.0)
-- Sensu Core
-- Sensu Enteprise (starts at 2.6)
-- Sensu Enteprise Dashboard (starts at 2.9)
-
-Non-versioned products:
-
-- Uchiwa: Although the Uchiwa project is versioned, historically the docs have always lived at /uchiwa/1.0. 
+Within each product, docs are versioned through 100% duplication: for every version of each product, one folder contains all the docs.
 
 The system of 100% duplication was designed for a release system with a relatively slow progression of minor versions. With the higher rate of minor version releases in Sensu Go, docs are published for only supported versions (current version + three previous minor versions.
 
@@ -81,14 +87,14 @@ The latest redirect feature is configured in [static.json](https://github.com/se
 
 #### Version alert
 
-The version alert bar appears if you're viewing a version other than the latest; selecting it takes you to the latest version of the page. It can be dismissed, but the dismissed state does not persist when navigating to other pages.
+The version alert bar appears if you're viewing a version other than the latest. Clicking the version alert bar takes you to the latest version of the page. The version alert bar can be dismissed, but the dismissed state does not persist when navigating to other pages.
 
 - Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/alertSection.html
-- Javascript: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/alert.html
+- JavaScript: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/alert.html
 
 #### Version dropdown
 
-Users can switch versions using the dropdown. Because the version dropdown is available on every page, it can create broken links for pages that don't exist in previous versions.
+Users can switch versions using the dropdown at the top of each page. Because the version dropdown is available on every page, it can create broken links for pages that don't exist in previous versions.
 
 - Layout: https://github.com/sensu/sensu-docs/blob/master/layouts/partials/productVersionDropdown.html
 
@@ -98,25 +104,27 @@ Within a product and version, individual docs can live at the root level or with
 
 Sensu Go sections:
 
-- Sensu Go (top level)
-- Release notes (top level)
-- Get Started with Sensu (top level)
-- Platforms and Distributions (top level)
-- Commercial Features (top level)
-- Supported Versions (top level)
-- Observability Pipeline 
-- Operations 
-- Guides Index
-- Sensuctl CLI 
-- Web UI 
-- API 
-- Reference Index
-- Plugins 
-- Learn Sensu 
+- Sensu Go (top level page)
+- Release notes (top level page)
+- Get Started with Sensu (top level page)
+- Platforms and Distributions (top level page)
+- Commercial Features (top level page)
+- Supported Versions (top level page)
+- Sensu Plus (top level page)
+- Observability Pipeline (section with one level of subsections)
+- Operations (section with one level of subsections)
+- Guides Index (index listing of all docs pages with `type: "guide"` in the front matter)
+- Sensuctl CLI (section)
+- Web UI (section)
+- Sensu Catalog (section)
+- API (section with one level of subsections)
+- Reference Index (index listing of all docs pages with `type: "reference"` in the front matter
+- Plugins (section)
+- Learn Sensu (section)
 
 ### Pages
 
-Docs are written as markdown files with extension `.md`. See the [style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide).
+Docs are written as markdown files with extension `.md`. Read the [style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide) for style details.
 
 ## Redirects
 
@@ -149,7 +157,7 @@ Use these ImageMagick commands:
 - For every animated gif image:
      `magick mogrify -layers 'optimize' -fuzz 3% <GIF_NAME>.gif`
 
-In addition, when images appear only in archived docs version, move the images in that version to the `archived_version_images` directory, which is listed in the .slugignore file and therefore does not count toward the slug size.
+For images that are used only in an archived docs page, move the images in that version to the `archived_version_images` directory. The archived image directory is listed in the .slugignore file and therefore does not count toward the slug size.
 
 ### Image directory naming
 
@@ -188,21 +196,15 @@ Use color `#b71e11` for screenshot callouts like arrows and boxes.
 
 ### Diagrams
 
-The Sensu diagram template is available in [Lucidchart](https://www.lucidchart.com/invitations/accept/627f2b8d-0db6-4fc0-9c1a-ac8c76caf97d). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds, but images must be saved as PNGs so that docs can be converted to PDF for offline access (PDF does not display SVGs).
+The Sensu diagram template is available in [Lucidchart](https://www.lucidchart.com/). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds, but images must be saved as PNGs so that docs can be converted to PDF for offline access (PDF does not display SVGs).
 
 ## Template
 
 Refer to the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md) and the [Templates section](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide#templates) in the Sensu docs style guide for template guidelines and requirements.
 
-## Audience
-
-- [Docs user personas](https://docs.google.com/document/d/1bsELqsuywLmeGIvKEVe8aYemzMTrlmGto-2v9r8rpF4/edit)
-- [Company strategy docs with personas](https://docs.google.com/document/d/1RR6KTO8KiQ8HkYovHsgaQXdm8qP_j-rxENsNp-ioIcY/edit?ts=5cedaca1#heading=h.wx5kozb9r3bs)
-- "Model-based thinkers" (Reference: [YouTube](https://youtu.be/7iWUSetbaos))
-
 ### User research
 
-- Google Analytics
+- [Google Analytics](https://analytics.google.com/analytics/web/?authuser=1#/report-home/a39138312w171989368p171589855)
 - [Qualitative feedback spreadsheet](https://docs.google.com/spreadsheets/d/1fhTYke_fkesU7Ks_i8-jUnhbBu7ubqFtVnUyEZAsIpU/edit#gid=0)
 
 ## Search
@@ -211,30 +213,16 @@ The Sensu docs use [Algolia DocSearch](https://community.algolia.com/docsearch/)
 
 Search results should be scoped to the currently viewed product and version. Searches from the docs home page should be scoped to the latest version of all products.
 
-## Sensu Go get started content
+## Sensu Go live demo
 
-- **Katacoda+Docker monitoring event pipeline tutorial** (sunsetted)
-  - Content: https://github.com/sensu/katacoda-scenarios/tree/master/sandbox
-  - Content milestone: https://github.com/sensu/katacoda-scenarios/milestone/1
-  - Source: https://github.com/sensu/sandbox/tree/master/sensu-go-docker
-  - Source enhancement ideas: https://github.com/sensu/sandbox/issues/58
-- **Vagrant monitoring event pipeline**
-  - Content: https://docs.sensu.io/sensu-go/latest/learn/sandbox/
-  - Source: https://github.com/sensu/sandbox/tree/master/sensu-go
-- **Kubernetes+Sample app container and application monitoring**
-  - Source: https://github.com/sensu/sensu-kube-demo
-- **Sensu+Prometheus metrics**
-  - Content: https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-schedule/prometheus-metrics/#install-and-configure-prometheus
-  - Source: https://docs.sensu.io/sensu-go/latest/files/up_or_down_dashboard.json
-- **Live demo**
-  - Content: https://docs.sensu.io/sensu-go/latest/learn/demo/
-  - Source: https://github.com/sensu/monitoring-caviar
+- Content: https://docs.sensu.io/sensu-go/latest/learn/demo/
+- Source: https://github.com/sensu/monitoring-caviar
 
 ## About Sensu
 
 ### Sensu Go source code
 
-See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensu-Go-source-code-map) for source code references for future automation.
+See the [Sensupedia](https://github.com/sensu/sensu-docs/wiki/Sensu-Go-source-code-map) for source code references.
 
 ### Sensu Go product dimensions
 
