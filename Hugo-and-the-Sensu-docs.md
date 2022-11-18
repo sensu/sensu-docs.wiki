@@ -68,9 +68,9 @@ description: "Get Sensu Go for your platform: Linux, Windows, macOS, FreeBSD, an
 weight: -60
 version: "6.9"
 product: "Sensu Go"
-menu: "sensu-go-6.9"
 platformContent: true
 platforms: ["Linux", "Windows", "macOS", "FreeBSD", "Solaris"]
+menu: "sensu-go-6.9"
 ---
 ```
 
@@ -94,30 +94,40 @@ Some front matter attributes like version are only needed because Hugo doesn't h
 
 ### Set archetype
 
-In the `/archetypes/` folder, name the file after the section it will be used for. Don't forget to include the `.md` extension.
+In the `/archetypes/` folder, name the file after the section it will be used for. Don't forget to include the `.md` extension. For example: `sensu-go.md`.
 
-Here's an example of pre-defined front matter for any content that will be created for Sensu Core:
+Here's an example of pre-defined front matter for any content that will be created for Sensu Go:
 ```
 ---
 title: "{{ replace .TranslationBaseName "-" " " | title }}"
-date: {{ .Date }}
+linkTitle: ""
+guide_title: ""
+reference_title: ""
+type: ""
 description: ""
-weight: 10
-menu: "sensu-core"
-version: "1.0"
-product: "Sensu Core"
+weight: 
+version: ""
+product: "Sensu Go"
+platformContent: false
+menu:
 ---
 ```
 
-Note: Date is mandatory when using archetypes.
-
 ### Create pages
 
-To create a new page from the command line, run:
+To create a new top-level page in the Sensu Go 6.9 docs from the command line, run:
 ```
 hugo new sensu-go/6.9/new-page-name.md
 ```
-It will generate a new `.md` file in `/content/sensu-go/6.9/` with pre-defined front matter from the sensu-go archetype file at the top.
+
+This command will generate a new `new-page-name.md` file in `/content/sensu-go/6.9/` with pre-defined front matter from the `sensu-go.md` archetype file at the top. Add and remove front matter in the new file as desired.
+
+To create a new page in the Observability Pipeline > Entities subsection from the command line, run:
+```
+hugo new sensu-go/6.9/observability-pipeline/entities/new-page-name.md
+```
+
+Adjust the file path in the command as needed.
 
 ### Landing pages
 
