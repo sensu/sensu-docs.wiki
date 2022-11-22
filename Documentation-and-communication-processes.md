@@ -32,11 +32,7 @@ For major and minor versions, merge the docs PRs as soon as they are approved. B
 
 Patch releases should not have changes, although they sometimes do. If a patch release requires a change or update in the docs, hold the docs PR for that change until the actual release.
 
-## Communication
-
-The Sensu team uses Slack and GitHub to communicate about docs needs.
-
-**Helpful Slack channels**
+## Helpful Slack channels
 
 Channel | Description
 ------- | -----------
@@ -62,7 +58,7 @@ Source | Description
 [Sensu YouTube channel](https://www.youtube.com/@SensuInc) | Videos, webinars, and workshop lessons.
 [/monitoring-caviar](https://github.com/sensu/monitoring-caviar) | Code repository for the Caviar project. Readme includes instructions for the Caviar steps in the release process.
 
-### Process for creating sensu-docs PRs
+## Process for creating sensu-docs PRs
 
 1. Clone the sensu-docs repo locally (follow the [readme instructions](https://github.com/sensu/sensu-docs#run-the-sensu-docs-site-locally)).
 2. Create a new local branch: `git checkout -b BRANCH_NAME`.
@@ -75,7 +71,7 @@ If you are changing content that affects more than one version of the Sensu docs
 
 Prepend `[WIP]` to PR titles to indicate that you're still working and the PR isn’t ready for review. Remove `[WIP]` when the PR is ready for review. Use the `in progress`, `content review ready`, and `ready for review` GitHub labels to indicate PR status.
 
-### Process for PR reviews
+## Process for PR reviews
 
 1. Add a reviewer for the /sensu-docs PR. The reviewer should usually be the person who opened the relevant docs issue or identified the problem your PR addresses. If the PR is new feature documentation, the reviewer should be the person who worked on the relevant PR in /sensu-go or /sensu-enterprise-go. Some PRs require multiple reviewers. If you are not sure who should review a PR, ask in #sensu-customer or #sensu-engineering.
 2. Wait about 24 hours for PR review. Send a Slack message to the reviewer if time constraints prevent waiting or if the review is not completed within a day or two.
@@ -89,7 +85,7 @@ If you are reviewing a docs PR, make sure to run the site locally to confirm the
 
 For community contributions, do not ask contributors to propagate changes to all versions. If they haven’t done it, either push to their branch or open a separate PR. Do merge community-contributed PRs instead of asking the contributor to merge.
 
-### Customer communication
+## Customer communication
 
 We communicate documentation changes to customers with posts to the [Sensu Docs](https://discourse.sensu.io/c/sensu-docs/27) category of the Sensu Community Forum on Discourse.
 
