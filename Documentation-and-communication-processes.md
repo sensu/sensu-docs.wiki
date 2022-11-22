@@ -91,4 +91,10 @@ For community contributions, do not ask contributors to propagate changes to all
 
 ### Customer communication
 
-- [Monthly docs digest updates](https://docs.google.com/document/d/1fo64bjucBsLmgDIhA7yn5sBJdYO3QH2Cizz1FIm61Kg/edit)
+We communicate documentation changes to customers with posts to the [Sensu Docs](https://discourse.sensu.io/c/sensu-docs/27) category of the Sensu Community Forum on Discourse.
+
+After each release, we publish a "docs digest" that briefly summarizes the release contents, links to all documentation that was added or updated based on the release, and a link to the release notes. See the [docs digest for Sensu Go 6.9.0](https://discourse.sensu.io/t/docs-digest-for-sensu-go-6-9-0/3019) as an example.
+
+When we publish a new page of documentation or make substantial updates to a document unrelated to a release, we make a special post to notify the Sensu community. See the [message about new PostgreSQL docs](https://discourse.sensu.io/t/new-docs-for-using-postgresql-with-sensu/2994) as an example.
+
+After making a post on Discourse, add a message in the [#documentation channel](https://sensucommunity.slack.com/archives/C9BBMSZA4) of the [Sensu Community Slack](https://slack.sensu.io/) to help customers find it.
