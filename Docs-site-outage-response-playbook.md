@@ -2,13 +2,13 @@ Sensu docs are monitored using the [Sensu CR Monitoring Caviar project](https://
 
 When you receive a PagerDuty notification that the Sensu docs site is down, first visit [docs.sensu.io](docs.sensu.io) to confirm the site is not working.
 
-If the site is in fact down, post in the #alerts Slack channel to confirm that you are responding to the PagerDuty notification. Then, redeploy the site with Heroku:
+If the site is in fact down, post in the [#sensu-alerts Slack channel](https://sumologic.slack.com/archives/C02RPL8PLHH) to confirm that you are responding to the PagerDuty notification. Then, redeploy the site with Heroku:
 1. Log in to the [Sensu docs site Heroku app](https://dashboard.heroku.com/apps/sensu-docs-site).
 2. Click the **Deploy** tab.
 3. Scroll down to "Manual Deploy" and click **Deploy Branch**.
 4. Wait for the docs site to build.
 5. Visit [docs.sensu.io](docs.sensu.io) to confirm that the manual deployment fixed the problem.
-6. Post to the #alerts Slack channel to confirm that you've resolved the outage.
+6. Post to the #sensu-alerts Slack channel to confirm that you've resolved the outage.
 
 If the manual deployment did not fix the problem:
 1. In the [Sensu docs site Heroku app](https://dashboard.heroku.com/apps/sensu-docs-site), click the **Resources** tab.
@@ -26,5 +26,3 @@ If the problem is a Heroku issue, you may need to wait until the issue is resolv
 1. Open the [Sensu docs site Heroku app](https://dashboard.heroku.com/apps/sensu-docs-site).
 2. Click the **More** button in the upper-right corner of the page.
 3. Click **Restart all dynos**.
-
-We are tracking all incidents that cause the docs site to go down in the [Docs site down spreadsheet](https://docs.google.com/spreadsheets/d/101OTb26IoK0h-3GBPAEr0urecouv8o5nupmfluhOheA/edit#gid=0).
