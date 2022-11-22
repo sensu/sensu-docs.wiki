@@ -1,3 +1,5 @@
+# Sensu Docs Wiki
+
 Welcome! This wiki is a resource for those who write and maintain the Sensu documentation.
 
 - [Contributing](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md)
