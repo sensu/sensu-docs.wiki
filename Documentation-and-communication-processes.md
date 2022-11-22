@@ -32,7 +32,7 @@ For major and minor versions, merge the docs PRs as soon as they are approved. B
 
 Patch releases should not have changes, although they sometimes do. If a patch release requires a change or update in the docs, hold the docs PR for that change until the actual release.
 
-## Helpful Slack channels
+## Helpful Sumo Logic Slack channels
 
 Channel | Description
 ------- | -----------
