@@ -2,7 +2,7 @@ For any PR that involves a change to docs site format or functionality (includin
 
 - Page-level platform switchers
 - Scrolling on the page
-- Floating TOC highlighting and links
+- Floating (right nav) TOC highlighting and links
 - Links inside shortcodes (like notes)
 - Images
 - Code blocks and switchers
