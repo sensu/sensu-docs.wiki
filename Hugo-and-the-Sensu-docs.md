@@ -6,19 +6,17 @@ The Sensu docs project requires Hugo version 0.101.0 or later.
 
 We expect that there may be desirable new features, breaking changes to Hugo's API, and other changes that require updating the minimum required Hugo version. That said, we also want to ensure we're using a known-good version of Hugo for building our site.
 
-Our `Gruntfile.js` implements tasks which automatically install Hugo as needed. The version to be installed is determined by the value of `HUGO_VERSION` environment variable, which grunt will default to 0.34.0 if not otherwise set.
+The `Gruntfile.js` implements tasks that automatically install Hugo as needed. The version to be installed is determined by the value of `HUGO_VERSION` environment variable in the Gruntfile, which grunt will default to 0.34.0 if not otherwise set.
 
-## Add docs site content
+## Docs site content
 
-Most docs pages are stored in the `/content/` folder. Inside `/content/`, each Sensu project is organized into a section. 
+Most docs pages are stored in the `/content/` subdirectory. Inside `/content/`, each Sensu project has its own section (e.g. sensu-go, sensu-core). 
 
-Each section can have its own attributes called "front matter". You can set defaults for a section's front matter in the `/archetypes/` folder.
-
-Each project also requires configuration in the `/config.toml` file ([example](#variables-and-accessing-front-matter)).
+Each Sensu project requires configuration in the `/config.toml` file. Use the `static.json` file to create redirects for docs pages and versions.
 
 ### Add a docs version
 
-See https://github.com/sensu/sensu-docs/wiki/Release-related-docs-updates#add-a-docs-version.
+Read [Add a docs version](https://github.com/sensu/sensu-docs/wiki/Release-related-docs-updates#add-a-docs-version) in the release-related page of this wiki to learn how to add a docs version to the docs site.
 
 ## Hugo front matter
 
@@ -153,15 +151,29 @@ A page's front matter can be accessed through the `.Params` variable.
 
 You can also set global site variables inside the `config.toml`. Here's an example of global variables for a project:
 ```
-[params.products.sensu_core]
-    identifier = "sensu-core"
-    name = "Sensu Core"
-    description = "Sensu helps monitoring and does some cool things. It's neato!"
+  [params.products.sensu_go]
+    identifier = "sensu-go"
+    name = "Sensu Go"
+    description = "The next-generation monitoring event pipeline"
+    notice = "Replaces Sensu Core and Enterprise"
     weight = 1
-    latest = "1.0"
-    [params.products.sensu_core.versions]
-        "1.0" = ["Ubuntu/Debian", "RHEL/CentOS"]
-        "0.29" = []
+    latest = "6.9"
+
+    [[params.products.sensu_go.versions]]
+    version = "6.9"
+    platforms = []
+
+    [[params.products.sensu_go.versions]]
+    version = "6.8"
+    platforms = []
+
+    [[params.products.sensu_go.versions]]
+    version = "6.7"
+    platforms = []
+
+    [[params.products.sensu_go.versions]]
+    version = "6.6"
+    platforms = []
 ```
 
 You can gain access to all the products with `.Site.Params.Products`. You can access a product's attributes like: ` .Site.Params.sensu-core.description`.
