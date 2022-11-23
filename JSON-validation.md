@@ -10,7 +10,8 @@ Example:
 
 Some Sensu JSON blocks should use shell tags with a `json` syntax indicator `{{< code shell "JSON" >}}{{< /code >}}`. For example, several guides wrap JSON definitions inside `cat << EOF | sensuctl create` and `EOF` commands for a complete command that users can copy with one click. These definitions use valid JSON but the added commands will cause the test to fail in the Python library.
 
-To see errors detected by the JSON validator, open the page for your pull request within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
+You can see the results of the Travis CI checks in each pull request.
+To see errors detected by the JSON validator, open the Travis CI check details for the pull request.
 
 ## Ideas for improving the JSON validation
 
