@@ -20,11 +20,136 @@ Do not use level 1 headings (`#`).
 
 ## Code examples
 
-Include complete code examples that are ready to use whenever possible. If a command requires user-provided information, use placeholders (like <ENTITY_NAME>) in the example and instruct users to replace the placeholder in the text that introduces the example.
+Include complete code examples that are ready to use whenever possible. 
+
+Use code tags to indicate code samples and assign a [syntax highlighter](https://gohugo.io/content-management/syntax-highlighting/#list-of-chroma-highlighting-languages):
+
+```
+{{< code supported_language_name "Optional Display Name" >}}
+Code example here
+{{< /code >}}
+```
+
+Separate command examples from responses and output in the description **and** by using the `text` shortcode for information that does not need to be copied:
+
+```
+To view a list of entities Sensu monitors:
+
+{{< code shell >}}
+sensuctl entity list
+{{< /code >}}
+
+The response should list the monitored entities:
+
+{{< code text >}}
+ID         Class    OS        Subscriptions                 Last Seen            
+─────────────── ─────── ─────── ────────────────────── ─────────────────────────────── 
+sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000 UTC  
+{{< /code >}}
+```
+
+Use comments within code samples to provide important context and enable scanning.
+
+**DON'T** use the text shortcode `{{< code text >}}` for any other code examples except responses or output (code that does not need to be copied).
+
+**DON'T** prepend the command prompt (`$`).
+
+**DON'T** include any indentation within code tags. This causes commands to fail when copy-pasted from the docs.
+
+Review the [Sensu doc template](https://github.com/sensu/sensu-docs/blob/main/static/files/sensu-doc-template.md#header-level-3) for more format examples for code examples.
+
+### Resource naming
+
+In code examples, use resource names that start with the resource type, followed by a hyphen or underscore and a short description: `resource-desc`. For example, if your code example is for a CPU check, the resource name could be `check-cpu`. A Slack hander name in a code example might be `handler-slack`.
+
+### Language toggle
+
+Use the language toggle to create a code sample with tabs for different languages or platforms.
+
+```
+{{< language-toggle >}}
+
+{{< code shell "Tab 1" >}}
+Hello, world!
+{{< /code >}}
+
+{{< code shell "Tab 2" >}}
+Hello, world!
+{{< /code >}}
+
+{{< /language-toggle >}}
+```
 
 For Sensu resource examples, use the language-toggle shortcode to provide both a YAML- and JSON-format example.
 
-Review the [Sensu doc template](https://github.com/sensu/sensu-docs/blob/main/static/files/sensu-doc-template.md#header-level-3) for format examples for code examples.
+### Resource definitions
+
+In code examples for resources and configurations, list the YAML example first, followed by the JSON example.
+
+{{< language-toggle >}}
+
+{{< code yml >}}
+type: CheckConfig
+api_version: core/v2
+metadata:
+  name: check-cpu
+  namespace: production
+spec:
+  check_hooks: null
+  command: check-cpu.sh -w 75 -c 90
+  handlers:
+  - slack
+  interval: 30
+  subscriptions:
+  - system
+  timeout: 0
+  ttl: 0
+{{< /code >}}
+
+{{< code json >}}
+{
+  "type": "CheckConfig",
+  "api_version": "core/v2",
+  "metadata": {
+    "name": "check-cpu",
+    "namespace": "production"
+  },
+  "spec": {
+    "check_hooks": null,
+    "command": "check-cpu.sh -w 75 -c 90",
+    "handlers": ["slack"],
+    "interval": 30,
+    "subscriptions": ["system"],
+    "timeout": 0,
+    "ttl": 0
+  }
+}
+{{< /code >}}
+
+{{< /language-toggle >}}
+
+Code samples labeled as {{< code json >}} must be valid JSON.
+
+Include wrapped JSON examples where appropriate.
+
+### Use angle brackets for placeholders
+
+If a command requires user-provided information, use angle brackets for placeholders in the example (like `<ENTITY_NAME>`). Tell users what the placeholder represents and to replace the placeholder before running the example.
+
+```
+To get more information about a specific entity, run the following command. Replace <ENTITY_NAME> with the name of the entity you want more information about:
+
+{{< code shell >}}
+sensuctl entity <ENTITY_NAME> info
+{{< /code >}}
+```
+
+### Validate code examples
+
+You can see any validation errors detected by [the syntax highlighter](https://gohugo.io/content-management/syntax-highlighting) when you preview the site locally. Any red highlighting will also appear on the live site, so be sure to resolve any errors by specifying `text` as the highlighter if you need to.
+
+The /sensu-docs repo also includes a python-based [JSON validator](https://github.com/sensu/sensu-docs/wiki/JSON-validation) that Travis CI runs when testing PRs.
+Because the validator looks for code samples marked with `{{< code json >}}`, use the `json` syntax **only** for valid JSON samples. Otherwise use `{{< code shell "JSON" >}}`.
 
 ## Images and diagrams
 
@@ -108,180 +233,29 @@ Minimize or eliminate links in the body (instructions) of a guide. Guides are in
 
 The last section in a guide should be `What's next`, a collection of explanations and links to other documentation. This section might include possible next steps ("Now that you've created a check, add a pipeline to send check results to email") and links to more information about the Sensu concepts and assets used in the guide. Give users a next step to continue exploring and learning about Sensu.
 
-### References
+## References
 
-The reference documentation is comprehensive and may seem dry compared to the guides. We use JSON objects (that are compatible with the `sensuctl create` command) to do in-depth explanations of each object type. We should also have a New and improved section that covers the difference between the same object in 1.x & 2.x.
+[Reference](https://docs.sensu.io/sensu-go/latest/reference/) documentation describes Sensu resources. Start each reference with a paragraph that describes the purpose of the resource.
 
-```
-## How X works
+The first section in a reference should be a representative example of the resource in YAML and JSON formats. Include a text explanation of any information required to understand the example.
 
-Explain in detail how X works (e.g. Create events)
+Subsequent sections in references should describe Sensu concepts related to the resource and configuration considerations for the resource, such as the purposes of certain resource attributes and options that users will configure according to their needs. For example, the [checks reference](https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-schedule/checks/) describes how to interpret check results, check scheduling, special cases like proxy checks, the purpose and use of the round robin and subdue attributes, and check-related concepts like token substitution and hooks.
 
-## X specification
+Resource references must include a specification that describes each attribute in the resource definition. Specifications are divided into hierarchical subsections, starting with top-level attributes like name, metadata, and spec, and followed by subsections of attributes organized the same way they appear in the resource definition. Review the [check specification](https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-schedule/checks/#check-specification) for an example.
 
-In-depth explanations of each attribute
+At the end of the reference, add more resource definition examples if appropriate. For example, the [silencing reference](https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-process/silencing/) includes a number of examples after the specification.
 
-## X examples
+## Indexes for guides and references
 
-Complete examples of X in JSON format
-```
-
-These templates originated with the Sensu 2.x documentation structure doc by [Mercedes Coyle](https://vimeo.com/274820910).
-
-## Floating table of contents
-
-Each page includes a table of contents (TOC) that lists all the H2-level (`##`) headings on the page.
-This TOC appears in the right margin of the page and "floats" down the page as readers scroll.
-
-Readers can click any heading in the floating TOC to jump to that section.
-The top-most heading currently displayed on the page is highlighted in the floating TOC.
-
-To omit the floating TOC on a page (like the release notes page), add `toc: false` in the page's frontmatter.
-
-## Guides and reference indexes
-
-We use special shortcode files to automatically generate lists of guides and references on an index page in the Sensu Go docs: [guidetypeListing](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/guidetypeListing.html) and [reftypeListing](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/reftypeListing.html).
+Special shortcode files automatically generate the lists of guides and references on an index page in the Sensu Go docs: [guidetypeListing](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/guidetypeListing.html) and [reftypeListing](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/reftypeListing.html).
 This allows you to place guide and reference documents within any category and still include them in the pages listed in the [Guides Index](https://docs.sensu.io/sensu-go/latest/guides/) or [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/) in the documentation.
 
 The [API overview](https://docs.sensu.io/sensu-go/latest/api/#available-apis) also includes an automatically generated list of available APIs using the [apitypeListing shortcode](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/apitypeListing.html). The API shortcode uses frontmatter elements as well as dedicated CSS to create automatic columns.
 
-These shortcodes rely on two frontmatter elements: `$_title` and `type`.
+These shortcodes rely on two front matter elements: `$_title` and `type`.
 - To list a page in the Guides Index, add the `guide_title` element and specify the title to use in the index. Add the `type: "guide"` element so that the shortcode can identify the page as a guide.
 - To list a page in the Reference Index, add the `reference_title` element and specify the title to use in the index. Add `type: "reference"` so that the shortcode can identify the page as a reference.
 - To list a page in the Available APIs, add the `api_title` element and specify the title to use in the list. Add `type: "api"` so that the shortcode can identify the page as a reference.
-
-## Code samples
-
-**DO** use code tags to indicate code samples and assign a [syntax highlighter](https://gohugo.io/content-management/syntax-highlighting/#list-of-chroma-highlighting-languages).
-
-```
-{{< code supported_language_name "Optional Display Name" >}}
-Code example here
-{{< /code >}}
-```
-
-**DO** separate commands from responses/output in the description **and** by using the text shortcode for information that does not need to be copied.
-
-```
-To view a list of entities Sensu monitors:
-
-{{< code shell >}}
-sensuctl entity list
-{{< /code >}}
-
-The response should list the monitored entities:
-
-{{< code text >}}
-ID         Class    OS        Subscriptions                 Last Seen            
-─────────────── ─────── ─────── ────────────────────── ─────────────────────────────── 
-sensu2-centos   agent   linux   entity:sensu2-centos   2018-10-25 02:12:16 +0000 UTC  
-{{< /code >}}
-```
-
-**DON'T** use the text shortcode `{{< code text >}}` for any other code examples except responses or output (code that does not need to be copied).
-
-**DON'T** prepend the command prompt (`$`).
-
-**DON'T** include any indentation within code tags. This causes commands to fail when copy-pasted from the docs.
-
-**DO** use comments within code samples to provide important context and enable scanning.
-
-### Resource naming
-
-In code examples, use resource names that start with the resource type, followed by a hyphen and a short description: `resource-desc`.
-
-For example, if your code example is for a CPU check, the resource name could be `check-cpu`. A Slack hander name in a code example might be `handler-slack`.
-
-### Language toggler
-
-Use the language toggler to create a code sample with tabs for different languages or platforms.
-
-```
-{{< language-toggle >}}
-
-{{< code shell "Tab 1" >}}
-Hello, world!
-{{< /code >}}
-
-{{< code shell "Tab 2" >}}
-Hello, world!
-{{< /code >}}
-
-{{< /language-toggle >}}
-```
-
-### Resource definitions
-
-When providing code examples for resources and configurations, list the YAML example first, followed by the JSON example.
-
-{{< language-toggle >}}
-
-{{< code yml >}}
-type: CheckConfig
-api_version: core/v2
-metadata:
-  name: check-cpu
-  namespace: production
-spec:
-  check_hooks: null
-  command: check-cpu.sh -w 75 -c 90
-  handlers:
-  - slack
-  interval: 30
-  subscriptions:
-  - system
-  timeout: 0
-  ttl: 0
-{{< /code >}}
-
-{{< code json >}}
-{
-  "type": "CheckConfig",
-  "api_version": "core/v2",
-  "metadata": {
-    "name": "check-cpu",
-    "namespace": "production"
-  },
-  "spec": {
-    "check_hooks": null,
-    "command": "check-cpu.sh -w 75 -c 90",
-    "handlers": ["slack"],
-    "interval": 30,
-    "subscriptions": ["system"],
-    "timeout": 0,
-    "ttl": 0
-  }
-}
-{{< /code >}}
-
-{{< /language-toggle >}}
-
-Code samples labeled as {{< code json >}} must be valid JSON.
-
-Include wrapped JSON examples where appropriate.
-
-### Use angle brackets for placeholders
-
-Use angle brackets for placeholders, and tell the reader what a placeholder represents.
-
-```
-To see the systems monitored by Sensu:
-
-{{< code shell >}}
-sensuctl entity <entity-name> info
-{{< /code >}}
-
-where `<entity-name>` is the name of one of your entities.
-```
-
-### Validation
-
-You can see any validation errors detected by [the syntax highlighter](https://gohugo.io/content-management/syntax-highlighting) when previewing the site locally.
-Any red highlighting will also appear on the live site, so be sure to resolve any errors, by specifying `text` as the highlighter if you need to.
-
-The Sensu docs also includes a python-based JSON validator that TravisCI runs when testing PRs.
-Because it looks for code samples marked with `{{< code json >}}`, it's important that you only use that tag for valid JSON samples. Otherwise use `{{< code text "JSON" >}}`.
-To see errors detected by the JSON validator, see the page for your pull request within [TravisCI](https://travis-ci.org/sensu/sensu-docs).
 
 ## Multi-platform content
 
@@ -356,26 +330,21 @@ You can also use [reference links][1] in pre-5.18 callouts._
 
 ## Links
 
-Use reference numbering for links **except in shortcode-formatted callouts**.
+Use reference numbering for links **except in shortcode-formatted callouts**. Link references should be listed at the bottom of the Markdown file.
+
+```
+See the [installation guide][1].
+
+# Link in list at the bottom of the page
+[1]: ../install-sensu/
+```
+
+When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
 
 In shortcode-formatted callouts, include the complete inline link:
 ```
 For links in shortcode-formatted callouts, [use this link formatting](../../path-to-linked-page).
 ```
-
-### Link reference numbering
-
-```
-See the [installation guide][1].
-
-# Link to the current version in the current section
-[1]: ../overview
-
-# Link to the current version in another section
-[1]: ../../installation/overview
-```
-
-When adding new content, it is not necessary to renumber links so that they are referenced in order in the body of the text. In other words, it is OK to list `[linked text][10]` before `[linked text][1]` in the body of the text.
 
 ### Links and sections
 
@@ -409,8 +378,6 @@ When adding new content, it is not necessary to renumber links so that they are 
 /sensu-core/latest/installation/install-sensu/#architecture-overview
 ```
 
-Note: `latest` functionality doesn't work locally.
-
 ## Lists
 
 Steps within a list cannot contain empty lines.
@@ -435,13 +402,23 @@ shell command
 
 ## Formatting
 
-**DO** use `&mdash;` to create an em-dash rather than ` -- `.
+Use `&mdash;` to create an em-dash rather than ` -- `.
 
-**DO** use code style for filenames, directories, paths, commands, command line tools, field names, and field values.
+Use code style for file names, directories, paths, and commands. Do not use code style for attribute names and values.
 
-**DO** use text style for Sensu resource names, concepts, and services.
+Use text style for Sensu resource names, concepts, and services.
 
-**DO** write Markdown files with one sentence per line.
+Write Markdown files with one sentence per line. To create a paragraph break, add a second line break.
+
+```
+This is an example to show how to handle line breaks in a Sensu content file.
+This is the second sentence of the first paragraph.
+This is the third sentence.
+On the docs site, these sentences will appear as a single paragraph.
+
+This sentence begins a second paragraph in the same content file.
+I pressed return twice to start a new paragraph.
+```
 
 ## Writing style
 
@@ -461,7 +438,7 @@ Exception: Use passive voice if active voice leads to an awkward construction.
 
 ### Use clear and obvious language
 
-Use simple and direct language. Avoid using unnecessary phrases, such as saying "please."
+Use simple and direct language. Avoid unnecessary phrases, such as "please."
 
 ### Address the reader as "you"
 
@@ -473,12 +450,26 @@ Prefer English terms over Latin abbreviations. Use "for example" rather than "e.
 
 ### Avoid jargon and idioms
 
-Some readers speak English as a second language. Avoid jargon and idioms to help them understand better.
+Some readers speak English as a second language. Avoid jargon and idioms to help improve the docs for all users.
 
 ### Avoid statements about the future
 
-Avoid making promises (like "coming soon") or giving hints about the future.
-If you need to talk about an alpha feature, put the text under a heading that identifies it as alpha or beta information.
+Avoid making promises (like "coming soon"), giving hints about the future, or using phrases that suggest a different future state (like "currently").
+If you need to talk about an alpha feature, put the text under a heading that identifies the feature as such. For example:
+
+```
+{{% notice note %}}
+**NOTE**: The Sensu Catalog is in public preview and is subject to change.
+{{% /notice %}}
+```
+
+Or:
+
+```
+{{% notice note %}}
+**NOTE**: The catalog-api tool is an alpha feature and may include breaking changes.
+{{% /notice %}}
+```
 
 ### Avoid statements that will soon be out of date
 
