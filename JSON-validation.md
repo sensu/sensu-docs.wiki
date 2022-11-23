@@ -6,7 +6,7 @@ Example:
 ```
 {"timestamp":"2018-06-10T16:39:15.988000+0200","level":"warn","message":"transport connection error","reason":"tcp connection lost"}
 {"timestamp":"2018-06-10T16:39:15.989000+0200","level":"warn","message":"transport connection error","reason":"possible authentication failure. wrong credentials?","user":"sensu"}
-``
+```
 
 Some Sensu JSON blocks should use shell tags with a `json` syntax indicator `{{< code shell "JSON" >}}{{< /code >}}`. For example, several guides wrap JSON definitions inside `cat << EOF | sensuctl create` and `EOF` commands for a complete command that users can copy with one click. These definitions use valid JSON but the added commands will cause the test to fail in the Python library.
 
