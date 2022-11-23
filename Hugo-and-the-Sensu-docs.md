@@ -26,6 +26,20 @@ For pages in the Sensu Go project, here is the standard front matter:
 
 ```
 ---
+title: "Supported versions"
+linkTitle: "Supported Versions"
+description: "Get details about Sensu's supported versions of official distributions, including packages, Docker images, and binary-only distributions."
+version: "6.7"
+weight: -30
+offline: false
+toc: false
+product: "Sensu Go"
+menu: "sensu-go-6.7"
+---
+```
+
+```
+---
 title: "Populate metrics in InfluxDB with handlers"
 linkTitle: "Populate Metrics in InfluxDB"
 guide_title: "Populate metrics in InfluxDB with handlers"
@@ -79,12 +93,14 @@ linkTitle | Text to display in the left navigation menu as the title for the pag
 guideTitle | For guide pages only. Text to display as the page title in the [Guides Index](https://docs.sensu.io/sensu-go/latest/guides/). In sentence case. | Yes (for guides)
 reference_title | For reference pages only. Text to display as the page title in the [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/). In sentence case | Yes (for references)
 type | Page type. Allowed values are `guide` or `reference`. Indicates that the page should be listed in the Guides Index](https://docs.sensu.io/sensu-go/latest/guides/) or [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/). | Yes (for guides and references only)
-description | Meta description for the page. Keep between 130 and 160 characters. In sentence case. | Yes
+description | Meta description for the page. Include a call to action, like "Read this page to..." Keep between 130 and 160 characters. In sentence case. | Yes
 weight | Numeral used to specify the order of pages in the left navigation menu. If omitted, the docs site defaults to alphabetical order by title. | No
+toc | Indicate whether to include a floating table of contents in right margin of the page. Boolean. If `false`, the docs site will not display the right nav table of contents. Helpful for pages with too many level 2 headings to list, like the release notes, or no level 2 headings, like the supported versions. | No
+offline | Indicate whether to include the page in the [offline docs layout for PDF generation](https://github.com/sensu/sensu-docs/wiki/Release-related-docs-updates#create-an-offline-pdf-copy-of-docs-major-and-minor-releases). Boolean. If `false`, the docs site will exclude the page from the offline layout. | No
 version | Major or minor Sensu Go version that the page belongs to. | Yes
 product | Project that the page belongs to, in human-readable format. For example, `"Sensu Go"`. | Yes
 platformContent | Indicate whether the page includes platform-specific code blocks or instructions. Boolean. If `true`, the docs site will display a dropdown menu for platform selection at the top of the page. | No
-platforms | Array of platform names to display in the platform dropdown menu at the top of the page. | No
+platforms | Array of comma-separated platform names to display in the platform dropdown menu at the top of the page. | No
 menu | Project that the page belongs to in a specific format. For top-level pages that are not nested within a category, see the `Supported platforms and distributions` example above. For pages that are nested within a category, see the guide and reference examples above. | Yes
 parent | Category the page is nested within. For categorized pages only (not top-level pages). See the guide and reference examples above. | Yes (for nested pages)
 
