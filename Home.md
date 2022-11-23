@@ -126,6 +126,15 @@ Sensu Go sections:
 
 Docs are written as markdown files with extension `.md`. Read the [style guide](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide) for style details.
 
+## Floating table of contents (right nav menu)
+
+Each page includes a table of contents (TOC) that lists all the level 2 headings (`##`) on the page. This TOC appears in the right margin of the page and "floats" down the page as users scroll.
+
+Users can click any heading in the floating TOC to jump to that section.
+The top-most heading currently displayed on the page is highlighted in the floating TOC.
+
+To omit the floating TOC on a page (like the release notes page), add `toc: false` in the page's [front matter](https://github.com/sensu/sensu-docs/wiki/Hugo-and-the-Sensu-docs#hugo-front-matter).
+
 ## Redirects
 
 To redirect a URL, use [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json) to apply redirects using URL matching.
