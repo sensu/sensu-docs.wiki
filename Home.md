@@ -81,9 +81,11 @@ Read [Add a docs version](https://github.com/sensu/sensu-docs/wiki/Release-relat
 
 #### Latest
 
-The docs project include a feature to serve the latest version of a given doc by substituting `latest` for the version number in the URL. For example docs.sensu.io/sensu-go/latest/guides always takes you to the latest version of that page. The version alert bar also works using this feature.
+The docs project include a feature to serve the latest version of a given doc by substituting `latest` for the version number in the URL. For example, `docs.sensu.io/sensu-go/latest/guides` always takes you to the latest version of that page. The version alert bar also works using this feature.
 
 The latest redirect feature is configured in [static.json](https://github.com/sensu/sensu-docs/blob/master/static.json), which must be manually updated to list the latest version of each product to use in the redirect.
+
+**NOTE**: The `latest` functionality doesn't work when you're running the docs locally. Replace `latest` with the decimal version of the Sensu docs you want to view when running the docs locally.
 
 #### Version alert
 
