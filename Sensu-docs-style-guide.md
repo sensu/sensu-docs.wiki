@@ -12,7 +12,7 @@ All content pages must start with a front matter section. Read [Hugo front matte
 
 ## Headings
 
-- `##`: major headings (will appear in [floating table of contents](#floating-table-of-contents)
+- `##`: major headings (will appear in [floating table of contents](#floating-table-of-contents))
 - `###`: subheadings
 - `####` and `#####`: as needed
 
@@ -28,7 +28,7 @@ Review the [Sensu doc template](https://github.com/sensu/sensu-docs/blob/main/st
 
 ## Images and diagrams
 
-Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images) instead of in the /content directory.
+Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/main/static/images) instead of in the /content directory.
 
 ### Image file naming
 
@@ -140,10 +140,10 @@ To omit the floating TOC on a page (like the release notes page), add `toc: fals
 
 ## Guides and reference indexes
 
-We use special shortcode files to automatically generate lists of guides and references on an index page in the Sensu Go docs: [guidetypeListing](https://github.com/sensu/sensu-docs/blob/master/layouts/shortcodes/guidetypeListing.html) and [reftypeListing](https://github.com/sensu/sensu-docs/blob/master/layouts/shortcodes/reftypeListing.html).
+We use special shortcode files to automatically generate lists of guides and references on an index page in the Sensu Go docs: [guidetypeListing](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/guidetypeListing.html) and [reftypeListing](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/reftypeListing.html).
 This allows you to place guide and reference documents within any category and still include them in the pages listed in the [Guides Index](https://docs.sensu.io/sensu-go/latest/guides/) or [Reference Index](https://docs.sensu.io/sensu-go/latest/reference/) in the documentation.
 
-The [API overview](https://docs.sensu.io/sensu-go/latest/api/#available-apis) also includes an automatically generated list of available APIs using the [apitypeListing shortcode](https://github.com/sensu/sensu-docs/blob/master/layouts/shortcodes/apitypeListing.html). The API shortcode uses frontmatter elements as well as dedicated CSS to create automatic columns.
+The [API overview](https://docs.sensu.io/sensu-go/latest/api/#available-apis) also includes an automatically generated list of available APIs using the [apitypeListing shortcode](https://github.com/sensu/sensu-docs/blob/main/layouts/shortcodes/apitypeListing.html). The API shortcode uses frontmatter elements as well as dedicated CSS to create automatic columns.
 
 These shortcodes rely on two frontmatter elements: `$_title` and `type`.
 - To list a page in the Guides Index, add the `guide_title` element and specify the title to use in the index. Add the `type: "guide"` element so that the shortcode can identify the page as a guide.
@@ -487,4 +487,4 @@ A feature that is new today might not be considered new in a few months.
 
 ## Acknowledgements
 
-This style guide is based on the excellent [Kubernetes Documentation Style Guide](https://github.com/kubernetes/website/blob/master/content/en/docs/contribute/style/style-guide.md) and Anna MacLachlan's ever-helpful [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#).
+This style guide is based on the excellent [Kubernetes Documentation Style Guide](https://github.com/kubernetes/website/blob/main/content/en/docs/contribute/style/style-guide.md) and Anna MacLachlan's ever-helpful [Sensu voice, tone, and style guide](https://docs.google.com/document/d/1a9DbutOH-Ka21jNtEl2IEZYjDeJkB0fWpCyRBQODvMc/edit#heading=h.mggumz8guvzo).
