@@ -1,3 +1,32 @@
+## Create /sensu-docs PRs
+
+1. Clone the sensu-docs repo locally (follow the [readme instructions](https://github.com/sensu/sensu-docs#run-the-sensu-docs-site-locally)).
+2. Create a new local branch: `git checkout -b BRANCH_NAME`.
+3. Use any text editor to make local changes in the /sensu-docs files.
+4. Run `yarn` and `yarn run server` to view and test local updates in the browser at http://localhost:1313/. Make sure to run your changes locally to confirm that the updated page is formatted correctly.
+5. When satisfied with the changes, use git commands to add, commit, and push your changes.
+6. In the /sensu-docs repo, create a pull request for your changes.
+
+If you are changing content that affects more than one version of the Sensu docs, commit your changes to a single docs version to make the PR easier to review and feedback easier to incorporate. For example, if your change applies to Sensu Go versions 6.7 and 6.8, start by making the changes only in the 6.8 doc. After the PR is reviewed and approved, copy the changes to the 6.7 doc and commit again before merging the PR.
+
+Prepend `[WIP]` to PR titles to indicate that you're still working and the PR isn’t ready for review. Remove `[WIP]` when the PR is ready for review. Use the `in progress`, `content review ready`, and `ready for review` GitHub labels to indicate PR status.
+
+## PR reviews for /sensu-docs
+
+After you create a new PR in the /sensu-docs repo, follow these steps 
+
+1. Add a reviewer for the /sensu-docs PR. The reviewer should usually be the person who opened the relevant docs issue or identified the problem your PR addresses. If the PR is new feature documentation, the reviewer should be the person who worked on the relevant PR in /sensu-go or /sensu-enterprise-go. Some PRs require multiple reviewers. If you are not sure who should review a PR, ask in #sensu-customer or #sensu-engineering.
+2. Wait about 24 hours for PR review. Send a Slack message to the reviewer if time constraints prevent waiting or if the review is not completed within a day or two.
+3. Incorporate reviewer comments and request final review/approval if appropriate.
+4. After the PR is approved, propagate the changes to additional docs versions if appropriate.
+5. Merge the PR (if the changes are specific to a patch release, hold the changes for the release). Merged PRs are automatically published to https://docs.sensu.io.
+
+For some types of PRs, it's OK to merge without a review. Examples include fixing typos and incorrect links and minor rewording for clarification.
+
+If you are reviewing a docs PR, make sure to run the site locally to confirm there are no formatting errors and test any commands and code samples. Use the GitHub review/comment feature to add feedback and request changes. If you request changes, re-review and approve after the changes are made.
+
+For community contributions, do not ask contributors to propagate changes to all versions. If they haven’t done it, either push to their branch or open a separate PR. Do merge community-contributed PRs instead of asking the contributor to merge.
+
 ## New docs process
 
 The process for creating new documentation is roughly as follows:
@@ -57,35 +86,6 @@ Source | Description
 [Sensu blog](https://sensu.io/blog) | Blog posts by Sensu developer advocates and customers about various Sensu features.
 [Sensu YouTube channel](https://www.youtube.com/@SensuInc) | Videos, webinars, and workshop lessons.
 [/monitoring-caviar](https://github.com/sensu/monitoring-caviar) | Code repository for the Caviar project. Readme includes instructions for the Caviar steps in the release process.
-
-## Create /sensu-docs PRs
-
-1. Clone the sensu-docs repo locally (follow the [readme instructions](https://github.com/sensu/sensu-docs#run-the-sensu-docs-site-locally)).
-2. Create a new local branch: `git checkout -b BRANCH_NAME`.
-3. Use any text editor to make local changes in the /sensu-docs files.
-4. Run `yarn` and `yarn run server` to view and test local updates in the browser at http://localhost:1313/. Make sure to run your changes locally to confirm that the updated page is formatted correctly.
-5. When satisfied with the changes, use git commands to add, commit, and push your changes.
-6. In the /sensu-docs repo, create a pull request for your changes.
-
-If you are changing content that affects more than one version of the Sensu docs, commit your changes to a single docs version to make the PR easier to review and feedback easier to incorporate. For example, if your change applies to Sensu Go versions 6.7 and 6.8, start by making the changes only in the 6.8 doc. After the PR is reviewed and approved, copy the changes to the 6.7 doc and commit again before merging the PR.
-
-Prepend `[WIP]` to PR titles to indicate that you're still working and the PR isn’t ready for review. Remove `[WIP]` when the PR is ready for review. Use the `in progress`, `content review ready`, and `ready for review` GitHub labels to indicate PR status.
-
-## PR reviews for /sensu-docs
-
-After you create a new PR in the /sensu-docs repo, follow these steps 
-
-1. Add a reviewer for the /sensu-docs PR. The reviewer should usually be the person who opened the relevant docs issue or identified the problem your PR addresses. If the PR is new feature documentation, the reviewer should be the person who worked on the relevant PR in /sensu-go or /sensu-enterprise-go. Some PRs require multiple reviewers. If you are not sure who should review a PR, ask in #sensu-customer or #sensu-engineering.
-2. Wait about 24 hours for PR review. Send a Slack message to the reviewer if time constraints prevent waiting or if the review is not completed within a day or two.
-3. Incorporate reviewer comments and request final review/approval if appropriate.
-4. After the PR is approved, propagate the changes to additional docs versions if appropriate.
-5. Merge the PR (if the changes are specific to a patch release, hold the changes for the release). Merged PRs are automatically published to https://docs.sensu.io.
-
-For some types of PRs, it's OK to merge without a review. Examples include fixing typos and incorrect links and minor rewording for clarification.
-
-If you are reviewing a docs PR, make sure to run the site locally to confirm there are no formatting errors and test any commands and code samples. Use the GitHub review/comment feature to add feedback and request changes. If you request changes, re-review and approve after the changes are made.
-
-For community contributions, do not ask contributors to propagate changes to all versions. If they haven’t done it, either push to their branch or open a separate PR. Do merge community-contributed PRs instead of asking the contributor to merge.
 
 ## Customer communication
 
