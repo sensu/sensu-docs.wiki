@@ -1,78 +1,114 @@
-Thank you for your interest in contributing to the Sensu docs!
-If you haven't yet, please read through our [contributing guide](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md) and [code of conduct](https://sensu.io/conduct).
-If you're new (Welcome!), check out the [quick start](#sensu-docs-style-quick-start) and feel free to ask any questions by [opening an issue](https://github.com/sensu/sensu-docs/issues/new) or dropping by in #documentation in the [Sensu community Slack](http://slack.sensu.io/).
+The Sensu docs use US English, [Hugo static site generation](https://gohugo.io/documentation/) (including [Goldmark Markdown](https://github.com/yuin/goldmark/), [Go templates](https://golang.org/pkg/html/template/), and [Chroma syntax highlighting](https://github.com/alecthomas/chroma)), [TravisCI](https://travis-ci.org/sensu/sensu-docs) continuous integration, and [Heroku](https://dashboard.heroku.com/apps/sensu-docs-site) deployment.
 
-The Sensu docs use [US English](https://github.com/sensu/sensu-docs/issues/172), [Hugo static site generation](https://gohugo.io/documentation/) (including [Goldmark Markdown](https://github.com/yuin/goldmark/), [Go templates](https://golang.org/pkg/html/template/), and [Chroma syntax highlighting](https://github.com/alecthomas/chroma)), [TravisCI](https://travis-ci.org/sensu/sensu-docs) continuous integration, and [Heroku](https://dashboard.heroku.com/apps/sensu-docs-site) deployment.
-Sensu docs style follows the internal [Sensu voice, tone, and style guide](https://docs.google.com/document/d/17ALDou5R1MicayMVT4Ew_hIgnkO-RYiMhcAPrCPPtRY/edit#heading=h.mggumz8guvzo) and defaults to its recommendations.
+Sensu docs style follows the internal [Sensu voice, tone, and style guide](https://docs.google.com/document/d/1a9DbutOH-Ka21jNtEl2IEZYjDeJkB0fWpCyRBQODvMc/edit#heading=h.mggumz8guvzo) and defaults to its recommendations.
 
 ## Templates
 
-See also the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/master/static/files/sensu-doc-template.md).
+See the [Sensu docs template](https://github.com/sensu/sensu-docs/blob/main/static/files/sensu-doc-template.md).
 
-### Frontmatter
+## Front matter
 
-All content pages must start with a frontmatter section.
+All content pages must start with a front matter section. Read [Hugo front matter](https://github.com/sensu/sensu-docs/wiki/Hugo-and-the-Sensu-docs#hugo-front-matter) for details.
 
-```
----
-title: "Installing and configuring Sensu 2.0"
-linkTitle: "Installation and Configuration"
-description: "The Sensu Core installation guide."
-weight: 1
-version: "2.0"
-product: "Sensu Core"
-platformContent: true
-platforms: ["Ubuntu/Debian", "RHEL/CentOS", "Windows", "macOS", "Docker"]
-toc: false
-menu:
-  sensu-core-2.0:
-    parent: getting-started
----
-```
-
-|attribute | required? | description|
-| --- | --- | --- |
-| `title`   |X | The title that appears at the top of the page, in sentence case  |
-| `version`   |X |  The product version as corresponds to the [site config file](https://github.com/sensu/sensu-docs/blob/master/config.toml)  |
-| `product`   | X | The product name as corresponds to the [site config file](https://github.com/sensu/sensu-docs/blob/master/config.toml)|
-| `menu`   | X  | The location of the linkTitle in the sidebar according to product, version, and section name  |
-| `linkTitle`   | |  The title that appears in the sidebar, in title case  |
-| `description`   |  |  Description of the page used in the page metadata. Descriptions should describe what's on the page, include keywords where appropriate, include a CTA (ex: Read the docs to learn more.), and be about 300 characters. For example, this description is part of link unfurling in Slack. |
-| `weight`   | |  Integer that controls the ordering of the page in the sidebar relative to other pages |
-| `platformContent`   |  | Boolean indicating whether the page should include a platform-switching dropdown at the top of the page, default = false  |
-| `platforms`   |   | Array of comma-separated strings representing platform names |
-| `offline` |   | Boolean: true to include page in offline layout for PDF generation; false to exclude page from offline layout for PDF generation |
-| `toc` |   | Boolean: true to include a floating table of contents in right margin of the page; otherwise, false. Helpful for pages with too many level-2 headings to list (e.g. release notes). For pages that use this attribute, include a manual table of contents at the top of the page content.
-
-### Headings
+## Headings
 
 - `##`: major headings (will appear in [floating table of contents](#floating-table-of-contents)
 - `###`: subheadings
 - `####` and `#####`: as needed
 
-### Sensu Go guide template
+Do not use level 1 headings (`#`).
 
-Basic guides in the format "X with Y" where 'X' is a verb. This is the place where we tell users what they need to know before they get started. Guides should provide an easy introduction into the design/architecture/purpose of Sensu, along with a gentle introduction to features and terminology. Examples use sensuctl to cover the most common use cases.
+## Code examples
+
+Include complete code examples that are ready to use whenever possible. If a command requires user-provided information, use placeholders (like <ENTITY_NAME>) in the example and instruct users to replace the placeholder in the text that introduces the example.
+
+For Sensu resource examples, use the language-toggle shortcode to provide both a YAML- and JSON-format example.
+
+Review the [Sensu doc template](https://github.com/sensu/sensu-docs/blob/main/static/files/sensu-doc-template.md#header-level-3) for format examples for code examples.
+
+## Images and diagrams
+
+Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images) instead of in the /content directory.
+
+### Image file naming
+
+Use image names that briefly describe what the image shows. Use underscores (not hyphens) in file names.
+
+For example:
 
 ```
-Begin by explaining what is Y and the basic concepts associated with it.
-
-## Reasons to use Y
-
-When to use X / common use cases.
-
-## Use Y to do X
-
-Quick guide on how to create X, with one or two examples. Provide examples with sensuctl, and use flag parameters so users can copy/paste the examples.
-
-Guides should not explain how to update/delete/list the given resource because that information is in the sensuctl reference guide.
-
-## Next steps
-
-Recommended reading for possible interactions of Y with other resources (e.g., checks and assets), further steps, etc.
+namespace_switcher.png
 ```
 
-### Sensu Go reference template
+If you need to create a versioned image, add the Sensu version to the image filename. For example: `confirm_proxy_entity_690`.
+
+### Image directory naming
+
+Inside the `/static/images` director, store images within subdirectories for the product name and page name.
+
+The product names are:
+- `core`
+- `enterprise`
+- `enterprise_dashboard`
+- `go`
+- `uchiwa`
+
+Name the page subdirectory after the page name in the URL.
+
+For example, the subdirectory name for [View and manage resources in the web UI](https://docs.sensu.io/sensu-go/latest/web-ui/view-manage-resources/), whose page name in the URL is `view-manage-resources`, is `view_manage_resources`. The correct subdirectory structure for an image in [View and manage resources in the web UI](https://docs.sensu.io/sensu-go/latest/web-ui/view-manage-resources/) is `/static/images/go/view_manage_resources`.
+
+### Image optimization and compression
+
+To conserve space in the [Heroku slug](https://devcenter.heroku.com/articles/slug-compiler), use [ImageMagick](https://imagemagick.org/) to optimize and compress every GIF and PNG before you reference it in the docs.
+
+Use these ImageMagick commands:
+
+- For every still png image:
+     `magick mogrify -layers 'optimize' <PNG_NAME>.png`
+- For every animated gif image:
+     `magick mogrify -layers 'optimize' -fuzz 3% <GIF_NAME>.gif`
+
+For images that are used only in an archived docs page, move the images in that version to the `archived_version_images` directory. The archived image directory is listed in the .slugignore file and therefore does not count toward the slug size.
+
+### Reference images in text
+
+To display an image in the text, add an image reference where you want the image to appear on the page.
+
+If the image is saved in /static/images, use the following reference format:
+
+```
+{{< figure src="/images/go/bsm_module/create_service_670.gif" alt="Add a new business service with the web UI module" link="/images/go/bsm_module/create_service_670.gif" target="_blank" >}}
+```
+
+If the image was created in Lucidchart, add the source link on the line immediately following the image reference:
+
+```
+<!-- Diagram source: https://www.lucidchart.com/documents/edit/475f950e-2770-4bf7-af73-57bc834cebdd -->
+```
+
+### Screenshot callouts
+
+Use color `#b71e11` for screenshot callouts like arrows and boxes.
+
+### Diagrams
+
+The Sensu diagram template is available in [Lucidchart](https://www.lucidchart.com/). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds, but images must be saved as PNGs so that docs can be converted to PDF for offline access (PDF does not display SVGs).
+
+## Guides
+
+[Guides](https://docs.sensu.io/sensu-go/latest/guides/) tell users how to achieve something with Sensu. Guides should provide simplified information about the design, architecture, and purpose of Sensu, along with a gentle introduction to features and terminology. Use sensuctl in examples to cover the most common use cases.
+
+Begin each guide by explaining the task and the basic Sensu concepts associated with it. For example, a guide about collecting metrics might explain checks, metrics, and events in the introduction.
+
+The first subsection in each guide should describe requirements for completing the guide. A standard set of requirements is a running Sensu backend and at least one agent, plus sensuctl configured as the admin user. Some guides add on to Sensu resources created in other guides, for example adding a handler for a check created previously. In these cases, the check the guide relies on should be listed as a requirement, along with a link to the guide that explains how to create the check.
+
+Example commands should be ready to use when possible, with placeholders for user-provided information.
+
+Minimize or eliminate links in the body (instructions) of a guide. Guides are intended to help users achieve the task as directly as possible and links in the midst of the instructions can be a distraction. Instead, list links at the end in the `What's next` section.
+
+The last section in a guide should be `What's next`, a collection of explanations and links to other documentation. This section might include possible next steps ("Now that you've created a check, add a pipeline to send check results to email") and links to more information about the Sensu concepts and assets used in the guide. Give users a next step to continue exploring and learning about Sensu.
+
+### References
 
 The reference documentation is comprehensive and may seem dry compared to the guides. We use JSON objects (that are compatible with the `sensuctl create` command) to do in-depth explanations of each object type. We should also have a New and improved section that covers the difference between the same object in 1.x & 2.x.
 
