@@ -1,6 +1,4 @@
-# Sensu Documentation Wiki
-
-Welcome! This wiki is a resource for those who write and maintain the Sensu documentation.
+Welcome! The Sensu documentation wiki is a resource for those who write and maintain the Sensu documentation.
 
 - [Contributing](https://github.com/sensu/sensu-docs/blob/master/CONTRIBUTING.md)
 
@@ -136,69 +134,7 @@ To redirect a URL, use [static.json](https://github.com/sensu/sensu-docs/blob/ma
 
 Images are not stored with content within the docs project. Images are stored at [`/static/images`](https://github.com/sensu/sensu-docs/tree/master/static/images).
 
-### Image file naming
-
-Use image names that briefly describe what the image shows. Use underscores (not hyphens) in file names.
-
-For example:
-
-```
-namespace_switcher.png
-```
-
-If you need to create a versioned image, add the Sensu version to the image filename. For example: `confirm_proxy_entity_690`.
-
-### Image optimization and compression
-
-To conserve space in the [Heroku slug](https://devcenter.heroku.com/articles/slug-compiler), use [ImageMagick](https://imagemagick.org/) to optimize and compress every GIF and PNG before you reference it in the docs.
-
-Use these ImageMagick commands:
-
-- For every still png image:
-     `magick mogrify -layers 'optimize' <PNG_NAME>.png`
-- For every animated gif image:
-     `magick mogrify -layers 'optimize' -fuzz 3% <GIF_NAME>.gif`
-
-For images that are used only in an archived docs page, move the images in that version to the `archived_version_images` directory. The archived image directory is listed in the .slugignore file and therefore does not count toward the slug size.
-
-### Image directory naming
-
-Inside the `/static/images` director, store images within subdirectories for the product name and page name.
-
-The product names are:
-- `core`
-- `enterprise`
-- `enterprise_dashboard`
-- `go`
-- `uchiwa`
-
-Name the page subdirectory after the page name in the URL.
-
-For example, the subdirectory name for [View and manage resources in the web UI](https://docs.sensu.io/sensu-go/latest/web-ui/view-manage-resources/), whose page name in the URL is `view-manage-resources`, is `view_manage_resources`. The correct subdirectory structure for an image in [View and manage resources in the web UI](https://docs.sensu.io/sensu-go/latest/web-ui/view-manage-resources/) is `/static/images/go/view_manage_resources`.
-
-### Reference images in text
-
-To display an image in the text, add an image reference where you want the image to appear on the page.
-
-If the image is saved in /static/images, use the following reference format:
-
-```
-{{< figure src="/images/go/bsm_module/create_service_670.gif" alt="Add a new business service with the web UI module" link="/images/go/bsm_module/create_service_670.gif" target="_blank" >}}
-```
-
-If the image was created in Lucidchart, add the source link on the line immediately following the image reference:
-
-```
-<!-- Diagram source: https://www.lucidchart.com/documents/edit/475f950e-2770-4bf7-af73-57bc834cebdd -->
-```
-
-### Screenshot callouts
-
-Use color `#b71e11` for screenshot callouts like arrows and boxes.
-
-### Diagrams
-
-The Sensu diagram template is available in [Lucidchart](https://www.lucidchart.com/). Diagrams are clearest and smallest when uploaded as SVGs with transparent backgrounds, but images must be saved as PNGs so that docs can be converted to PDF for offline access (PDF does not display SVGs).
+Read [Images and diagrams](https://github.com/sensu/sensu-docs/wiki/Sensu-docs-style-guide#images-and-diagrams) in the Sensu style guide for more information.
 
 ## Template
 
