@@ -58,7 +58,7 @@ Source | Description
 [Sensu YouTube channel](https://www.youtube.com/@SensuInc) | Videos, webinars, and workshop lessons.
 [/monitoring-caviar](https://github.com/sensu/monitoring-caviar) | Code repository for the Caviar project. Readme includes instructions for the Caviar steps in the release process.
 
-## Process for creating sensu-docs PRs
+## Create /sensu-docs PRs
 
 1. Clone the sensu-docs repo locally (follow the [readme instructions](https://github.com/sensu/sensu-docs#run-the-sensu-docs-site-locally)).
 2. Create a new local branch: `git checkout -b BRANCH_NAME`.
@@ -71,13 +71,15 @@ If you are changing content that affects more than one version of the Sensu docs
 
 Prepend `[WIP]` to PR titles to indicate that you're still working and the PR isn’t ready for review. Remove `[WIP]` when the PR is ready for review. Use the `in progress`, `content review ready`, and `ready for review` GitHub labels to indicate PR status.
 
-## Process for PR reviews
+## PR reviews for /sensu-docs
+
+After you create a new PR in the /sensu-docs repo, follow these steps 
 
 1. Add a reviewer for the /sensu-docs PR. The reviewer should usually be the person who opened the relevant docs issue or identified the problem your PR addresses. If the PR is new feature documentation, the reviewer should be the person who worked on the relevant PR in /sensu-go or /sensu-enterprise-go. Some PRs require multiple reviewers. If you are not sure who should review a PR, ask in #sensu-customer or #sensu-engineering.
 2. Wait about 24 hours for PR review. Send a Slack message to the reviewer if time constraints prevent waiting or if the review is not completed within a day or two.
 3. Incorporate reviewer comments and request final review/approval if appropriate.
 4. After the PR is approved, propagate the changes to additional docs versions if appropriate.
-5. Merge the PR (if the changes are specific to a patch release, hold the changes for the release).
+5. Merge the PR (if the changes are specific to a patch release, hold the changes for the release). Merged PRs are automatically published to https://docs.sensu.io.
 
 For some types of PRs, it's OK to merge without a review. Examples include fixing typos and incorrect links and minor rewording for clarification.
 
