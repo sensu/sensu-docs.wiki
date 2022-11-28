@@ -9,7 +9,7 @@ The official Sensu docs are stored at https://github.com/sensu/sensu-docs and pu
 Other Sensu resources and GitHub repos are relevant to the docs and include helpful information:
 
 * **[bonsai.sensu.io](https://bonsai.sensu.io)**: Docs  for individual assets and Bonsai instructions, with links to the GitHub repos for individual plugins
-* **[sensu/sensu-go](https://github.com/sensu/sensu-go)](https://github.com/sensu/sensu-go)**: Code repository for Sensu Go
+* **[sensu/sensu-go](https://github.com/sensu/sensu-go)**: Code repository for Sensu Go
 * **[sensu/sensu-enterprise-go](https://github.com/sensu/sensu-enterprise-go)**: Code repository for commercial features in Sensu Go
 * **[Sensu Customer Engineering Google drive](https://drive.google.com/drive/u/0/folders/1EUOVSHf399s4soSAfAddzFlHDhbHMkg-)**: Many pages of planning, project, background, and historical information about the Sensu docs.
 
