@@ -87,6 +87,15 @@ Source | Description
 [Sensu YouTube channel](https://www.youtube.com/@SensuInc) | Videos, webinars, and workshop lessons.
 [/monitoring-caviar](https://github.com/sensu/monitoring-caviar) | Code repository for the Caviar project. Readme includes instructions for the Caviar steps in the release process.
 
+### Sources for upcoming releases
+
+Information sources for upcoming releases:
+
+- []()
+- []()
+- []()
+- []()
+
 ## Customer communication
 
 We communicate documentation changes to customers with posts to the [Sensu Docs](https://discourse.sensu.io/c/sensu-docs/27) category of the Sensu Community Forum on Discourse.
