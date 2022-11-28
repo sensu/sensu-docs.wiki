@@ -8,11 +8,17 @@ We expect that there may be desirable new features, breaking changes to Hugo's A
 
 The `Gruntfile.js` implements tasks that automatically install Hugo as needed. The version to be installed is determined by the value of `HUGO_VERSION` environment variable in the Gruntfile, which grunt will default to 0.34.0 if not otherwise set.
 
+The `package.json` file handles dependencies for /sensu-docs.
+
 ## Docs site content
+
+Except for the [landing page](https://docs.sensu.io) and special cases like some tables on the [Platforms and Distributions](https://docs.sensu.io/sensu-go/latest/platforms/) page, the Sensu docs are written in Markdown.
 
 Most docs pages are stored in the `/content/` subdirectory. Inside `/content/`, each Sensu project has its own section (e.g. sensu-go, sensu-core). 
 
-Each Sensu project requires configuration in the `/config.toml` file. Use the `static.json` file to create redirects for docs pages and versions.
+Each Sensu project requires configuration in the `/config.toml` file.
+
+Use the `static.json` file to create redirects for docs pages and versions.
 
 ### Add a docs version
 
