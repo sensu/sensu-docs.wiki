@@ -91,10 +91,10 @@ Source | Description
 
 Information sources for upcoming releases:
 
-- []()
-- []()
-- []()
-- []()
+- [Sensu Go LTS roadmap](https://github.com/orgs/sensu/projects/13/views/1) GitHub project
+- [Sensu LTS roadmap](https://github.com/sensu/sensu-enterprise-go/issues/2473) GitHub issue
+- [SemVer proposal](https://github.com/sensu/sensu-enterprise-go/issues/1898) GitHub issue
+- [Sensu API and format compatibility matrix](https://docs.google.com/spreadsheets/d/1f7G3pIMqhw7vrV4s8hxi7wsOXqRNOE6E2TWriylD_tI/edit#gid=0)
 
 ## Customer communication
 
